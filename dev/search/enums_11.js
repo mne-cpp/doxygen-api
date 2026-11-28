@@ -1,7 +1,13 @@
 var searchData=
 [
-  ['viewmode_0',['ViewMode',['../a06583.html#aa1e9c55394631154459dba155b8e27d6',1,'mne::viz::qt::BrainView::ViewMode'],['../a06603.html#a383ee5eb7f2903cf9dadcb7f57da9c71',1,'mne::viz::qt::BrainViewCore::ViewMode']]],
-  ['viewpreset_1',['ViewPreset',['../a03602.html#a78e5550c483ccead78325cd49b7dcf4a',1,'mne::viz']]],
-  ['visualizationmode_2',['VisualizationMode',['../a03602.html#a16438e63463866f5e8db7ebbb57806e2',1,'mne::viz']]],
-  ['visualizationtype_3',['VisualizationType',['../a07039.html#a501933030fbcec2af65ceeb010a5bad6',1,'mne::viz::RtSourceInterpolationMatWorker']]]
+  ['tissuetype_0',['TissueType',['../a06967.html#a34af2c9b8ea345869bc80771ec356dbc',1,'mne::viz::BrainSurface']]],
+  ['tmsichanneltype_1',['TmsiChannelType',['../a03459.html#a7a14068808b9e155e5ae7798d9feab79',1,'mne::detail']]],
+  ['tmsiunit_2',['TmsiUnit',['../a03459.html#a044cdb532e852d8ce0e9aca6f716bf04',1,'mne::detail']]],
+  ['toggle_3',['Toggle',['../a07567.html#a12516e5914fd7b558a50509b6e15f85e',1,'mne::viz::TraceBrowserClient']]],
+  ['tone_4',['Tone',['../a07383.html#af8eeefe1db8f50bf34f1b58a44798333',1,'mne::viz::SettingField']]],
+  ['tpasstype_5',['TPassType',['../a05127.html#a55771ac39315d25f772c9145cfde2ccb',1,'mne::CosineFilter::TPassType'],['../a05255.html#ab8f715a67206b5954bd539fc6adf6647',1,'mne::ParksMcClellan::TPassType']]],
+  ['tracebrowserpart_6',['TraceBrowserPart',['../a03620.html#acf77e7e3a0c72c5583d2e9c5f650599a',1,'mne::viz']]],
+  ['tracetimeformat_7',['TraceTimeFormat',['../a03620.html#aaff3f9a575ca1415009210c8c843d85f',1,'mne::viz']]],
+  ['transformmode_8',['TransformMode',['../a05047.html#a05a9760e707d27400f374c3fbed0d35a',1,'mne::DecodingCsp::TransformMode'],['../a05059.html#a2da9ed4505d4b181cf0f19377903a894',1,'mne::DecodingSpoc::TransformMode']]],
+  ['type_9',['Type',['../a04671.html#a0e07625ba9a409d1da50a57d488784af',1,'mne::CborValue::Type'],['../a04723.html#afca5a0638bed22a52fcb5d0397109df9',1,'mne::JsonValue::Type'],['../a07883.html#a6fcc5a1ee8532b91b053387dd840e9d5',1,'mne::viz::PointerEvent::Type']]]
 ];

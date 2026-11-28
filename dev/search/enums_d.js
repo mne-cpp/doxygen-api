@@ -1,11 +1,5 @@
 var searchData=
 [
-  ['parseerror_0',['ParseError',['../a04691.html#a1fc193597f99172ff1a7909c0ec8846a',1,'mne::JsonParseError']]],
-  ['part_1',['Part',['../a07691.html#adb5443a7b336aec8793c1f69f2df2ed9',1,'mne::viz::FormView']]],
-  ['pickkind_2',['PickKind',['../a03602.html#aca1e2bbcb7c17e13993670fcacd66827',1,'mne::viz']]],
-  ['pivotstate_3',['PivotState',['../a04443.html#a6466e354268a4d65888db2122d65ec7f',1,'mne::PolhemusCoregistration']]],
-  ['pointkind_4',['PointKind',['../a06503.html#a71a04fc39bf47f101c6bbcf1baf7b7b7',1,'mne::viz::qt::DigitizerTreeItem::PointKind'],['../a03440.html#aa2d3ecbfb6d36fc9e9fb3a213d9ec5d3',1,'mne::PointKind']]],
-  ['processchannel_5',['ProcessChannel',['../a03440.html#a47f23a3251a486f7b2c7dfcd086312b2',1,'mne']]],
-  ['processingmode_6',['ProcessingMode',['../a06755.html#a5bc6ab490d62096b713e6b70593426fa',1,'mne::viz::qt::AbstractView::ProcessingMode'],['../a07727.html#a045dca7cb4fd09940f42e12585741e47',1,'mne::viz::Panel::ProcessingMode']]],
-  ['pythonchannel_7',['PythonChannel',['../a03440.html#a51dd4f89c86702694ac4f122bb35d46e',1,'mne']]]
+  ['operatortype_0',['OperatorType',['../a06863.html#a5ca1422ec4c6b31312a77045b8ae6b69',1,'mne::viz::qt::MNEOperator']]],
+  ['overlayitem_1',['OverlayItem',['../a06623.html#ac395923c7327af7e865616a5c86ac1a2',1,'mne::viz::qt::BrainViewCore']]]
 ];
