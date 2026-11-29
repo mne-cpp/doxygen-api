@@ -112,9 +112,9 @@ var searchData=
   ['colstride_109',['colStride',['../a03790.html#a13012976b3fca07d66237730650b739b',1,'mne::AcqMatrixRef']]],
   ['column_5fcount_110',['column_count',['../a07562.html#a48ff643d9281ded22bc5c73a61af1e97',1,'mne::viz::ChannelTable']]],
   ['column_5fnorm_111',['column_norm',['../a05690.html#a589bb7d7e577210bdbd53e06320bafcb',1,'mne::InvDipoleFitData']]],
-  ['column_5fnorm_5fcomp_112',['COLUMN_NORM_COMP',['../a01223.html#ab57161525a59e616c344cc8753756f52',1,'inv_dipole_fit_data.h']]],
-  ['column_5fnorm_5floc_113',['COLUMN_NORM_LOC',['../a01223.html#ad2cac135d19ab5c31b4441a8cf3376e8',1,'inv_dipole_fit_data.h']]],
-  ['column_5fnorm_5fnone_114',['COLUMN_NORM_NONE',['../a01223.html#a1ebd56693c9e03110076ea3e674aee32',1,'inv_dipole_fit_data.h']]],
+  ['column_5fnorm_5fcomp_112',['COLUMN_NORM_COMP',['../a01124.html#ab57161525a59e616c344cc8753756f52',1,'inv_dipole_fit_data.h']]],
+  ['column_5fnorm_5floc_113',['COLUMN_NORM_LOC',['../a01124.html#ad2cac135d19ab5c31b4441a8cf3376e8',1,'inv_dipole_fit_data.h']]],
+  ['column_5fnorm_5fnone_114',['COLUMN_NORM_NONE',['../a01124.html#a1ebd56693c9e03110076ea3e674aee32',1,'inv_dipole_fit_data.h']]],
   ['columns_115',['columns',['../a07062.html#a57a523ac0a44e6493e7413b3528c953f',1,'mne::viz::AverageTile']]],
   ['command_116',['command',['../a04270.html#a44ed75e16dd453b1823b539ad1dadc2f',1,'mne::detail::FtMessage::command'],['../a05566.html#a1dd1e45286222bb8417e53b6c20540c4',1,'mne::ComputeFwdSettings::command']]],
   ['commands_117',['commands',['../a07142.html#af8b432935322642b5a3cd46e14449f33',1,'mne::viz::DisplayList']]],
@@ -179,7 +179,7 @@ var searchData=
   ['created_176',['created',['../a06038.html#a711b2703888e82acce998811769a62f9',1,'mne::MnaProject']]],
   ['created_5fhere_177',['created_here',['../a06146.html#af4b9d39b0036ae93768d66d5971ce96e',1,'mne::MNEEvent']]],
   ['csdbyfreq_178',['csdByFreq',['../a05118.html#a7ffb015bd8fa86a41549306c8bd0fefb',1,'mne::CsdResult']]],
-  ['ctf_5fcomp_179',['ctf_comp',['../a02786.html#ae7815c89d2887c1b6b261544c9de3e3e',1,'mne_ctf_comp_data_set.cpp']]],
+  ['ctf_5fcomp_179',['ctf_comp',['../a00608.html#ae7815c89d2887c1b6b261544c9de3e3e',1,'mne_ctf_comp_data_set.cpp']]],
   ['ctf_5fhead_5ft_180',['ctf_head_t',['../a05486.html#ab8a25299a9b47bd851b3d140dc485240',1,'mne::FiffInfoBase']]],
   ['ctfkind_181',['ctfkind',['../a05394.html#a20aa15273d1de5ffdda5b5294f17534c',1,'mne::FiffCtfComp']]],
   ['ctrs_182',['ctrs',['../a06158.html#a700eb3f76bbd21f9335f1e73fb3174c5',1,'mne::RegionDataOut::ctrs'],['../a06178.html#a345885c2c574ea44e94528d0418f27b3',1,'mne::RegionMTOut::ctrs']]],
@@ -193,5 +193,5 @@ var searchData=
   ['cursor_5fdata_5fchanged_190',['cursor_data_changed',['../a07534.html#a14e3f318a03039f74c92e53d326358f3',1,'mne::viz::TraceBrowserClient::Callbacks::cursor_data_changed'],['../a07982.html#ab9920e5ffb2a4fc63da03236b9705354',1,'mne::viz::TraceView::Effects::cursor_data_changed']]],
   ['curv_191',['curv',['../a06354.html#a1c24e4acb01e2c74c9b0dece9fa240c9',1,'mne::MNESurfaceOrVolume']]],
   ['curvature_5fcolor_5fmode_192',['curvature_color_mode',['../a06234.html#ae55bcc6fc228a7d18f6baabdb592f3f6',1,'mne::MNEMshDisplaySurface']]],
-  ['curvature_5ffile_5fmagic_5fnumber_193',['CURVATURE_FILE_MAGIC_NUMBER',['../a02720.html#a2d0a58187814e2bcff513e8a01e2b4d0',1,'mne_source_space.cpp']]]
+  ['curvature_5ffile_5fmagic_5fnumber_193',['CURVATURE_FILE_MAGIC_NUMBER',['../a00479.html#a2d0a58187814e2bcff513e8a01e2b4d0',1,'mne_source_space.cpp']]]
 ];

@@ -45,7 +45,7 @@ var searchData=
   ['list_42',['list',['../a06646.html#a18d3a9e33570dfc4fc657d9fed516df9',1,'mne::viz::qt::ItemListView::list()'],['../a07746.html#acafec4ae4f7290bfce45f2ff32e1a2b9',1,'mne::viz::Panel::list()']]],
   ['list_5feego_5famplifiers_43',['list_eego_amplifiers',['../a03441.html#afab405a61a175f04ba6c943c035c514d',1,'mne::detail']]],
   ['list_5fgusbamp_5funits_44',['list_gusbamp_units',['../a03441.html#a8b3a3b2d42c792e44d23201e9997f933',1,'mne::detail']]],
-  ['list_5fserial_5fports_45',['list_serial_ports',['../a03440.html#aefb79d4fd9654fac547a6c69ee210833',1,'mne::list_serial_ports()'],['../a00092.html#aefb79d4fd9654fac547a6c69ee210833',1,'list_serial_ports():&#160;serial_port.cpp']]],
+  ['list_5fserial_5fports_45',['list_serial_ports',['../a03440.html#aefb79d4fd9654fac547a6c69ee210833',1,'mne::list_serial_ports()'],['../a01601.html#aefb79d4fd9654fac547a6c69ee210833',1,'list_serial_ports():&#160;serial_port.cpp']]],
   ['listen_46',['listen',['../a04930.html#afa8613cf01891041d355bc74c9ec39a7',1,'mne::TcpServer']]],
   ['lists_47',['lists',['../a07746.html#a8b79c94a6652ee95ac85824901c441f1',1,'mne::viz::Panel']]],
   ['littleendian_48',['littleEndian',['../a03441.html#abdf587dfa736ddbe5ec0b90f8b72a321',1,'mne::detail']]],

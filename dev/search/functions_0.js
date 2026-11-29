@@ -202,7 +202,7 @@ var searchData=
   ['applyzerophasematrix_199',['applyZeroPhaseMatrix',['../a05182.html#a78a95d9982e4b809d9c1684ea7630a19',1,'mne::FirFilter::applyZeroPhaseMatrix()'],['../a05198.html#a7421776d950d7087dcd3f369a4861d67',1,'mne::IirFilter::applyZeroPhaseMatrix()']]],
   ['approximatetextmetrics_200',['ApproximateTextMetrics',['../a07294.html#afcfead919a30d0fe6e65fbe76f138d78',1,'mne::viz::ApproximateTextMetrics']]],
   ['array_201',['array',['../a04718.html#a910ce1e3039aa768c56ee0720434ff39',1,'mne::JsonDocument::array()'],['../a04734.html#adb93b31e248b3317e176937a93140bcc',1,'mne::JsonAccess::array()']]],
-  ['arsinh_202',['arsinh',['../a02861.html#ac848b31f516664e52f79fc77160777b0',1,'fwd_bem_model.cpp']]],
+  ['arsinh_202',['arsinh',['../a03017.html#ac848b31f516664e52f79fc77160777b0',1,'fwd_bem_model.cpp']]],
   ['artifactpanel_203',['ArtifactPanel',['../a07598.html#a520c4a3b89ce290a3720c730ff857872',1,'mne::viz::ArtifactPanel']]],
   ['as_5ffloat_204',['as_float',['../a04394.html#a47fa271ce4870f3be8f87c85c2e9790f',1,'mne::detail::NeuromagTag']]],
   ['as_5fint_205',['as_int',['../a04394.html#a2a559cdfd61791f2e719361168268903',1,'mne::detail::NeuromagTag']]],
