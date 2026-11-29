@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['stsshared_5fexport_0',['STSSHARED_EXPORT',['../a01019.html#acfe3fcbfaf8dbb3d7a06bc9245267f64',1,'sts_global.h']]]
+  ['statsshared_5fexport_0',['STATSSHARED_EXPORT',['../a00719.html#afd29ab9b216f0d98a82dac37f4f541ca',1,'stats_global.h']]]
 ];
