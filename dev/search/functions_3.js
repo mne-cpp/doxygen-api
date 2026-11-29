@@ -86,7 +86,7 @@ var searchData=
   ['dimy_83',['dimY',['../a06381.html#ac37e7fcd39f9184856ff0643d2bc6c76',1,'mne::MriVolData']]],
   ['dimz_84',['dimZ',['../a06381.html#afa033f8dc9b007a39c9a6b88f31959e5',1,'mne::MriVolData']]],
   ['dipfiterror_85',['dipfitError',['../a05701.html#a4699a91c43ab941c09e8dec262d0c799',1,'mne::InvHpiFitData']]],
-  ['dipole_5fforward_86',['dipole_forward',['../a01157.html#ae2870c761b3d37a06d48d41a023d4a7b',1,'inv_dipole_fit_data.cpp']]],
+  ['dipole_5fforward_86',['dipole_forward',['../a01196.html#ae2870c761b3d37a06d48d41a023d4a7b',1,'inv_dipole_fit_data.cpp']]],
   ['dipole_5fforward_5fone_87',['dipole_forward_one',['../a05649.html#ac65c3d0367a3c1e69945e7ceb8adb40c',1,'mne::InvDipoleFitData']]],
   ['dipolefitpanel_88',['DipoleFitPanel',['../a07677.html#a24a939ff0ee656650cdedcd7b658d7a4',1,'mne::viz::DipoleFitPanel']]],
   ['dipoleobject_89',['DipoleObject',['../a06901.html#a028197e94d44c4c3d3e33f4b6a68b05d',1,'mne::viz::DipoleObject']]],

@@ -50,7 +50,7 @@ var searchData=
   ['annotations_5fchanged_47',['annotations_changed',['../a07977.html#a0879f55721394259a1418ab3891a21b7',1,'mne::viz::TraceView::Effects']]],
   ['anode_48',['anode',['../a04909.html#a32fa3c6ffb8a11d36530d99aa67f7dce',1,'mne::IeegBipolarPair']]],
   ['antialias_49',['antialias',['../a07133.html#a3a28bb37c00206df09bdfe18a1493ad0',1,'mne::viz::Command']]],
-  ['approx_5fring_5fbuf_5fsize_50',['APPROX_RING_BUF_SIZE',['../a00623.html#a839a8d74a82c1aa8f4d47f8a27acd8bb',1,'mne_raw_data.cpp']]],
+  ['approx_5fring_5fbuf_5fsize_50',['APPROX_RING_BUF_SIZE',['../a02597.html#a839a8d74a82c1aa8f4d47f8a27acd8bb',1,'mne_raw_data.cpp']]],
   ['area_51',['area',['../a06249.html#a46b271f03a7c89f4b7fad089f48be131',1,'mne::MNEPatchInfo::area'],['../a06341.html#a62858efe43df1e554e8c96511784cadb',1,'mne::MNETriangle::area']]],
   ['arguments_52',['arguments',['../a03737.html#a9a8ce86880ce084f3dedd61164fe7392',1,'mne::AcqControlInfo']]],
   ['ascent_53',['ascent',['../a07181.html#a44f3d6570c68b93618d4e06d2feedd37',1,'mne::viz::GlyphRun']]],
