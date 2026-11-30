@@ -1,6 +1,6 @@
 var searchData=
 [
   ['reference_0',['API Reference',['../index.html#autotoc_md36',1,'']]],
-  ['root_20function_1',['root function',['../a06234.html#autotoc_md32',1,'MNE toolbox root function'],['../a06234.html#autotoc_md33',1,'MNE toolbox root function']]],
-  ['root_20function_20_3a_20definition_20of_20the_20mne_5ftransform_5fsource_5fspace_5fto_20function_2',['MNE toolbox root function ###: Definition of the mne_transform_source_space_to function',['../a06394.html#autotoc_md34',1,'']]]
+  ['root_20function_1',['root function',['../a06216.html#autotoc_md32',1,'MNE toolbox root function'],['../a06216.html#autotoc_md33',1,'MNE toolbox root function']]],
+  ['root_20function_20_3a_20definition_20of_20the_20mne_5ftransform_5fsource_5fspace_5fto_20function_2',['MNE toolbox root function ###: Definition of the mne_transform_source_space_to function',['../a06372.html#autotoc_md34',1,'']]]
 ];

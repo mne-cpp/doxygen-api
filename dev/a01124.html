@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/ml/decoding/decoding_ica_label.cpp File Reference</title>
+    <title>MNE-CPP: src/libs/mne/inv/dipole_fit/inv_ecd_set.cpp File Reference</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -250,53 +250,222 @@ $(function() {
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_87a455bccb09a92130c26a11a880c98a.html">libs</a></li><li class="navelem"><a href="dir_de8d7b2be0853d2f0086a3319b31e7e9.html">mne</a></li><li class="navelem"><a href="dir_c6518594de83d8294d1dde556e9c8842.html">ml</a></li><li class="navelem"><a href="dir_970191ee80a413fc0109317c91e606f2.html">decoding</a></li>  </ul>
+<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_87a455bccb09a92130c26a11a880c98a.html">libs</a></li><li class="navelem"><a href="dir_de8d7b2be0853d2f0086a3319b31e7e9.html">mne</a></li><li class="navelem"><a href="dir_5a6d90dc1b3ea1100357c6dde41960ba.html">inv</a></li><li class="navelem"><a href="dir_633103d49365a263d79cd4457659a1fc.html">dipole_fit</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
-  <div class="headertitle"><div class="title">decoding_ica_label.cpp File Reference</div></div>
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">inv_ecd_set.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Implementation of the static <a class="el" href="a05358.html" title="Independent Component Analysis using the FastICA algorithm (deflationary, logcosh nonlinearity).">ICA</a> component labeller.  
+<p>Implementation of <a class="el" href="a05656.html" title="mne::InvEcdSet">mne::InvEcdSet</a> including the <code></code>.dip and <code></code>.bdip readers/writers.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="a01133_source.html">decoding_ica_label.h</a>&quot;</code><br />
-<code>#include &lt;Eigen/Core&gt;</code><br />
-<code>#include &lt;cmath&gt;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="a01127_source.html">inv_ecd_set.h</a>&quot;</code><br />
+<code>#include &lt;<a class="el" href="a03254_source.html">mne/base/log.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a03449_source.html">mne/io/fiff/fiff_byte_swap.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a03458_source.html">mne/io/fiff/fiff_types.h</a>&gt;</code><br />
+<code>#include &lt;charconv&gt;</code><br />
+<code>#include &lt;format&gt;</code><br />
+<code>#include &lt;fstream&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Include dependency graph for decoding_ica_label.cpp:</div>
+Include dependency graph for inv_ecd_set.cpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="a01125.png" border="0" usemap="#asrc_2libs_2mne_2ml_2decoding_2decoding__ica__label_8cpp" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2ml_2decoding_2decoding__ica__label_8cpp" id="asrc_2libs_2mne_2ml_2decoding_2decoding__ica__label_8cpp">
-<area shape="rect" title="Implementation of the static ICA component labeller." alt="" coords="105,5,291,45"/>
-<area shape="rect" href="a01133.html" title="Automatic ICA component labelling for artefact identification on M/EEG." alt="" coords="119,93,277,119"/>
-<area shape="poly" title=" " alt="" coords="201,46,201,79,195,79,195,46"/>
-<area shape="rect" title=" " alt="" coords="5,167,97,192"/>
-<area shape="poly" title=" " alt="" coords="168,48,137,69,108,95,84,126,66,156,61,153,80,123,104,92,134,65,165,43"/>
-<area shape="rect" title=" " alt="" coords="301,93,364,119"/>
-<area shape="poly" title=" " alt="" coords="232,43,302,84,300,89,229,48"/>
-<area shape="rect" href="a01100.html" title="Export macro of mne_ml — Tensors, model abstraction, ONNX Runtime inference and Python training drive..." alt="" coords="122,167,274,192"/>
-<area shape="poly" title=" " alt="" coords="201,119,201,153,195,153,195,119"/>
-<area shape="poly" title=" " alt="" coords="176,121,89,163,86,158,173,116"/>
-<area shape="rect" title=" " alt="" coords="298,167,357,192"/>
-<area shape="poly" title=" " alt="" coords="220,116,295,157,293,162,218,121"/>
-<area shape="rect" title=" " alt="" coords="381,167,444,192"/>
-<area shape="poly" title=" " alt="" coords="233,116,369,161,367,166,232,121"/>
+<div class="center"><img src="a01125.png" border="0" usemap="#asrc_2libs_2mne_2inv_2dipole__fit_2inv__ecd__set_8cpp" loading="lazy" alt=""/></div>
+<map name="asrc_2libs_2mne_2inv_2dipole__fit_2inv__ecd__set_8cpp" id="asrc_2libs_2mne_2inv_2dipole__fit_2inv__ecd__set_8cpp">
+<area shape="rect" title="Implementation of mne::InvEcdSet including the .dip and .bdip readers/writers." alt="" coords="1183,5,1352,45"/>
+<area shape="rect" href="a01127.html" title="Ordered set of mne::InvEcd records — the result of a sequential dipole&#45;fit run." alt="" coords="140,93,251,119"/>
+<area shape="poly" title=" " alt="" coords="1183,36,265,102,264,97,1182,30"/>
+<area shape="rect" title=" " alt="" coords="582,401,641,427"/>
+<area shape="poly" title=" " alt="" coords="1270,46,1268,80,1260,123,1245,168,1219,208,1176,241,1114,272,1037,302,953,330,784,376,655,406,654,401,783,371,952,325,1036,297,1112,267,1173,236,1215,205,1240,166,1255,122,1262,79,1265,45"/>
+<area shape="rect" title=" " alt="" coords="992,401,1089,427"/>
+<area shape="poly" title=" " alt="" coords="1272,46,1274,106,1267,190,1258,235,1242,279,1220,320,1190,355,1149,383,1103,401,1102,396,1146,379,1187,351,1216,317,1238,277,1252,233,1262,189,1269,106,1267,46"/>
+<area shape="rect" title=" " alt="" coords="113,401,176,427"/>
+<area shape="poly" title=" " alt="" coords="1182,31,926,37,598,49,298,68,190,81,128,96,92,112,64,129,46,151,41,166,39,185,39,269,41,288,47,306,67,340,92,369,118,391,115,395,89,372,62,343,42,308,36,289,34,269,34,185,36,165,41,149,61,125,90,107,126,91,189,76,297,63,597,44,926,32,1182,25"/>
+<area shape="rect" href="a03254.html" title="Logging: a std::format facade with a replaceable sink, the console and file writer,..." alt="" coords="1258,328,1381,353"/>
+<area shape="poly" title=" " alt="" coords="1286,44,1302,66,1314,92,1327,154,1331,215,1330,271,1326,314,1320,314,1324,271,1326,216,1322,154,1309,94,1297,69,1282,47"/>
+<area shape="rect" title=" " alt="" coords="1410,401,1477,427"/>
+<area shape="poly" title=" " alt="" coords="1306,43,1343,67,1380,98,1409,138,1418,161,1421,185,1421,269,1427,333,1439,388,1434,389,1422,334,1415,269,1415,186,1412,162,1404,141,1376,102,1340,71,1304,48"/>
+<area shape="rect" href="a03449.html" title="Endianness swap helpers for the FIFF binary tag I/O layer (FIFF is always written big&#45;endian on disk)..." alt="" coords="1059,167,1204,207"/>
+<area shape="poly" title=" " alt="" coords="1253,47,1158,158,1154,155,1249,44"/>
+<area shape="rect" href="a03458.html" title="Primitive scalar typedefs and forward&#45;compatible aliases backing the FIFF type system." alt="" coords="683,93,847,119"/>
+<area shape="poly" title=" " alt="" coords="1183,42,852,94,851,89,1182,37"/>
+<area shape="rect" title=" " alt="" coords="1456,93,1537,119"/>
+<area shape="poly" title=" " alt="" coords="1323,43,1451,86,1449,91,1321,48"/>
+<area shape="rect" title=" " alt="" coords="1561,93,1635,119"/>
+<area shape="poly" title=" " alt="" coords="1347,43,1549,90,1548,96,1346,48"/>
+<area shape="rect" href="a01187.html" title="Export macro of mne_inv — Inverse source estimation (MNE, dSPM, sLORETA, dipole fitting)." alt="" coords="176,255,289,280"/>
+<area shape="poly" title=" " alt="" coords="201,118,229,241,224,242,195,119"/>
+<area shape="rect" title=" " alt="" coords="5,401,76,427"/>
+<area shape="poly" title=" " alt="" coords="170,121,135,141,101,169,69,207,48,241,33,279,21,328,21,360,30,388,25,390,16,360,15,328,28,277,43,239,64,204,97,165,132,136,168,116"/>
+<area shape="rect" title=" " alt="" coords="467,401,558,427"/>
+<area shape="poly" title=" " alt="" coords="191,120,176,150,161,190,155,236,158,258,166,279,186,308,208,325,270,351,351,375,454,398,453,403,350,380,268,356,205,329,182,311,161,281,153,259,150,236,156,189,171,148,186,118"/>
+<area shape="poly" title=" " alt="" coords="229,116,278,136,330,164,411,222,486,286,593,389,589,393,482,290,408,227,327,169,276,141,227,121"/>
+<area shape="poly" title=" " alt="" coords="172,121,144,140,131,153,122,168,104,216,102,257,110,300,122,353,135,388,130,390,117,354,105,301,97,258,99,215,117,165,127,150,141,136,169,117"/>
+<area shape="rect" href="a01121.html" title="Single equivalent current dipole (ECD) with position, moment and per&#45;fit goodness/χ² metrics." alt="" coords="233,174,317,199"/>
+<area shape="poly" title=" " alt="" coords="209,117,255,162,252,166,205,121"/>
+<area shape="rect" href="a03311.html" title="Text and path helpers in standard C++ for the QString calls the libraries use most." alt="" coords="281,328,456,353"/>
+<area shape="poly" title=" " alt="" coords="256,278,336,319,333,324,253,282"/>
+<area shape="rect" href="a03278.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="739,401,851,427"/>
+<area shape="poly" title=" " alt="" coords="438,351,726,399,725,404,437,356"/>
+<area shape="rect" title=" " alt="" coords="377,401,443,427"/>
+<area shape="poly" title=" " alt="" coords="378,352,399,388,394,391,373,355"/>
+<area shape="poly" title=" " alt="" coords="317,356,90,405,89,400,315,351"/>
+<area shape="poly" title=" " alt="" coords="393,351,478,393,476,397,391,356"/>
+<area shape="rect" title=" " alt="" coords="201,401,275,427"/>
+<area shape="poly" title=" " alt="" coords="349,356,272,397,270,392,346,351"/>
+<area shape="rect" title=" " alt="" coords="299,401,353,427"/>
+<area shape="poly" title=" " alt="" coords="364,355,342,391,338,388,359,352"/>
+<area shape="poly" title=" " alt="" coords="408,351,569,398,568,403,407,356"/>
+<area shape="poly" title=" " alt="" coords="456,349,979,403,978,409,456,354"/>
+<area shape="poly" title=" " alt="" coords="333,356,190,401,188,396,332,351"/>
+<area shape="poly" title=" " alt="" coords="271,201,248,244,243,241,267,198"/>
+<area shape="rect" title=" " alt="" coords="313,255,405,280"/>
+<area shape="poly" title=" " alt="" coords="290,198,339,243,335,247,286,201"/>
+<area shape="poly" title=" " alt="" coords="1258,353,865,406,865,401,1257,348"/>
+<area shape="poly" title=" " alt="" coords="1258,347,966,364,772,381,572,404,571,399,772,376,966,359,1258,342"/>
+<area shape="poly" title=" " alt="" coords="1258,351,655,411,654,406,1257,345"/>
+<area shape="poly" title=" " alt="" coords="1275,356,1100,400,1098,395,1274,351"/>
+<area shape="poly" title=" " alt="" coords="1258,346,736,365,427,382,295,393,190,404,189,399,294,387,427,377,736,360,1258,341"/>
+<area shape="poly" title=" " alt="" coords="1341,351,1413,392,1410,397,1338,356"/>
+<area shape="rect" title=" " alt="" coords="1197,401,1284,427"/>
+<area shape="poly" title=" " alt="" coords="1308,355,1265,394,1262,390,1305,351"/>
+<area shape="rect" title=" " alt="" coords="1309,401,1386,427"/>
+<area shape="poly" title=" " alt="" coords="1326,353,1340,388,1335,390,1321,355"/>
+<area shape="rect" title=" " alt="" coords="1113,401,1173,427"/>
+<area shape="poly" title=" " alt="" coords="1292,356,1186,398,1184,394,1290,351"/>
+<area shape="rect" title=" " alt="" coords="937,255,1003,280"/>
+<area shape="poly" title=" " alt="" coords="1094,209,1007,251,1005,246,1092,204"/>
+<area shape="poly" title=" " alt="" coords="689,121,606,141,573,154,553,168,539,195,534,224,536,255,544,286,569,344,597,389,592,391,565,346,539,288,531,256,529,224,534,193,549,165,571,149,605,136,687,116"/>
+<area shape="poly" title=" " alt="" coords="848,112,913,130,945,145,974,165,997,188,1014,216,1027,247,1036,278,1044,339,1045,387,1040,388,1039,340,1030,280,1022,249,1009,219,993,192,971,169,943,150,911,135,846,117"/>
+<area shape="poly" title=" " alt="" coords="683,119,606,137,567,151,530,169,496,196,474,224,453,253,418,282,378,301,344,309,310,315,270,330,216,362,171,395,168,391,213,358,268,326,309,310,343,304,377,296,415,278,449,250,470,221,492,192,527,164,565,146,605,132,682,114"/>
+<area shape="poly" title=" " alt="" coords="683,111,629,117,569,127,508,144,451,169,428,185,407,205,376,245,372,241,403,201,425,181,449,164,506,139,568,122,628,111,682,106"/>
+<area shape="poly" title=" " alt="" coords="848,114,900,132,925,146,947,165,959,182,966,202,973,241,967,241,961,204,954,185,943,168,922,151,898,137,846,119"/>
+<area shape="rect" href="a03419.html" title="Tag and block kinds of the MNE extensions of the FIFF format." alt="" coords="564,174,685,199"/>
+<area shape="poly" title=" " alt="" coords="745,121,659,170,656,165,743,117"/>
+<area shape="rect" href="a03461.html" title="Compact seconds + microseconds time record used by FIFF measurement, event and HPI tags." alt="" coords="845,174,933,199"/>
+<area shape="poly" title=" " alt="" coords="784,117,860,164,857,169,782,121"/>
+<area shape="rect" href="a03404.html" title="External&#45;data reference record describing type, endianness, size and offset of an out&#45;of&#45;file FIFF pa..." alt="" coords="709,174,820,199"/>
+<area shape="poly" title=" " alt="" coords="767,119,767,160,762,160,762,119"/>
+<area shape="rect" href="a00788.html" title="The measurement vocabulary of the data model: channel kinds, coil types, units, coordinate frames,..." alt="" coords="582,255,745,280"/>
+<area shape="poly" title=" " alt="" coords="633,198,654,241,649,243,628,201"/>
+<area shape="poly" title=" " alt="" coords="903,198,950,243,946,247,899,201"/>
+<area shape="rect" href="a03332.html" title="Export macro of mne_io — the file formats that read and write the data model of mne_core." alt="" coords="769,255,912,280"/>
+<area shape="poly" title=" " alt="" coords="884,201,857,244,853,242,879,198"/>
+<area shape="poly" title=" " alt="" coords="769,282,458,329,458,323,769,277"/>
+<area shape="poly" title=" " alt="" coords="795,197,928,247,926,252,794,202"/>
+<area shape="poly" title=" " alt="" coords="778,198,822,243,818,247,774,201"/>
 </map>
 </div>
 </div>
 <p><a href="a01124_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:mne_3A_3AbdipEcdRec" id="r_mne_3A_3AbdipEcdRec"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="a05652.html">mne::bdipEcdRec</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Binary-format dipole record for file I/O, storing fitted dipole parameters and error estimates.  <a href="a05652.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:mne" id="r_mne"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="a03485.html">mne</a></td></tr>
+<tr class="memdesc:a03485"><td class="mdescLeft">&#160;</td><td class="mdescRight">MNE-CPP: reading, processing, source estimation and acquisition of MEG/EEG data in standard C++. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:afa1fd63b64a5bef810a309e7a0d909e9" id="r_afa1fd63b64a5bef810a309e7a0d909e9"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#afa1fd63b64a5bef810a309e7a0d909e9">X</a> = 0</td></tr>
+<tr class="memitem:a65848ae7d72f2777f0067f8c25ea55a3" id="r_a65848ae7d72f2777f0067f8c25ea55a3"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#a65848ae7d72f2777f0067f8c25ea55a3">Y</a> = 1</td></tr>
+<tr class="memitem:a6e32866c8700c2dcba4d65020959ee30" id="r_a6e32866c8700c2dcba4d65020959ee30"><td class="memItemLeft">constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#a6e32866c8700c2dcba4d65020959ee30">Z</a> = 2</td></tr>
+</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Implementation of the static <a class="el" href="a05358.html" title="Independent Component Analysis using the FastICA algorithm (deflationary, logcosh nonlinearity).">ICA</a> component labeller. </p>
+<div class="textblock"><p>Implementation of <a class="el" href="a05656.html" title="mne::InvEcdSet">mne::InvEcdSet</a> including the <code></code>.dip and <code></code>.bdip readers/writers. </p>
 <p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2026 MNE-CPP Authors</p>
-<dl class="section author"><dt>Author</dt><dd>Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a> </dd></dl>
-<dl class="section since"><dt>Since</dt><dd>2.2.1 </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>May 2026 </dd></dl>
-<p>For each row of the ICA-source matrix the implementation scores the component against the EOG reference (maximum absolute Pearson correlation across EOG channels), against the ECG reference (same statistic across ECG channels) and against a muscle spectral heuristic (fraction of total power above 30 Hz estimated from a Hamming-windowed periodogram); whichever score first crosses its threshold determines the assigned IcaComponentLabel, otherwise the component is labelled <code>Brain</code>. Components labelled <code>Eog</code>, <code>Ecg</code> or <code>Muscle</code> are reported by MlIcaLabel::findArtifactComponents in the order required by the <a class="el" href="a05358.html" title="Independent Component Analysis using the FastICA algorithm (deflationary, logcosh nonlinearity).">ICA</a> reconstruction code so the calling pipeline can pass them straight through <code>apply</code> / <code>exclude</code>. </p>
+<dl class="section author"><dt>Author</dt><dd>Matti Hamalainen <a href="#" onclick="location.href='mai'+'lto:'+'msh'+'@n'+'mr.'+'mg'+'h.h'+'ar'+'var'+'d.'+'edu'; return false;">msh@n<span class="obfuscator">.nosp@m.</span>mr.m<span class="obfuscator">.nosp@m.</span>gh.ha<span class="obfuscator">.nosp@m.</span>rvar<span class="obfuscator">.nosp@m.</span>d.edu</a>; Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a> </dd></dl>
+<dl class="section since"><dt>Since</dt><dd>2.0.0 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>March 2026 </dd></dl>
+<p>Implements the dipole list management plus the file-format serialisation that keeps round-trip compatibility with mrilab (<code></code>.dip text format) and xfit (<code></code>.bdip binary format) so existing inspection tools continue to work on output produced by mne-cpp. </p>
 
-<p class="definition">Definition in file <a class="el" href="a01124_source.html">decoding_ica_label.cpp</a>.</p>
-</div></div><!-- contents -->
+<p class="definition">Definition in file <a class="el" href="a01124_source.html">inv_ecd_set.cpp</a>.</p>
+</div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="afa1fd63b64a5bef810a309e7a0d909e9" name="afa1fd63b64a5bef810a309e7a0d909e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa1fd63b64a5bef810a309e7a0d909e9">&#9670;&#160;</a></span>X</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int X = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="a01124_source.html#l00050">50</a> of file <a class="el" href="a01124_source.html">inv_ecd_set.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a65848ae7d72f2777f0067f8c25ea55a3" name="a65848ae7d72f2777f0067f8c25ea55a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65848ae7d72f2777f0067f8c25ea55a3">&#9670;&#160;</a></span>Y</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int Y = 1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="a01124_source.html#l00051">51</a> of file <a class="el" href="a01124_source.html">inv_ecd_set.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a6e32866c8700c2dcba4d65020959ee30" name="a6e32866c8700c2dcba4d65020959ee30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e32866c8700c2dcba4d65020959ee30">&#9670;&#160;</a></span>Z</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int Z = 2</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="a01124_source.html#l00052">52</a> of file <a class="el" href="a01124_source.html">inv_ecd_set.cpp</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
 Generated on <span class="timestamp"></span> for MNE-CPP by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1
