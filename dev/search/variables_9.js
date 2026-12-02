@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['job_0',['job',['../a06384.html#ae23ba057b5bfec617a54ad78f9b02a49',1,'mne::MNESssData']]],
-  ['join_1',['join',['../a07312.html#a3957e4f6800434a4c5af98ea92534464',1,'mne::viz::Pen']]]
+  ['job_0',['job',['../a05975.html#a49c29bcf36accd936b9d6a5457e1066f',1,'mne::InvSssData']]],
+  ['join_1',['join',['../a07303.html#a3957e4f6800434a4c5af98ea92534464',1,'mne::viz::Pen']]]
 ];
