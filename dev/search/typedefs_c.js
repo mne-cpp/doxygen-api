@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['opfunc_0',['OpFunc',['../a06308.html#a254aea28762f018cc32abd004aaa3d65',1,'mne::MnaOpRegistry']]]
+  ['opfunc_0',['OpFunc',['../a05411.html#a9ecd01acaac829e095e77c189bf93272',1,'mne::OperationRegistry']]]
 ];

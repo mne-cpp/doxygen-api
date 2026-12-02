@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['operatortype_0',['OperatorType',['../a06804.html#a5ca1422ec4c6b31312a77045b8ae6b69',1,'mne::viz::qt::MNEOperator']]],
-  ['overlayitem_1',['OverlayItem',['../a06616.html#ac395923c7327af7e865616a5c86ac1a2',1,'mne::viz::qt::BrainViewCore']]]
+  ['operationattributetype_0',['OperationAttributeType',['../a03443.html#a821402069275c1c11fb457fe774f4eea',1,'mne']]],
+  ['operatortype_1',['OperatorType',['../a06703.html#a5ca1422ec4c6b31312a77045b8ae6b69',1,'mne::viz::qt::MNEOperator']]],
+  ['overlayitem_2',['OverlayItem',['../a06515.html#ac395923c7327af7e865616a5c86ac1a2',1,'mne::viz::qt::BrainViewCore']]]
 ];

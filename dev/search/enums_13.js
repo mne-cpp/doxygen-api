@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['windowtype_0',['WindowType',['../a05484.html#aa9457d86037e70fe41a3cb6470b6b672',1,'mne::WelchPsd']]]
+  ['windowtype_0',['WindowType',['../a05323.html#ae66092da3aa907670ae028377efd3ae4',1,'mne::Spectrum']]]
 ];
