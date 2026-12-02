@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['udpdatagram_0',['UdpDatagram',['../a06443.html',1,'mne']]],
-  ['udpsocket_1',['UdpSocket',['../a06447.html',1,'mne::UdpSocket'],['../a08197.html',1,'UdpSocket']]],
-  ['unbiasedsquaredphaselagindex_2',['UnbiasedSquaredPhaseLagIndex',['../a05047.html',1,'mne']]]
+  ['udpdatagram_0',['UDPDatagram',['../a06428.html',1,'mne']]],
+  ['udpsocket_1',['UDPSocket',['../a06432.html',1,'mne::UDPSocket'],['../a08166.html',1,'UDPSocket']]],
+  ['unbiasedsquaredphaselagindex_2',['UnbiasedSquaredPhaseLagIndex',['../a05060.html',1,'mne']]]
 ];

@@ -9,7 +9,7 @@ var indexSectionsWithContent =
   6: "abcdefghilmnoprstuv",
   7: "abcdefghijklmoprstvw",
   8: "abcdefghijklmnopqrstuvwxz",
-  9: "acdjnost",
+  9: "acdjost",
   10: "abcdefilmnprsv",
   11: ":abdefilmnorstu",
   12: "s"

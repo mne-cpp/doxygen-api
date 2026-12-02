@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['qtsettingsstore_0',['QtSettingsStore',['../a06811.html#a2dad4aca89feaba1d64c90e7f27c0bcf',1,'mne::viz::qt::QtSettingsStore']]],
-  ['qttextmetrics_1',['QtTextMetrics',['../a06779.html#aed230d539d7647a3b5f48008e05694b9',1,'mne::viz::qt::QtTextMetrics']]],
-  ['queueddispatcher_2',['queuedDispatcher',['../a03644.html#a70dcb0fa87fd9cc257ca0a722e779916',1,'mne::viz::qt']]],
-  ['quickcontrolview_3',['QuickControlView',['../a06879.html#a3b1f4032f5fe698fd855e97a1157162e',1,'mne::viz::qt::QuickControlView']]]
+  ['qtsettingsstore_0',['QtSettingsStore',['../a06772.html#a2dad4aca89feaba1d64c90e7f27c0bcf',1,'mne::viz::qt::QtSettingsStore']]],
+  ['qttextmetrics_1',['QtTextMetrics',['../a06740.html#aed230d539d7647a3b5f48008e05694b9',1,'mne::viz::qt::QtTextMetrics']]],
+  ['queueddispatcher_2',['queuedDispatcher',['../a03636.html#a70dcb0fa87fd9cc257ca0a722e779916',1,'mne::viz::qt']]],
+  ['quickcontrolview_3',['QuickControlView',['../a06840.html#a3b1f4032f5fe698fd855e97a1157162e',1,'mne::viz::qt::QuickControlView']]]
 ];
