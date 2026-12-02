@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['readmode_0',['ReadMode',['../a04607.html#a579aa53137aebce116dee45a3d68d97d',1,'mne::StreamReader']]],
-  ['reportimageformat_1',['ReportImageFormat',['../a03610.html#af78e6d4cae9e593f6f6a341e4b47e725',1,'mne::viz']]],
-  ['ringmemorykind_2',['RingMemoryKind',['../a03443.html#a406540e1c5603b77be0cdd992daf1ac0',1,'mne']]],
-  ['rulersnap_3',['RulerSnap',['../a07863.html#a424734884528c34212cc220ad3818488',1,'mne::viz::TraceView']]]
+  ['readmode_0',['ReadMode',['../a04516.html#a579aa53137aebce116dee45a3d68d97d',1,'mne::StreamReader']]],
+  ['reportimageformat_1',['ReportImageFormat',['../a03519.html#af78e6d4cae9e593f6f6a341e4b47e725',1,'mne::viz']]],
+  ['ringmemorykind_2',['RingMemoryKind',['../a03350.html#a406540e1c5603b77be0cdd992daf1ac0',1,'mne']]],
+  ['rulersnap_3',['RulerSnap',['../a07700.html#a424734884528c34212cc220ad3818488',1,'mne::viz::TraceView']]]
 ];

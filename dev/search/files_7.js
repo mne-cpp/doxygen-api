@@ -1,7 +1,19 @@
 var searchData=
 [
-  ['head_5fposition_5fstream_2ecpp_0',['head_position_stream.cpp',['../a03413.html',1,'']]],
-  ['head_5fposition_5fstream_2eh_1',['head_position_stream.h',['../a03389.html',1,'']]],
-  ['hpi_5fpanel_2ecpp_2',['hpi_panel.cpp',['../a02846.html',1,'']]],
-  ['hpi_5fpanel_2eh_3',['hpi_panel.h',['../a02903.html',1,'']]]
+  ['head_5fposition_5fstream_2ecpp_0',['head_position_stream.cpp',['../a03320.html',1,'']]],
+  ['head_5fposition_5fstream_2eh_1',['head_position_stream.h',['../a03296.html',1,'']]],
+  ['hpi_5fdata_5fupdater_2ecpp_2',['hpi_data_updater.cpp',['../a01157.html',1,'']]],
+  ['hpi_5fdata_5fupdater_2eh_3',['hpi_data_updater.h',['../a01166.html',1,'']]],
+  ['hpi_5fdipole_5ffitter_2ecpp_4',['hpi_dipole_fitter.cpp',['../a01175.html',1,'']]],
+  ['hpi_5fdipole_5ffitter_2eh_5',['hpi_dipole_fitter.h',['../a01172.html',1,'']]],
+  ['hpi_5ffit_2ecpp_6',['hpi_fit.cpp',['../a01142.html',1,'']]],
+  ['hpi_5ffit_2eh_7',['hpi_fit.h',['../a01154.html',1,'']]],
+  ['hpi_5fmodel_5fparameters_2ecpp_8',['hpi_model_parameters.cpp',['../a01160.html',1,'']]],
+  ['hpi_5fmodel_5fparameters_2eh_9',['hpi_model_parameters.h',['../a01145.html',1,'']]],
+  ['hpi_5fpanel_2ecpp_10',['hpi_panel.cpp',['../a02825.html',1,'']]],
+  ['hpi_5fpanel_2eh_11',['hpi_panel.h',['../a02882.html',1,'']]],
+  ['hpi_5fsensor_5fset_2ecpp_12',['hpi_sensor_set.cpp',['../a01151.html',1,'']]],
+  ['hpi_5fsensor_5fset_2eh_13',['hpi_sensor_set.h',['../a01169.html',1,'']]],
+  ['hpi_5fsignal_5fmodel_2ecpp_14',['hpi_signal_model.cpp',['../a01148.html',1,'']]],
+  ['hpi_5fsignal_5fmodel_2eh_15',['hpi_signal_model.h',['../a01163.html',1,'']]]
 ];
