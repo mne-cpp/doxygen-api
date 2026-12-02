@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['softwarerenderer_0',['SoftwareRenderer',['../a07359.html#a1377fb3c06b2373822102fa564259958',1,'mne::viz::SoftwareBindings']]],
-  ['svgpaintengine_1',['SvgPaintEngine',['../a06647.html#aac07f73ffab1bb1ee959904e35917478',1,'mne::viz::qt::SvgWriter']]]
+  ['tcpserver_0',['TCPServer',['../a06319.html#ae4cfdb1814d91a8d28dadb49adda68f0',1,'mne::TCPSocket::TCPServer()'],['../a08057.html#ae4cfdb1814d91a8d28dadb49adda68f0',1,'TCPSocket::TCPServer()']]]
 ];

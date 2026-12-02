@@ -7,7 +7,7 @@ var searchData=
   ['invorientationtype_4',['InvOrientationType',['../a03443.html#a7d78d8daf8cb5095862156fafefb5bdb',1,'mne']]],
   ['invsourcespacetype_5',['InvSourceSpaceType',['../a03443.html#ab9e2fdfa7fbe410d7e61a85d018752f0',1,'mne']]],
   ['invtokenid_6',['InvTokenId',['../a03443.html#a079a81b0acac0fc8d8bd9f9302467245',1,'mne']]],
-  ['item_7',['Item',['../a07723.html#a21b6d5217566bb2f2deebd043f3e7879',1,'mne::viz::BrainViewOverlay']]],
-  ['itemrole_8',['ItemRole',['../a06403.html#a2a50b79fc69c28e957f6ee4db3b46286',1,'mne::viz::qt::AbstractTreeItem::ItemRole'],['../a03627.html#abbfc6b21f364a2bcda4e6cd37c5f1e79',1,'mne::viz::qt::ChannelInfoModelRoles::ItemRole'],['../a03628.html#af7da6cea254dcdc67dbb68bf94d0cec7',1,'mne::viz::qt::EvokedSetModelRoles::ItemRole']]],
-  ['itemtype_9',['ItemType',['../a06403.html#a3278f14fab14f2142afabb22ee203d83',1,'mne::viz::qt::AbstractTreeItem']]]
+  ['item_7',['Item',['../a07719.html#a21b6d5217566bb2f2deebd043f3e7879',1,'mne::viz::BrainViewOverlay']]],
+  ['itemrole_8',['ItemRole',['../a06399.html#a2a50b79fc69c28e957f6ee4db3b46286',1,'mne::viz::qt::AbstractTreeItem::ItemRole'],['../a03627.html#abbfc6b21f364a2bcda4e6cd37c5f1e79',1,'mne::viz::qt::ChannelInfoModelRoles::ItemRole'],['../a03628.html#af7da6cea254dcdc67dbb68bf94d0cec7',1,'mne::viz::qt::EvokedSetModelRoles::ItemRole']]],
+  ['itemtype_9',['ItemType',['../a06399.html#a3278f14fab14f2142afabb22ee203d83',1,'mne::viz::qt::AbstractTreeItem']]]
 ];

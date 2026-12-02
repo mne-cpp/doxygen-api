@@ -1,14 +1,22 @@
 var searchData=
 [
-  ['scale_0',['Scale',['../a07487.html#a5c2340fd7251406c1f2b8e7d867120ce',1,'mne::viz::SpectrumTable']]],
-  ['scenelayerkind_1',['SceneLayerKind',['../a03610.html#ae06cfd8962aea20b03b825b39fc6fe57',1,'mne::viz']]],
-  ['selectionmode_2',['SelectionMode',['../a07471.html#a9cec03d4064b3fc84b90e61f331ac562',1,'mne::viz::ItemList::SelectionMode'],['../a07475.html#ae44ecb935e20888ff1a97e6eb5b23d8a',1,'mne::viz::ItemTree::SelectionMode']]],
-  ['shadermode_3',['ShaderMode',['../a03610.html#a8935ec80ba85abea04a952030584fdaf',1,'mne::viz']]],
-  ['sliceorientation_4',['SliceOrientation',['../a03443.html#a811b01fcddbc7779574329328b16f2a9',1,'mne']]],
-  ['splitterhit_5',['SplitterHit',['../a03610.html#a0792cfcd38f6be7695a0c8e59231b560',1,'mne::viz']]],
-  ['status_6',['Status',['../a07623.html#a8cfc18067545e2d2886dd999bcfb790c',1,'mne::viz::ForwardPanel']]],
-  ['stimartifactmode_7',['StimArtifactMode',['../a03443.html#aad95ff5e0b960e8804fc3a826b9b5752',1,'mne']]],
-  ['style_8',['Style',['../a07171.html#a5bb2c7b170a812c29bc71f8e6e4f5526',1,'mne::viz::Brush::Style'],['../a07235.html#a7e0224d5b47a3b6e5edbdb1918f8ad39',1,'mne::viz::SettingField::Style']]],
-  ['stylemode_9',['StyleMode',['../a06675.html#a0b10a94345005054b6fd8f31fdc79ffe',1,'mne::viz::qt::AbstractView']]],
-  ['surfacerole_10',['SurfaceRole',['../a06435.html#a9947217531fd43b02c8b3e28a4765327',1,'mne::viz::qt::SurfaceTreeItem']]]
+  ['sampleformat_0',['SampleFormat',['../a03443.html#a16a24ae4f716fc29edc0a3fd31a70362',1,'mne']]],
+  ['samplelayout_1',['SampleLayout',['../a03443.html#a1e858996ebbad4a6cc90bb43ae2a60b7',1,'mne']]],
+  ['samplerounding_2',['SampleRounding',['../a03443.html#ab4e5d0ac56f4cce7a3ba0058035d725a',1,'mne']]],
+  ['samplescaling_3',['SampleScaling',['../a03443.html#aed814c4ffebafc418bc32dbb48f62f81',1,'mne']]],
+  ['scale_4',['Scale',['../a07483.html#a5c2340fd7251406c1f2b8e7d867120ce',1,'mne::viz::SpectrumTable']]],
+  ['scenelayerkind_5',['SceneLayerKind',['../a03610.html#ae06cfd8962aea20b03b825b39fc6fe57',1,'mne::viz']]],
+  ['selectionmode_6',['SelectionMode',['../a07467.html#a9cec03d4064b3fc84b90e61f331ac562',1,'mne::viz::ItemList::SelectionMode'],['../a07471.html#ae44ecb935e20888ff1a97e6eb5b23d8a',1,'mne::viz::ItemTree::SelectionMode']]],
+  ['shadermode_7',['ShaderMode',['../a03610.html#a8935ec80ba85abea04a952030584fdaf',1,'mne::viz']]],
+  ['sliceorientation_8',['SliceOrientation',['../a03443.html#a811b01fcddbc7779574329328b16f2a9',1,'mne']]],
+  ['splitterhit_9',['SplitterHit',['../a03610.html#a0792cfcd38f6be7695a0c8e59231b560',1,'mne::viz']]],
+  ['status_10',['Status',['../a07619.html#a8cfc18067545e2d2886dd999bcfb790c',1,'mne::viz::ForwardPanel']]],
+  ['stimartifactmode_11',['StimArtifactMode',['../a03443.html#aad95ff5e0b960e8804fc3a826b9b5752',1,'mne']]],
+  ['streamchannelkind_12',['StreamChannelKind',['../a03443.html#a97a20b766a7b3e38379cc19ed026d3d9',1,'mne']]],
+  ['streamdirection_13',['StreamDirection',['../a03443.html#ab88fc1d2de948fcdd6b3147fbcb555a3',1,'mne']]],
+  ['streamerrorcode_14',['StreamErrorCode',['../a03443.html#a1fa27ce8ca152f14372a4daa3e447593',1,'mne']]],
+  ['streamunit_15',['StreamUnit',['../a03443.html#a117cb4117df55bb8bb471bdd3afe0a35',1,'mne']]],
+  ['style_16',['Style',['../a07167.html#a5bb2c7b170a812c29bc71f8e6e4f5526',1,'mne::viz::Brush::Style'],['../a07231.html#a7e0224d5b47a3b6e5edbdb1918f8ad39',1,'mne::viz::SettingField::Style']]],
+  ['stylemode_17',['StyleMode',['../a06671.html#a0b10a94345005054b6fd8f31fdc79ffe',1,'mne::viz::qt::AbstractView']]],
+  ['surfacerole_18',['SurfaceRole',['../a06431.html#a9947217531fd43b02c8b3e28a4765327',1,'mne::viz::qt::SurfaceTreeItem']]]
 ];

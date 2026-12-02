@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['x_0',['x',['../a05947.html#ae698d8826d27d6d9a83778079e294366',1,'mne::InvDipole::x()'],['../a05947.html#a1386351cca0d4953b3a10f83f2873efd',1,'mne::InvDipole::x() const']]],
-  ['x_5flabel_1',['x_label',['../a07115.html#ac227a50756b1b0b2cc0000743b583146',1,'mne::viz::LineChart']]],
-  ['x_5fto_5fsample_2',['x_to_sample',['../a07427.html#a07d36acab7a1a9bf0fcff120e37a936e',1,'mne::viz::TraceBrowserClient']]]
+  ['x_0',['x',['../a05943.html#ae698d8826d27d6d9a83778079e294366',1,'mne::InvDipole::x()'],['../a05943.html#a1386351cca0d4953b3a10f83f2873efd',1,'mne::InvDipole::x() const']]],
+  ['x_5flabel_1',['x_label',['../a07111.html#ac227a50756b1b0b2cc0000743b583146',1,'mne::viz::LineChart']]],
+  ['x_5fto_5fsample_2',['x_to_sample',['../a07423.html#a07d36acab7a1a9bf0fcff120e37a936e',1,'mne::viz::TraceBrowserClient']]]
 ];

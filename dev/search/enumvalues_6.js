@@ -1,7 +1,7 @@
 var searchData=
 [
   ['gammamap_0',['GammaMAP',['../a03443.html#ade8f3f7441faae5bc61b2d7fc499975dab68bd15edce6ca712303f0482213bad7',1,'mne']]],
-  ['garbageatend_1',['GarbageAtEnd',['../a04655.html#a823f472537c744d5669474a47c40367ca858f768398db30d8d4582260f6c0f004',1,'mne::CborParseError::GarbageAtEnd'],['../a04707.html#a1fc193597f99172ff1a7909c0ec8846aa3250dbcd9a7550fbb88dc8bf4eca5580',1,'mne::JsonParseError::GarbageAtEnd']]],
+  ['garbageatend_1',['GarbageAtEnd',['../a04651.html#a823f472537c744d5669474a47c40367ca858f768398db30d8d4582260f6c0f004',1,'mne::CborParseError::GarbageAtEnd'],['../a04703.html#a1fc193597f99172ff1a7909c0ec8846aa3250dbcd9a7550fbb88dc8bf4eca5580',1,'mne::JsonParseError::GarbageAtEnd']]],
   ['getaveragedata_2',['GetAverageData',['../a03628.html#af7da6cea254dcdc67dbb68bf94d0cec7a41473704a01c5a6421fe7e8a649fb3f9',1,'mne::viz::qt::EvokedSetModelRoles']]],
   ['getchactivefilter_3',['GetChActiveFilter',['../a03627.html#abbfc6b21f364a2bcda4e6cd37c5f1e79ac8134d7abf80762c523e183c39582af9',1,'mne::viz::qt::ChannelInfoModelRoles']]],
   ['getchalias_4',['GetChAlias',['../a03627.html#abbfc6b21f364a2bcda4e6cd37c5f1e79ad91a4a3ad9da5a3bad98f987a02ad3fd',1,'mne::viz::qt::ChannelInfoModelRoles']]],
@@ -23,7 +23,7 @@ var searchData=
   ['gridrow_20',['GridRow',['../a03443.html#a079a81b0acac0fc8d8bd9f9302467245aea0170451f8dc65736d6911587777949',1,'mne']]],
   ['groupbegin_21',['GroupBegin',['../a03443.html#a079a81b0acac0fc8d8bd9f9302467245a9f6de6b0c88f7e7e76f3c38b1ffde36e',1,'mne']]],
   ['groupend_22',['GroupEnd',['../a03443.html#a079a81b0acac0fc8d8bd9f9302467245ad55e3afc2222bfd63fa7ee6b484c21c8',1,'mne']]],
-  ['gsr_23',['Gsr',['../a03443.html#a496b6599f73118baeac4515fc1b5883caa9997822ce98a9d16120c839fbdbcbb3',1,'mne']]],
-  ['gyroscope_24',['Gyroscope',['../a03443.html#a496b6599f73118baeac4515fc1b5883cabed99e5db57749f375e738c1c0258047',1,'mne::Gyroscope'],['../a03444.html#a2cd19ec92361159b182b6f31b690aaadabed99e5db57749f375e738c1c0258047',1,'mne::detail::Gyroscope']]],
+  ['gsr_23',['Gsr',['../a03443.html#a97a20b766a7b3e38379cc19ed026d3d9aa9997822ce98a9d16120c839fbdbcbb3',1,'mne']]],
+  ['gyroscope_24',['Gyroscope',['../a03446.html#a2cd19ec92361159b182b6f31b690aaadabed99e5db57749f375e738c1c0258047',1,'mne::detail::Gyroscope'],['../a03443.html#a97a20b766a7b3e38379cc19ed026d3d9abed99e5db57749f375e738c1c0258047',1,'mne::Gyroscope']]],
   ['gzip_25',['Gzip',['../a03443.html#af76048ca5b9e03df48fa1015e66062e3a2548e50da66f41afea53de1cbbf3b30c',1,'mne']]]
 ];
