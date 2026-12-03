@@ -1,7 +1,7 @@
 var searchData=
 [
   ['gammamap_0',['GammaMAP',['../a03290.html#aa9182a6f0823698223e45d6a21136f90ab68bd15edce6ca712303f0482213bad7',1,'mne']]],
-  ['garbageatend_1',['GarbageAtEnd',['../a04506.html#aadb4d521fb1a80ae11e6f22de950b8f6aff991900d94177753aeca31156149994',1,'mne::CBORParseError::GarbageAtEnd'],['../a04558.html#a59dc8b9976e901d67f6f666217b3cac2a54bcedd0bde0f34aab41a1e20f05e518',1,'mne::JSONParseError::GarbageAtEnd']]],
+  ['garbageatend_1',['GarbageAtEnd',['../a04446.html#aadb4d521fb1a80ae11e6f22de950b8f6aff991900d94177753aeca31156149994',1,'mne::CBORParseError::GarbageAtEnd'],['../a04498.html#a59dc8b9976e901d67f6f666217b3cac2a54bcedd0bde0f34aab41a1e20f05e518',1,'mne::JSONParseError::GarbageAtEnd']]],
   ['getaveragedata_2',['GetAverageData',['../a03478.html#a096d3dac0e6fbc9a050fdb3d07f8fd30a41473704a01c5a6421fe7e8a649fb3f9',1,'mne::viz::qt::EvokedSetModelRoles']]],
   ['getchactivefilter_3',['GetChActiveFilter',['../a03476.html#ad93528adaed3b616919ee02a9029f5b7ac8134d7abf80762c523e183c39582af9',1,'mne::viz::qt::ChannelInfoModelRoles']]],
   ['getchalias_4',['GetChAlias',['../a03476.html#ad93528adaed3b616919ee02a9029f5b7ad91a4a3ad9da5a3bad98f987a02ad3fd',1,'mne::viz::qt::ChannelInfoModelRoles']]],

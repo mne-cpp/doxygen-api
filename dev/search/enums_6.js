@@ -6,6 +6,6 @@ var searchData=
   ['gpudepthcompare_3',['GPUDepthCompare',['../a03462.html#ae2e7b2c31d3a1cbb8d32a7a7cc2ceac7',1,'mne::viz']]],
   ['gputopology_4',['GPUTopology',['../a03462.html#a89a5e9ac18ba36a5206fdc0999987bed',1,'mne::viz']]],
   ['gpuvertexformat_5',['GPUVertexFormat',['../a03462.html#a1e5320ea9be73fb7fa127d695de58b54',1,'mne::viz']]],
-  ['graphicsapi_6',['GraphicsApi',['../a06202.html#a48a6db3ac79c39e3f160d7312c18ee57',1,'mne::viz::qt::BrainWindow']]],
-  ['guimode_7',['GuiMode',['../a06330.html#a5881f822132ea9683121a1a0f3d714e8',1,'mne::viz::qt::AbstractView::GuiMode'],['../a07302.html#a866d7a2c8a6c22088ba5e0a12f723f1c',1,'mne::viz::Panel::GuiMode']]]
+  ['graphicsapi_6',['GraphicsApi',['../a06142.html#a48a6db3ac79c39e3f160d7312c18ee57',1,'mne::viz::qt::BrainWindow']]],
+  ['guimode_7',['GuiMode',['../a06270.html#a5881f822132ea9683121a1a0f3d714e8',1,'mne::viz::qt::AbstractView::GuiMode'],['../a07242.html#a866d7a2c8a6c22088ba5e0a12f723f1c',1,'mne::viz::Panel::GuiMode']]]
 ];

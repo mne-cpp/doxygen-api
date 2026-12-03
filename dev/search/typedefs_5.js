@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['factory_0',['Factory',['../a03718.html#a21b78e72890ba96b78968d9b35a78daf',1,'mne::DeviceRegistry::Factory'],['../a05906.html#a6c2c2f4f22b78c7d869b466fdd8fa1e4',1,'mne::InferenceBackendRegistry::Factory']]],
+  ['factory_0',['Factory',['../a03718.html#a21b78e72890ba96b78968d9b35a78daf',1,'mne::DeviceRegistry::Factory'],['../a05846.html#a6c2c2f4f22b78c7d869b466fdd8fa1e4',1,'mne::InferenceBackendRegistry::Factory']]],
   ['fiff_5fbyte_5ft_1',['fiff_byte_t',['../a03290.html#ae83626f2149619f650fedee476fe3e93',1,'mne']]],
   ['fiff_5fchar_5ft_2',['fiff_char_t',['../a03290.html#a47ba83422a6709c3632991d4612776f1',1,'mne']]],
   ['fiff_5fdata_5ft_3',['fiff_data_t',['../a03290.html#af14676029a614022d271ae3bf63b498f',1,'mne']]],
@@ -16,7 +16,7 @@ var searchData=
   ['fiff_5fuint_5ft_13',['fiff_uint_t',['../a03290.html#a3e3bad95849568d0480dfcc7f8a1ff26',1,'mne']]],
   ['fiff_5fulong_5ft_14',['fiff_ulong_t',['../a03290.html#a0809b0ea13f9872551a0a08b70e4ac4b',1,'mne']]],
   ['fiff_5fushort_5ft_15',['fiff_ushort_t',['../a03290.html#a5be381b2e29fc8b8f9f33b9f3e0c6fa3',1,'mne']]],
-  ['fwdfieldfunc_16',['fwdFieldFunc',['../a00527.html#a595357253facb390ab01145f2f2a09c0',1,'fwd_types.h']]],
-  ['fwdfieldgradfunc_17',['fwdFieldGradFunc',['../a00527.html#a67abc37ded4957ddd2b488a7fc4979a1',1,'fwd_types.h']]],
-  ['fwdvecfieldfunc_18',['fwdVecFieldFunc',['../a00527.html#ab75996ea9a12583d07ee30634165fb1c',1,'fwd_types.h']]]
+  ['fwdfieldfunc_16',['fwdFieldFunc',['../a02654.html#a595357253facb390ab01145f2f2a09c0',1,'fwd_types.h']]],
+  ['fwdfieldgradfunc_17',['fwdFieldGradFunc',['../a02654.html#a67abc37ded4957ddd2b488a7fc4979a1',1,'fwd_types.h']]],
+  ['fwdvecfieldfunc_18',['fwdVecFieldFunc',['../a02654.html#ab75996ea9a12583d07ee30634165fb1c',1,'fwd_types.h']]]
 ];
