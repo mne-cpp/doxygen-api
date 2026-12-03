@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/mri/mri_slicer.cpp File Reference</title>
+    <title>MNE-CPP: src/libs/mne/mri/nifti_reader.cpp File Reference</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -255,93 +255,155 @@ $(function() {
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
-  <div class="headertitle"><div class="title">mri_slicer.cpp File Reference</div></div>
+  <div class="headertitle"><div class="title">nifti_reader.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Implementation of mne::MRISlicer: per-orientation extraction with on-the-fly type promotion and per-volume normalisation.  
+<p>Implementation of mne::NIfTIReader: 348-byte header parse, byte-order auto-detect, sform/qform/pixdim transform reconstruction.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="a03182_source.html">mri_slicer.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="a03185_source.html">mri_volume.h</a>&quot;</code><br />
-<code>#include &lt;Eigen/LU&gt;</code><br />
-<code>#include &lt;algorithm&gt;</code><br />
-<code>#include &lt;array&gt;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="a03188_source.html">nifti_reader.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="a03197_source.html">mri_types.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="a03203_source.html">mri_volume.h</a>&quot;</code><br />
+<code>#include &lt;<a class="el" href="a02261_source.html">mne/io/fiff/fiff_constants.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a02693_source.html">mne/base/byte_stream.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a02726_source.html">mne/base/endian.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a02678_source.html">mne/base/log.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a02705_source.html">mne/base/string_utils.h</a>&gt;</code><br />
+<code>#include &lt;Eigen/Core&gt;</code><br />
+<code>#include &lt;bit&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;cstdio&gt;</code><br />
+<code>#include &lt;cstring&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Include dependency graph for mri_slicer.cpp:</div>
+Include dependency graph for nifti_reader.cpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="a03195.png" border="0" usemap="#asrc_2libs_2mne_2mri_2mri__slicer_8cpp" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2mri_2mri__slicer_8cpp" id="asrc_2libs_2mne_2mri_2mri__slicer_8cpp">
-<area shape="rect" title="Implementation of mne::MRISlicer: per&#45;orientation extraction with on&#45;the&#45;fly type promotion and per&#45;v..." alt="" coords="240,5,393,45"/>
-<area shape="rect" href="a03182.html" title="Orthogonal&#45;plane resampler that turns a 3D mne::MRIVolume into the 2D textures consumed by the slice ..." alt="" coords="15,93,112,119"/>
-<area shape="poly" title=" " alt="" coords="257,48,114,92,113,87,255,43"/>
-<area shape="rect" title=" " alt="" coords="35,167,91,192"/>
-<area shape="poly" title=" " alt="" coords="279,48,190,96,92,161,89,156,187,91,277,43"/>
-<area shape="rect" href="a03185.html" title="Format&#45;agnostic in&#45;memory representation of a 3D MRI volume plus its slice decomposition." alt="" coords="201,93,313,119"/>
-<area shape="poly" title=" " alt="" coords="304,47,276,84,272,81,300,44"/>
-<area shape="rect" title=" " alt="" coords="337,93,416,119"/>
-<area shape="poly" title=" " alt="" coords="333,44,361,81,357,84,329,47"/>
-<area shape="rect" title=" " alt="" coords="441,93,526,119"/>
-<area shape="poly" title=" " alt="" coords="358,43,447,85,445,90,355,48"/>
-<area shape="rect" title=" " alt="" coords="551,93,613,119"/>
-<area shape="poly" title=" " alt="" coords="381,43,538,89,537,94,379,48"/>
-<area shape="rect" href="a03188.html" title="Export macro of mne_mri — Volume I/O, voxel geometry and slice resampling for structural MRI data ins..." alt="" coords="116,167,219,192"/>
-<area shape="poly" title=" " alt="" coords="81,116,140,156,137,161,78,121"/>
-<area shape="rect" title=" " alt="" coords="177,240,269,265"/>
-<area shape="poly" title=" " alt="" coords="52,121,38,136,26,154,20,173,25,191,54,217,89,234,127,244,164,249,163,254,126,249,87,239,51,221,21,193,15,173,21,152,34,133,48,117"/>
-<area shape="poly" title=" " alt="" coords="66,119,66,153,61,153,61,119"/>
-<area shape="rect" title=" " alt="" coords="7,313,69,339"/>
-<area shape="poly" title=" " alt="" coords="51,121,31,141,15,168,8,202,11,238,19,272,29,300,24,301,14,273,6,239,3,202,10,166,27,138,47,117"/>
-<area shape="poly" title=" " alt="" coords="244,121,194,160,191,156,241,117"/>
-<area shape="poly" title=" " alt="" coords="256,120,231,227,226,226,251,119"/>
-<area shape="poly" title=" " alt="" coords="226,121,105,166,103,160,225,116"/>
-<area shape="poly" title=" " alt="" coords="266,118,280,146,294,185,298,228,293,248,283,267,262,288,241,301,219,308,196,311,145,310,83,316,83,311,145,305,196,305,218,303,239,297,259,284,278,264,288,246,292,227,289,186,275,148,261,120"/>
-<area shape="rect" href="a03179.html" title="Numeric type codes, layout constants, and sentinel values shared by every MRI reader." alt="" coords="345,167,443,192"/>
-<area shape="poly" title=" " alt="" coords="280,116,361,158,358,163,277,121"/>
-<area shape="rect" href="a01907.html" title="4x4 affine FIFF coordinate transform (FIFF_COORD_TRANS) annotated with source/destination coordinate&#45;..." alt="" coords="514,167,677,192"/>
-<area shape="poly" title=" " alt="" coords="311,116,528,161,527,166,310,121"/>
-<area shape="rect" title=" " alt="" coords="905,313,963,339"/>
-<area shape="poly" title=" " alt="" coords="313,114,325,116,466,128,650,143,741,156,824,175,891,201,917,219,936,238,943,253,946,269,944,300,938,300,941,270,938,255,932,242,913,223,888,206,822,180,740,161,649,148,466,133,324,121,312,119"/>
-<area shape="poly" title=" " alt="" coords="536,195,283,243,282,237,535,189"/>
-<area shape="rect" href="a01853.html" title="Export macro of mne_core — the data model, independent of file formats." alt="" coords="787,240,897,265"/>
-<area shape="poly" title=" " alt="" coords="636,189,790,234,788,239,634,195"/>
-<area shape="rect" href="a02687.html" title="Text and path helpers in standard C++ for the QString calls the libraries use most." alt="" coords="345,240,520,265"/>
-<area shape="poly" title=" " alt="" coords="570,194,473,237,471,232,568,190"/>
-<area shape="poly" title=" " alt="" coords="677,184,743,191,811,202,870,217,894,227,910,238,921,251,929,267,936,299,930,300,924,269,917,254,907,242,891,232,869,223,810,207,742,197,676,189"/>
-<area shape="rect" title=" " alt="" coords="708,313,805,339"/>
-<area shape="poly" title=" " alt="" coords="591,193,579,228,579,247,585,264,601,277,628,289,695,309,693,314,626,294,599,281,581,267,574,248,574,227,586,191"/>
-<area shape="rect" title=" " alt="" coords="595,240,673,265"/>
-<area shape="poly" title=" " alt="" coords="604,191,623,227,619,229,599,194"/>
-<area shape="rect" title=" " alt="" coords="697,240,763,265"/>
-<area shape="poly" title=" " alt="" coords="618,190,697,231,694,236,616,194"/>
-<area shape="poly" title=" " alt="" coords="354,268,231,288,84,316,83,311,230,283,353,263"/>
-<area shape="rect" href="a02681.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="571,313,683,339"/>
-<area shape="poly" title=" " alt="" coords="465,263,584,306,582,311,463,268"/>
-<area shape="rect" title=" " alt="" coords="94,313,161,339"/>
-<area shape="poly" title=" " alt="" coords="382,268,175,316,174,310,381,263"/>
-<area shape="rect" title=" " alt="" coords="185,313,256,339"/>
-<area shape="poly" title=" " alt="" coords="399,268,268,311,267,306,398,263"/>
-<area shape="rect" title=" " alt="" coords="281,313,371,339"/>
-<area shape="poly" title=" " alt="" coords="417,268,356,308,353,303,414,263"/>
-<area shape="rect" title=" " alt="" coords="395,313,470,339"/>
-<area shape="poly" title=" " alt="" coords="435,266,435,300,430,300,430,266"/>
-<area shape="rect" title=" " alt="" coords="494,313,547,339"/>
-<area shape="poly" title=" " alt="" coords="448,263,497,302,494,307,445,267"/>
-<area shape="poly" title=" " alt="" coords="513,263,891,316,891,321,513,268"/>
-<area shape="poly" title=" " alt="" coords="485,263,695,309,694,314,484,268"/>
+<div class="center"><img src="a03195.png" border="0" usemap="#asrc_2libs_2mne_2mri_2nifti__reader_8cpp" loading="lazy" alt=""/></div>
+<map name="asrc_2libs_2mne_2mri_2nifti__reader_8cpp" id="asrc_2libs_2mne_2mri_2nifti__reader_8cpp">
+<area shape="rect" title="Implementation of mne::NIfTIReader: 348&#45;byte header parse, byte&#45;order auto&#45;detect,..." alt="" coords="1587,5,1743,45"/>
+<area shape="rect" href="a03188.html" title="NIfTI&#45;1 single&#45;file (.nii / .nii.gz) volume reader producing the same per&#45;slice layout as the MGH rea..." alt="" coords="1665,93,1772,119"/>
+<area shape="poly" title=" " alt="" coords="1680,44,1705,80,1701,83,1676,47"/>
+<area shape="rect" href="a03203.html" title="Format&#45;agnostic in&#45;memory representation of a 3D MRI volume plus its slice decomposition." alt="" coords="1468,167,1580,192"/>
+<area shape="poly" title=" " alt="" coords="1649,48,1546,158,1542,155,1645,44"/>
+<area shape="rect" href="a03197.html" title="Numeric type codes, layout constants, and sentinel values shared by every MRI reader." alt="" coords="1020,240,1119,265"/>
+<area shape="poly" title=" " alt="" coords="1588,36,1462,57,1392,73,1325,96,1257,127,1193,165,1096,233,1093,229,1190,161,1255,123,1323,91,1391,68,1461,51,1587,31"/>
+<area shape="rect" href="a02705.html" title="Text and path helpers in standard C++ for the QString calls the libraries use most." alt="" coords="959,313,1134,339"/>
+<area shape="poly" title=" " alt="" coords="1588,34,1437,53,1351,71,1267,96,1184,121,1117,143,1088,157,1061,177,1035,204,1010,241,1006,256,1009,271,1027,301,1023,304,1004,273,1001,256,1006,239,1031,201,1057,173,1085,153,1115,138,1182,116,1266,91,1350,66,1436,48,1587,29"/>
+<area shape="rect" title=" " alt="" coords="1495,313,1587,339"/>
+<area shape="poly" title=" " alt="" coords="1620,48,1564,77,1502,118,1472,144,1446,173,1425,205,1411,241,1407,253,1410,264,1422,275,1442,286,1492,306,1490,311,1440,291,1419,279,1406,267,1402,253,1405,239,1421,203,1442,170,1469,140,1498,114,1561,72,1617,43"/>
+<area shape="rect" title=" " alt="" coords="1897,387,1964,412"/>
+<area shape="poly" title=" " alt="" coords="1744,23,1835,31,1883,40,1930,54,1971,74,2005,100,2028,135,2034,155,2036,178,2036,254,2028,293,2009,328,1984,357,1959,380,1956,376,1980,353,2005,325,2023,291,2031,254,2031,178,2029,156,2023,137,2001,104,1969,78,1928,59,1882,45,1834,36,1743,29"/>
+<area shape="rect" href="a02261.html" title="FIFF tag kinds, block kinds, type codes and enumerated values, including the MNE extensions." alt="" coords="2122,93,2313,119"/>
+<area shape="poly" title=" " alt="" coords="1744,35,2124,89,2123,94,1743,40"/>
+<area shape="rect" href="a02693.html" title="Seekable byte streams over memory and files, with big&#45;endian value I/O, in standard C++." alt="" coords="693,240,877,265"/>
+<area shape="poly" title=" " alt="" coords="1587,28,1425,29,1225,38,1126,46,1036,58,960,75,905,96,868,124,838,160,814,197,798,229,793,226,809,194,833,157,864,120,903,91,959,69,1035,53,1126,41,1225,32,1424,24,1587,23"/>
+<area shape="rect" href="a02726.html" title="Byte&#45;order conversion of integers and floating&#45;point values in standard C++." alt="" coords="1866,313,1945,339"/>
+<area shape="poly" title=" " alt="" coords="1708,43,1747,64,1786,91,1822,125,1849,165,1882,237,1902,299,1896,300,1877,238,1844,168,1818,128,1782,95,1744,69,1706,48"/>
+<area shape="rect" title=" " alt="" coords="2039,387,2078,412"/>
+<area shape="poly" title=" " alt="" coords="1744,32,1901,54,1973,71,2024,91,2050,108,2070,126,2082,148,2087,178,2087,254,2080,320,2068,374,2063,373,2075,319,2081,254,2081,178,2077,150,2066,129,2047,113,2021,96,1972,76,1900,60,1743,37"/>
+<area shape="rect" title=" " alt="" coords="823,313,884,339"/>
+<area shape="poly" title=" " alt="" coords="1587,32,1502,38,1399,49,1289,68,1181,96,1139,111,1107,126,1040,169,947,241,876,306,873,302,943,237,1037,164,1105,121,1137,106,1179,91,1288,63,1399,44,1502,33,1587,27"/>
+<area shape="rect" href="a02678.html" title="Logging: a std::format facade with a replaceable sink, the console and file writer,..." alt="" coords="335,313,457,339"/>
+<area shape="poly" title=" " alt="" coords="1587,32,1420,40,1212,53,1011,71,928,83,866,96,799,117,732,143,606,203,499,263,426,308,423,304,497,258,603,199,730,139,797,112,865,91,927,78,1010,66,1211,47,1420,34,1587,27"/>
+<area shape="rect" title=" " alt="" coords="2337,93,2399,119"/>
+<area shape="poly" title=" " alt="" coords="1744,28,1998,47,2159,66,2323,91,2323,96,2158,71,1998,53,1743,33"/>
+<area shape="rect" title=" " alt="" coords="2424,93,2491,119"/>
+<area shape="poly" title=" " alt="" coords="1744,27,2034,46,2220,64,2411,91,2410,96,2219,69,2033,51,1744,32"/>
+<area shape="rect" href="a03206.html" title="Export macro of mne_mri — Volume I/O, voxel geometry and slice resampling for structural MRI data ins..." alt="" coords="1613,240,1715,265"/>
+<area shape="poly" title=" " alt="" coords="1717,120,1676,228,1671,226,1712,118"/>
+<area shape="poly" title=" " alt="" coords="1688,121,1569,164,1568,159,1686,116"/>
+<area shape="rect" title=" " alt="" coords="1745,387,1815,412"/>
+<area shape="poly" title=" " alt="" coords="1759,116,1795,135,1812,148,1825,165,1836,193,1841,221,1840,251,1835,280,1817,334,1796,376,1792,373,1812,332,1830,279,1835,250,1836,222,1831,194,1820,168,1808,152,1792,139,1757,121"/>
+<area shape="rect" title=" " alt="" coords="1153,387,1212,412"/>
+<area shape="poly" title=" " alt="" coords="1726,118,1734,146,1741,184,1741,226,1737,247,1729,267,1709,297,1687,315,1660,328,1625,341,1568,360,1518,371,1473,376,1430,377,1340,377,1287,381,1226,389,1225,384,1287,375,1340,372,1430,372,1473,371,1518,366,1567,355,1623,336,1657,323,1684,311,1705,293,1724,264,1732,245,1735,225,1735,184,1729,147,1720,120"/>
+<area shape="rect" title=" " alt="" coords="1335,387,1398,412"/>
+<area shape="poly" title=" " alt="" coords="1736,117,1757,138,1774,166,1791,217,1794,261,1790,282,1781,303,1767,322,1747,341,1728,349,1696,357,1605,373,1412,396,1411,391,1604,368,1695,352,1727,344,1744,336,1763,318,1776,300,1785,281,1789,261,1785,218,1770,168,1753,141,1732,121"/>
+<area shape="poly" title=" " alt="" coords="1548,190,1630,231,1628,236,1545,194"/>
+<area shape="poly" title=" " alt="" coords="1468,191,1133,242,1132,237,1467,186"/>
+<area shape="rect" href="a01925.html" title="4x4 affine FIFF coordinate transform (FIFF_COORD_TRANS) annotated with source/destination coordinate&#45;..." alt="" coords="1143,240,1305,265"/>
+<area shape="poly" title=" " alt="" coords="1476,195,1286,239,1285,234,1475,189"/>
+<area shape="poly" title=" " alt="" coords="1489,195,1459,208,1431,224,1416,243,1416,253,1421,264,1445,283,1478,294,1514,299,1550,301,1581,302,1603,307,1610,312,1612,320,1601,340,1573,360,1533,372,1484,379,1431,383,1320,385,1226,390,1226,384,1319,379,1430,377,1484,374,1532,367,1570,355,1597,337,1607,319,1606,315,1601,312,1580,308,1550,306,1514,304,1476,299,1443,288,1417,267,1410,254,1411,242,1428,220,1456,203,1487,190"/>
+<area shape="poly" title=" " alt="" coords="1536,190,1602,263,1627,285,1638,296,1646,312,1651,327,1646,340,1630,353,1606,364,1544,381,1474,392,1412,398,1411,392,1473,386,1543,375,1605,359,1627,349,1642,337,1646,327,1642,314,1633,299,1624,289,1598,267,1532,194"/>
+<area shape="poly" title=" " alt="" coords="1528,192,1541,299,1536,300,1523,193"/>
+<area shape="rect" title=" " alt="" coords="1431,240,1487,265"/>
+<area shape="poly" title=" " alt="" coords="1515,194,1480,232,1477,228,1511,191"/>
+<area shape="rect" href="a01871.html" title="Export macro of mne_core — the data model, independent of file formats." alt="" coords="1361,313,1471,339"/>
+<area shape="poly" title=" " alt="" coords="1256,263,1373,306,1371,311,1254,268"/>
+<area shape="poly" title=" " alt="" coords="1196,268,1089,311,1087,306,1195,263"/>
+<area shape="poly" title=" " alt="" coords="1223,267,1192,374,1187,373,1218,265"/>
+<area shape="rect" title=" " alt="" coords="863,387,961,412"/>
+<area shape="poly" title=" " alt="" coords="1155,268,1028,292,976,305,948,316,937,328,929,342,918,373,913,372,924,340,933,325,945,311,974,300,1027,287,1154,263"/>
+<area shape="poly" title=" " alt="" coords="1276,263,1482,309,1481,314,1274,268"/>
+<area shape="rect" title=" " alt="" coords="5,387,83,412"/>
+<area shape="poly" title=" " alt="" coords="1143,267,1131,268,1008,277,903,280,725,280,640,281,548,286,445,297,323,316,258,330,193,348,87,384,85,379,191,343,256,325,322,311,444,292,548,281,639,276,725,275,903,275,1007,271,1130,263,1142,262"/>
+<area shape="poly" title=" " alt="" coords="1306,256,1698,284,1878,299,1959,311,1967,327,1966,344,1951,377,1946,374,1961,343,1962,328,1956,315,1877,304,1698,289,1305,262"/>
+<area shape="rect" href="a02699.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="393,387,505,412"/>
+<area shape="poly" title=" " alt="" coords="959,338,762,359,519,389,519,384,761,354,959,333"/>
+<area shape="rect" title=" " alt="" coords="1063,387,1129,412"/>
+<area shape="poly" title=" " alt="" coords="1057,337,1082,374,1078,377,1053,341"/>
+<area shape="poly" title=" " alt="" coords="1134,333,1731,391,1731,396,1134,338"/>
+<area shape="rect" title=" " alt="" coords="748,387,839,412"/>
+<area shape="poly" title=" " alt="" coords="1007,341,848,385,847,380,1005,336"/>
+<area shape="rect" title=" " alt="" coords="1236,387,1311,412"/>
+<area shape="poly" title=" " alt="" coords="1084,336,1224,380,1223,385,1082,341"/>
+<area shape="rect" title=" " alt="" coords="985,387,1039,412"/>
+<area shape="poly" title=" " alt="" coords="1043,340,1026,375,1021,373,1039,338"/>
+<area shape="poly" title=" " alt="" coords="1070,336,1150,378,1147,383,1067,341"/>
+<area shape="poly" title=" " alt="" coords="1026,341,947,382,945,378,1024,336"/>
+<area shape="poly" title=" " alt="" coords="1103,336,1322,384,1321,389,1102,341"/>
+<area shape="rect" href="a01844.html" title="The measurement vocabulary of the data model: channel kinds, coil types, units, coordinate frames,..." alt="" coords="2136,167,2299,192"/>
+<area shape="poly" title=" " alt="" coords="2220,119,2220,153,2215,153,2215,119"/>
+<area shape="poly" title=" " alt="" coords="694,262,607,280,563,295,521,316,488,344,465,377,460,374,485,341,519,311,560,290,605,275,693,257"/>
+<area shape="poly" title=" " alt="" coords="878,262,1030,282,1202,311,1254,324,1306,336,1425,355,1544,371,1731,391,1731,396,1543,377,1424,361,1305,341,1253,329,1201,316,1029,287,877,267"/>
+<area shape="poly" title=" " alt="" coords="742,268,709,280,680,296,670,305,664,315,663,326,668,337,681,353,698,366,736,384,734,388,695,370,677,357,663,340,658,326,659,313,666,302,677,292,707,275,740,263"/>
+<area shape="poly" title=" " alt="" coords="780,267,764,301,762,320,769,337,790,359,812,371,834,377,857,379,910,377,940,378,973,384,973,384,972,389,971,389,939,384,910,382,857,384,833,383,810,376,787,363,764,340,757,321,759,300,775,265"/>
+<area shape="poly" title=" " alt="" coords="788,265,793,301,800,321,812,337,837,351,872,361,962,372,1058,377,1140,384,1140,390,1058,383,961,377,871,366,835,356,809,341,795,323,787,303,782,266"/>
+<area shape="poly" title=" " alt="" coords="765,268,744,282,724,300,714,319,714,328,718,337,734,346,767,358,852,381,850,386,765,363,732,351,714,340,709,329,709,317,720,296,741,278,762,263"/>
+<area shape="poly" title=" " alt="" coords="878,261,1006,280,1146,311,1247,344,1331,379,1329,384,1245,349,1145,316,1005,286,877,267"/>
+<area shape="poly" title=" " alt="" coords="693,258,596,262,480,272,355,289,231,316,146,347,77,382,74,377,144,343,230,311,354,284,479,266,596,257,693,252"/>
+<area shape="poly" title=" " alt="" coords="878,257,1061,275,1168,291,1273,311,1311,324,1350,336,1482,359,1587,368,1692,373,1827,384,1884,390,1883,395,1826,389,1692,379,1587,374,1482,364,1349,341,1310,329,1271,316,1167,296,1061,281,877,263"/>
+<area shape="poly" title=" " alt="" coords="878,257,1853,319,1852,324,877,262"/>
+<area shape="rect" href="a02732.html" title="Error and Expected: why a reader or writer failed, as a value or as an exception." alt="" coords="532,313,596,339"/>
+<area shape="poly" title=" " alt="" coords="751,268,610,313,608,308,749,263"/>
+<area shape="poly" title=" " alt="" coords="798,264,835,301,831,305,795,268"/>
+<area shape="poly" title=" " alt="" coords="1887,341,1814,382,1811,377,1884,336"/>
+<area shape="poly" title=" " alt="" coords="1912,338,1925,373,1920,375,1907,340"/>
+<area shape="poly" title=" " alt="" coords="1931,336,2028,381,2026,386,1929,341"/>
+<area shape="rect" title=" " alt="" coords="1514,387,1606,412"/>
+<area shape="poly" title=" " alt="" coords="1866,338,1620,388,1619,383,1865,333"/>
+<area shape="poly" title=" " alt="" coords="596,326,820,342,977,359,1140,384,1139,389,976,364,820,347,596,331"/>
+<area shape="poly" title=" " alt="" coords="596,327,1410,384,1501,391,1500,396,1409,389,596,332"/>
+<area shape="rect" title=" " alt="" coords="641,387,724,412"/>
+<area shape="poly" title=" " alt="" coords="584,336,653,377,650,382,582,341"/>
+<area shape="rect" title=" " alt="" coords="303,387,369,412"/>
+<area shape="poly" title=" " alt="" coords="533,340,383,386,382,381,531,335"/>
+<area shape="rect" title=" " alt="" coords="530,387,617,412"/>
+<area shape="poly" title=" " alt="" coords="568,339,573,373,567,374,563,339"/>
+<area shape="rect" title=" " alt="" coords="218,387,278,412"/>
+<area shape="poly" title=" " alt="" coords="532,336,292,389,291,384,531,331"/>
+<area shape="poly" title=" " alt="" coords="407,337,435,374,430,377,403,341"/>
+<area shape="poly" title=" " alt="" coords="458,335,735,384,734,389,457,340"/>
+<area shape="poly" title=" " alt="" coords="458,330,520,336,693,347,829,351,966,360,1140,384,1139,389,965,365,829,356,693,352,520,341,458,336"/>
+<area shape="poly" title=" " alt="" coords="458,332,630,353,850,384,849,389,629,358,457,337"/>
+<area shape="poly" title=" " alt="" coords="458,331,520,336,744,347,920,350,1097,357,1200,368,1322,384,1321,390,1200,373,1096,363,920,355,744,352,520,341,458,336"/>
+<area shape="poly" title=" " alt="" coords="336,341,97,389,96,384,335,336"/>
+<area shape="poly" title=" " alt="" coords="388,341,357,378,352,374,384,337"/>
+<area shape="poly" title=" " alt="" coords="373,341,286,383,283,378,371,336"/>
+<area shape="rect" title=" " alt="" coords="107,387,194,412"/>
+<area shape="poly" title=" " alt="" coords="357,341,204,385,203,380,356,336"/>
 </map>
 </div>
 </div>
 <p><a href="a03194_source.html">Go to the source code of this file.</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Implementation of mne::MRISlicer: per-orientation extraction with on-the-fly type promotion and per-volume normalisation. </p>
+<div class="textblock"><p>Implementation of mne::NIfTIReader: 348-byte header parse, byte-order auto-detect, sform/qform/pixdim transform reconstruction. </p>
 <p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2026 MNE-CPP Authors</p>
 <dl class="section author"><dt>Author</dt><dd>Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a> </dd></dl>
-<dl class="section since"><dt>Since</dt><dd>2.2.0 </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>April 2026 </dd></dl>
-<p>Implements the three jobs the header advertises: (1) pick the right axis stride from the volume's <code></code>(dimX, dimY, dimZ) triple for the requested SliceOrientation; (2) iterate the voxel buffer in the on-disk type (UCHAR / SHORT / INT / FLOAT) and promote to the normalised <code>Eigen::MatrixXf</code> the viewer consumes &mdash; keeping the dispatch in one place so the four code paths stay byte-for-byte consistent; (3) compose the emitted <code>sliceToRas</code> as <code>volume.voxToSurfRAS()</code> * orientationAffine so any surface, source estimate or fiducial overlay placed in RAS lands in the right slice without recomputing the volume geometry. </p>
+<dl class="section since"><dt>Since</dt><dd>2.2.1 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>May 2026 </dd></dl>
+<p>Implements the three pieces the header documents: (1) a little-endian-by-default 348-byte header parse that flips to big-endian when <code>sizeof_hdr</code> fails its magic check and applies the swap uniformly to every multi-byte field; (2) the voxel reader, which respects <code>datatype</code> (UINT8 / INT16 / INT32 / FLOAT32, the four types we actually encounter in practice) and promotes to the matching MRISlice pixel buffer so round-tripping through CORFIFFWriter stays lossless; (3) the sform \u2192 qform \u2192 pixdim transform fallback chain (the same ordering nibabel and FSL use) that produces a single canonical voxel\u2192RAS affine regardless of how the source file was authored. The <code></code>.nii.gz path shares the MGZ zlib decoder so both compressed formats route through the same code. </p>
 
-<p class="definition">Definition in file <a class="el" href="a03194_source.html">mri_slicer.cpp</a>.</p>
+<p class="definition">Definition in file <a class="el" href="a03194_source.html">nifti_reader.cpp</a>.</p>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

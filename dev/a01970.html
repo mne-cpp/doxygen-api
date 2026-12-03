@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/fs/freesurfer_annotation.h File Reference</title>
+    <title>MNE-CPP: src/libs/mne/fs/label_utils.cpp File Reference</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -255,212 +255,115 @@ $(function() {
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
-  <div class="summary">
-<a href="#nested-classes">Classes</a> &#124;
-<a href="#namespaces">Namespaces</a>  </div>
-  <div class="headertitle"><div class="title">freesurfer_annotation.h File Reference</div></div>
+  <div class="headertitle"><div class="title">label_utils.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Reader for FreeSurfer per-vertex annotation (parcellation) files such as lh.aparc.annot.  
+<p>Implementation of mne::LabelUtils: grow / split labels on the surface mesh and convert between source-estimate matrices and labels.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="a02000_source.html">fs_global.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="a01964_source.html">freesurfer_color_table.h</a>&quot;</code><br />
-<code>#include &lt;<a class="el" href="a02687_source.html">mne/base/string_utils.h</a>&gt;</code><br />
-<code>#include &lt;Eigen/Core&gt;</code><br />
-<code>#include &lt;cstdint&gt;</code><br />
-<code>#include &lt;filesystem&gt;</code><br />
-<code>#include &lt;string&gt;</code><br />
-<code>#include &lt;vector&gt;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="a01985_source.html">label_utils.h</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;format&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;numeric&gt;</code><br />
+<code>#include &lt;unordered_map&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Include dependency graph for freesurfer_annotation.h:</div>
+Include dependency graph for label_utils.cpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="a01971.png" border="0" usemap="#asrc_2libs_2mne_2fs_2freesurfer__annotation_8h" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2fs_2freesurfer__annotation_8h" id="asrc_2libs_2mne_2fs_2freesurfer__annotation_8h">
-<area shape="rect" title="Reader for FreeSurfer per&#45;vertex annotation (parcellation) files such as lh.aparc...." alt="" coords="505,5,690,45"/>
-<area shape="rect" href="a02000.html" title="Export macro of mne_fs — FreeSurfer surface, annotation and parcellation I/O for mne&#45;cpp." alt="" coords="269,167,363,192"/>
-<area shape="poly" title=" " alt="" coords="564,48,350,162,348,158,561,43"/>
-<area shape="rect" href="a01964.html" title="In&#45;memory representation of a FreeSurfer colour/structure lookup table (FreeSurferColorLUT / embedded..." alt="" coords="573,93,750,119"/>
-<area shape="poly" title=" " alt="" coords="615,44,645,81,641,84,611,47"/>
-<area shape="rect" href="a02687.html" title="Text and path helpers in standard C++ for the QString calls the libraries use most." alt="" coords="387,167,562,192"/>
-<area shape="poly" title=" " alt="" coords="570,48,543,69,518,95,499,125,486,155,481,152,495,122,514,92,540,65,567,43"/>
-<area shape="rect" title=" " alt="" coords="5,240,96,265"/>
-<area shape="poly" title=" " alt="" coords="549,48,428,96,91,237,89,232,426,91,547,43"/>
-<area shape="rect" title=" " alt="" coords="741,240,800,265"/>
-<area shape="poly" title=" " alt="" coords="583,47,562,81,558,99,562,118,577,141,595,161,639,195,686,220,729,237,727,242,684,225,636,199,591,165,573,144,558,120,553,100,557,79,578,44"/>
-<area shape="rect" title=" " alt="" coords="851,240,914,265"/>
-<area shape="poly" title=" " alt="" coords="691,42,754,62,815,91,859,121,873,139,887,166,893,197,891,227,885,226,887,197,881,168,869,142,855,125,812,96,752,67,690,47"/>
-<area shape="rect" title=" " alt="" coords="689,167,781,192"/>
-<area shape="poly" title=" " alt="" coords="691,41,731,61,749,75,764,92,769,108,768,125,755,156,750,154,763,124,764,109,759,95,745,79,728,65,689,46"/>
-<area shape="rect" title=" " alt="" coords="805,167,872,192"/>
-<area shape="poly" title=" " alt="" coords="687,43,738,62,786,91,813,121,831,153,826,155,808,124,782,95,736,67,685,48"/>
-<area shape="poly" title=" " alt="" coords="606,121,377,168,376,163,605,116"/>
-<area shape="poly" title=" " alt="" coords="632,121,519,164,517,159,630,116"/>
-<area shape="poly" title=" " alt="" coords="663,119,665,153,670,173,678,190,702,215,730,233,728,237,698,219,674,194,665,174,660,154,658,119"/>
-<area shape="poly" title=" " alt="" coords="675,117,715,155,711,159,672,121"/>
-<area shape="poly" title=" " alt="" coords="691,116,798,159,796,164,689,121"/>
-<area shape="rect" href="a02681.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="419,240,531,265"/>
-<area shape="poly" title=" " alt="" coords="477,192,477,226,472,226,472,192"/>
-<area shape="rect" title=" " alt="" coords="555,240,621,265"/>
-<area shape="poly" title=" " alt="" coords="494,190,560,230,557,235,491,194"/>
-<area shape="rect" title=" " alt="" coords="646,240,717,265"/>
-<area shape="poly" title=" " alt="" coords="509,189,636,233,634,238,507,195"/>
-<area shape="poly" title=" " alt="" coords="400,195,110,242,109,237,399,189"/>
-<area shape="rect" title=" " alt="" coords="120,240,195,265"/>
-<area shape="poly" title=" " alt="" coords="423,195,209,242,208,237,422,189"/>
-<area shape="rect" title=" " alt="" coords="219,240,272,265"/>
-<area shape="poly" title=" " alt="" coords="439,195,286,242,284,237,437,189"/>
-<area shape="poly" title=" " alt="" coords="526,189,729,237,729,238,728,243,727,243,525,195"/>
-<area shape="rect" title=" " alt="" coords="297,240,394,265"/>
-<area shape="poly" title=" " alt="" coords="455,194,380,235,378,231,453,190"/>
-<area shape="poly" title=" " alt="" coords="541,189,838,241,837,246,540,195"/>
-</map>
-</div>
-</div><div class="textblock"><div class="dynheader">
-This graph shows which files directly or indirectly include this file:</div>
-<div class="dyncontent">
-<div class="center"><img src="a01972.png" border="0" usemap="#asrc_2libs_2mne_2fs_2freesurfer__annotation_8hdep" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2fs_2freesurfer__annotation_8hdep" id="asrc_2libs_2mne_2fs_2freesurfer__annotation_8hdep">
-<area shape="rect" title="Reader for FreeSurfer per&#45;vertex annotation (parcellation) files such as lh.aparc...." alt="" coords="2292,5,2477,45"/>
-<area shape="rect" href="a01949.html" title="Implementation of mne::FreeSurferAnnotation: parses FreeSurfer .annot per&#45;vertex parcellation files a..." alt="" coords="1151,93,1336,133"/>
-<area shape="poly" title=" " alt="" coords="2278,33,1873,52,1615,71,1356,96,1336,98,1336,93,1355,91,1615,65,1872,47,2278,27"/>
-<area shape="rect" href="a01982.html" title="Bi&#45;hemispheric pair of FreeSurfer annotations (lh + rh) for one parcellation atlas." alt="" coords="1412,93,1597,133"/>
-<area shape="poly" title=" " alt="" coords="2278,40,1598,106,1598,100,2278,34"/>
-<area shape="rect" href="a01961.html" title="Access header of mne_fs, FreeSurfer surfaces, labels and annotations, in a single include." alt="" coords="925,189,1071,214"/>
-<area shape="poly" title=" " alt="" coords="2278,29,2070,31,1815,40,1689,48,1573,60,1474,76,1400,96,1385,104,1375,115,1365,126,1348,136,1277,161,1218,169,1158,173,1082,184,1048,191,1047,186,1082,179,1157,168,1217,164,1276,155,1346,131,1361,121,1371,111,1382,100,1398,91,1473,71,1572,55,1689,43,1815,35,2070,26,2278,23"/>
-<area shape="rect" href="a01718.html" title="QStandardItemModel hierarchy that organises every 3&#45;D scene object (surfaces, sensors,..." alt="" coords="4441,93,4661,133"/>
-<area shape="poly" title=" " alt="" coords="2491,28,4441,105,4441,110,2491,34"/>
-<area shape="rect" href="a01676.html" title="Tree item wrapping a FreeSurfer mne::FreeSurferSurface plus optional mne::FreeSurferAnnotation parcel..." alt="" coords="4685,93,4951,133"/>
-<area shape="poly" title=" " alt="" coords="2491,23,2852,24,3390,32,4025,52,4353,69,4674,91,4685,92,4685,97,4674,96,4353,74,4025,57,3390,37,2852,29,2491,29"/>
-<area shape="rect" href="a01133.html" title="Renderable cortical / BEM mesh: CPU geometry, colour and annotation streams for the renderer." alt="" coords="3083,93,3244,133"/>
-<area shape="poly" title=" " alt="" coords="2491,36,3083,100,3082,106,2491,41"/>
-<area shape="rect" href="a01985.html" title="Implementation of mne::FreeSurferAnnotationSet: pairs lh and rh mne::FreeSurferAnnotation for whole&#45;b..." alt="" coords="1095,181,1280,221"/>
-<area shape="poly" title=" " alt="" coords="1422,140,1258,184,1256,179,1421,134"/>
-<area shape="poly" title=" " alt="" coords="1399,135,1393,136,1237,159,1082,184,1047,191,1046,186,1082,179,1237,153,1392,131,1398,130"/>
-<area shape="rect" href="a00491.html" title="Forward solution (gain matrix mapping source dipoles to sensor measurements)." alt="" coords="1305,189,1499,214"/>
-<area shape="poly" title=" " alt="" coords="1473,144,1418,190,1414,186,1470,140"/>
-<area shape="rect" href="a01343.html" title="ForwardPanel class definition." alt="" coords="1523,181,1694,221"/>
-<area shape="poly" title=" " alt="" coords="1540,140,1587,179,1584,183,1537,144"/>
-<area shape="rect" href="a03104.html" title="Implementation of mne::ConnectivityData &#45; the input/parameter container shared by every functional&#45;co..." alt="" coords="5,277,191,317"/>
-<area shape="poly" title=" " alt="" coords="1329,219,1292,224,1126,238,986,243,746,241,631,240,508,243,368,252,204,272,166,279,165,274,203,267,368,247,508,237,631,235,747,236,986,238,1126,233,1291,219,1329,214"/>
-<area shape="rect" href="a02009.html" title="Simulation utilities implementation." alt="" coords="215,284,431,309"/>
-<area shape="poly" title=" " alt="" coords="1329,219,1292,224,1163,236,1053,242,867,245,681,249,572,257,444,272,369,287,368,281,443,267,572,252,681,244,867,239,1053,237,1162,231,1291,219,1328,214"/>
-<area shape="rect" href="a02921.html" title="Streaming minimum&#45;norm inverse that follows each new noise covariance at little cost." alt="" coords="456,269,633,324"/>
-<area shape="poly" title=" " alt="" coords="1328,219,1292,224,1110,240,968,244,827,250,744,258,646,272,634,274,633,269,646,267,743,253,826,244,968,238,1110,234,1291,219,1327,214"/>
-<area shape="rect" href="a00584.html" title="ForwardSolver implementation — orchestrates source&#45;space, BEM/sphere model, coil&#45;set and compensation..." alt="" coords="658,277,847,317"/>
-<area shape="poly" title=" " alt="" coords="1325,219,1292,224,1170,238,1075,245,981,254,860,272,825,279,824,274,859,267,980,249,1075,240,1170,233,1291,219,1324,214"/>
-<area shape="rect" href="a00485.html" title="Implementation of mne::Forward." alt="" coords="872,284,1081,309"/>
-<area shape="poly" title=" " alt="" coords="1336,220,1093,272,1027,287,1026,281,1092,267,1335,214"/>
-<area shape="rect" href="a00572.html" title="Umbrella include header that exposes the full mne_fwd public surface in a single include." alt="" coords="1105,284,1272,309"/>
-<area shape="poly" title=" " alt="" coords="1364,222,1216,286,1214,281,1362,217"/>
-<area shape="rect" href="a02498.html" title="Implementation of the DICS beamformer pipeline (per&#45;frequency filter design + application paths)." alt="" coords="1297,277,1507,317"/>
-<area shape="poly" title=" " alt="" coords="1405,228,1405,276,1399,276,1399,228"/>
-<area shape="rect" href="a02513.html" title="Implementation of the LCMV beamformer pipeline (filter design + multiple application paths)." alt="" coords="1531,277,1742,317"/>
-<area shape="poly" title=" " alt="" coords="1444,216,1590,274,1588,279,1442,221"/>
-<area shape="rect" href="a02459.html" title="Implementation of the apply&#45;inverse / compute&#45;PSD convenience helpers declared in inv_convenience...." alt="" coords="1597,475,1746,515"/>
-<area shape="poly" title=" " alt="" coords="1482,214,1655,245,1756,267,1765,282,1767,296,1756,325,1739,343,1719,351,1700,358,1684,373,1674,399,1669,426,1671,474,1666,475,1664,426,1669,397,1680,371,1698,353,1718,346,1736,339,1752,323,1761,295,1760,284,1752,272,1654,250,1481,219"/>
-<area shape="rect" href="a02372.html" title="Pre&#45;computed inverse operator (whitened SVD of the forward model) for MNE/dSPM/sLORETA." alt="" coords="1951,277,2128,317"/>
-<area shape="poly" title=" " alt="" coords="1480,214,1512,219,1951,281,1950,286,1511,224,1480,219"/>
-<area shape="rect" href="a02486.html" title="Implementation of the resolution&#45;matrix analytics declared in resolution_matrix.h." alt="" coords="2419,379,2614,419"/>
-<area shape="poly" title=" " alt="" coords="1476,214,1512,219,1607,228,1688,233,1827,234,1965,240,2045,250,2140,267,2235,291,2328,320,2474,377,2473,382,2326,326,2234,296,2139,272,2045,255,1964,246,1827,240,1688,238,1607,234,1511,224,1475,219"/>
-<area shape="rect" href="a02552.html" title="Powell&#45;accelerated RAP&#45;MUSIC variant — replaces the exhaustive pair scan with a Powell line&#45;search re..." alt="" coords="2880,379,3081,419"/>
-<area shape="poly" title=" " alt="" coords="1474,214,1512,219,1754,226,2158,231,2561,242,2711,252,2765,259,2800,267,2850,290,2896,319,2964,377,2960,381,2893,324,2848,294,2798,272,2764,264,2711,257,2561,247,2158,236,1754,231,1511,224,1473,219"/>
-<area shape="rect" href="a02570.html" title="Recursively Applied and Projected MUSIC (RAP&#45;MUSIC) source&#45;localisation algorithm." alt="" coords="2637,277,2788,317"/>
-<area shape="poly" title=" " alt="" coords="1475,214,1512,219,1750,241,1936,249,2122,255,2361,267,2637,287,2637,292,2361,272,2122,260,1935,255,1749,246,1511,224,1475,219"/>
-<area shape="rect" href="a02942.html" title="Access header of mne_engine: includes its complete public API." alt="" coords="375,379,525,419"/>
-<area shape="poly" title=" " alt="" coords="512,336,470,381,466,377,508,333"/>
-<area shape="rect" href="a02915.html" title="Definition of the SourceEstimateStream Class." alt="" coords="549,372,727,427"/>
-<area shape="poly" title=" " alt="" coords="581,333,616,370,612,374,577,336"/>
-<area shape="poly" title=" " alt="" coords="1937,314,1812,339,1759,355,1724,374,1704,397,1690,424,1676,475,1671,474,1685,422,1700,394,1720,370,1757,350,1811,334,1936,309"/>
-<area shape="rect" href="a02471.html" title="Access header of mne_inv, inverse operators and methods, in a single include." alt="" coords="2437,482,2597,507"/>
-<area shape="poly" title=" " alt="" coords="2142,304,2194,312,2250,326,2306,344,2358,370,2375,383,2385,396,2395,410,2409,425,2454,456,2495,480,2493,484,2451,461,2406,429,2391,413,2381,399,2371,386,2355,374,2304,349,2248,331,2193,318,2141,309"/>
-<area shape="rect" href="a02375.html" title="Implementation of mne::InverseOperator." alt="" coords="1951,379,2128,419"/>
-<area shape="poly" title=" " alt="" coords="2042,331,2042,379,2037,379,2037,331"/>
-<area shape="rect" href="a02531.html" title="Linear minimum&#45;norm inverse solver — MNE, dSPM, sLORETA and eLORETA from a precomputed InverseOperato..." alt="" coords="1734,379,1926,419"/>
-<area shape="poly" title=" " alt="" coords="1989,325,1870,382,1868,377,1986,320"/>
-<area shape="rect" href="a02546.html" title="Implementation of mne::SNREstimate." alt="" coords="2153,379,2345,419"/>
-<area shape="poly" title=" " alt="" coords="2092,320,2211,377,2208,382,2090,325"/>
-<area shape="poly" title=" " alt="" coords="2142,316,2401,369,2434,377,2433,382,2400,375,2141,321"/>
-<area shape="poly" title=" " alt="" coords="1788,428,1705,477,1702,472,1785,424"/>
-<area shape="poly" title=" " alt="" coords="1916,420,1938,424,2075,445,2212,463,2437,485,2436,490,2211,468,2074,451,1938,429,1915,425"/>
-<area shape="rect" href="a02543.html" title="Implementation of the linear minimum&#45;norm solver including the eLORETA weight&#45;iteration loop." alt="" coords="1771,475,1969,515"/>
-<area shape="poly" title=" " alt="" coords="1846,431,1864,474,1859,476,1841,433"/>
-<area shape="poly" title=" " alt="" coords="2888,425,2868,429,2581,485,2580,479,2867,424,2887,420"/>
-<area shape="rect" href="a02564.html" title="Implementation of the Powell&#45;accelerated RAP&#45;MUSIC variant." alt="" coords="2873,475,3089,515"/>
-<area shape="poly" title=" " alt="" coords="2983,433,2983,475,2978,475,2978,433"/>
-<area shape="poly" title=" " alt="" coords="2699,330,2669,379,2628,429,2585,461,2543,484,2540,480,2582,457,2624,425,2665,376,2695,327"/>
-<area shape="poly" title=" " alt="" coords="2777,319,2931,377,2930,382,2775,324"/>
-<area shape="rect" href="a02561.html" title="Implementation of the RAP&#45;MUSIC scanning algorithm." alt="" coords="2689,379,2856,419"/>
-<area shape="poly" title=" " alt="" coords="2733,327,2764,378,2759,381,2729,330"/>
-<area shape="rect" href="a01715.html" title="Population helpers (addSurface / addBemSurface / addSensors / addDipoles / addSourceSpace / addNetwor..." alt="" coords="4898,181,5133,221"/>
-<area shape="poly" title=" " alt="" coords="4667,133,4914,179,4913,184,4666,138"/>
-<area shape="rect" href="a01643.html" title="BrainViewCore definition: scene&#45;model wiring, camera interaction, picking, 2&#45;D overlay and frame reco..." alt="" coords="4443,181,4660,221"/>
-<area shape="poly" title=" " alt="" coords="4554,147,4554,181,4549,181,4549,147"/>
-<area shape="rect" href="a01520.html" title="Access header of mne_viz_qt, the Qt backend of mne_viz, in a single include." alt="" coords="4685,181,4874,221"/>
-<area shape="poly" title=" " alt="" coords="4615,136,4730,179,4728,184,4613,141"/>
-<area shape="poly" title=" " alt="" coords="4875,136,4973,179,4971,184,4873,141"/>
-<area shape="poly" title=" " alt="" coords="4747,140,4611,184,4609,179,4746,135"/>
-<area shape="poly" title=" " alt="" coords="4806,147,4790,182,4785,180,4801,145"/>
-<area shape="rect" href="a01694.html" title="Tree&#45;item wrapping an FreeSurferSurface + FreeSurferAnnotation pair with shader&#45;mode storage." alt="" coords="5157,181,5437,221"/>
-<area shape="poly" title=" " alt="" coords="4937,133,5192,179,5191,184,4936,138"/>
-<area shape="poly" title=" " alt="" coords="3258,114,3468,119,3760,131,4093,150,4432,179,4442,180,4442,185,4431,184,4093,155,3759,136,3468,125,3257,119"/>
-<area shape="rect" href="a01646.html" title="Mouse&#45;ray unprojection plus Moller&#45;Trumbore triangle and sphere / cylinder intersection over all sele..." alt="" coords="3267,181,3457,221"/>
-<area shape="poly" title=" " alt="" coords="3221,136,3320,179,3317,184,3218,141"/>
-<area shape="rect" href="a01097.html" title="Loader implementations for FreeSurfer / MNE source&#45;space, BEM and FIFF inputs feeding the mne_viz_qt ..." alt="" coords="3481,181,3651,221"/>
-<area shape="poly" title=" " alt="" coords="3258,132,3482,179,3481,185,3257,137"/>
-<area shape="rect" href="a00989.html" title="BrainSnapshot class definition." alt="" coords="3675,181,3836,221"/>
-<area shape="poly" title=" " alt="" coords="3258,123,3446,146,3664,179,3675,181,3674,186,3663,184,3445,152,3258,128"/>
-<area shape="rect" href="a01142.html" title="BrainFrameComposer class definition." alt="" coords="3860,181,4048,221"/>
-<area shape="poly" title=" " alt="" coords="3258,119,3524,142,3849,179,3860,180,3859,186,3848,184,3524,147,3258,124"/>
-<area shape="rect" href="a01091.html" title="CPU mesh build, per&#45;vertex colour packing and QRhi vertex / index buffer management for cortical and ..." alt="" coords="4072,181,4233,221"/>
-<area shape="poly" title=" " alt="" coords="3258,115,3612,134,3836,153,4061,179,4072,180,4072,186,4060,184,3835,158,3611,139,3257,120"/>
-<area shape="rect" href="a01088.html" title="Procedural construction of icosahedron spheres, oriented plates, barbells, cylinders and batched poin..." alt="" coords="4257,181,4419,221"/>
-<area shape="poly" title=" " alt="" coords="3258,113,3441,119,3687,130,3965,149,4246,179,4258,180,4257,186,4246,184,3965,154,3686,135,3441,124,3258,119"/>
-<area shape="rect" href="a01058.html" title="Dense MEG / EEG field&#45;map matrix construction plus iso&#45;contour line&#45;strip generation on the target su..." alt="" coords="1718,181,1891,221"/>
-<area shape="poly" title=" " alt="" coords="3069,118,2859,122,2570,132,2239,152,2069,166,1904,184,1892,186,1891,180,1903,179,2069,161,2239,147,2570,127,2859,117,3069,113"/>
-<area shape="rect" href="a00992.html" title="STC file loading, per&#45;vertex activation interpolation and colormap packing onto the target cortical m..." alt="" coords="1916,181,2117,221"/>
-<area shape="poly" title=" " alt="" coords="3068,120,2660,140,2396,158,2130,184,2118,185,2118,180,2130,179,2396,153,2660,134,3068,115"/>
-<area shape="rect" href="a01106.html" title="Ownership glue between STCLoadingWorker, SourceEstimateOverlay and SourceStream for static and stream..." alt="" coords="2142,181,2345,221"/>
-<area shape="poly" title=" " alt="" coords="3069,123,2753,145,2555,162,2357,184,2346,185,2345,180,2356,179,2555,157,2752,140,3069,117"/>
-<area shape="rect" href="a01025.html" title="Wiring between the real&#45;time sensor data controller, the field mapper and the bound surface colour bu..." alt="" coords="2369,181,2617,221"/>
-<area shape="poly" title=" " alt="" coords="3069,129,2629,184,2617,186,2616,180,2628,179,3069,123"/>
-<area shape="rect" href="a01037.html" title="Background STC file parse plus per&#45;hemisphere sparse interpolation matrix construction." alt="" coords="2641,181,2875,221"/>
-<area shape="poly" title=" " alt="" coords="3070,137,2848,184,2846,179,3069,132"/>
-<area shape="rect" href="a00995.html" title="Implementation of per&#45;viewport SubView / ViewVisibilityProfile state and QSettings round&#45;trip." alt="" coords="2899,181,3060,221"/>
-<area shape="poly" title=" " alt="" coords="3112,142,3021,184,3018,179,3109,137"/>
-<area shape="rect" href="a01274.html" title="Access header of mne_viz: figures, views, panels, GPU frames, forms, view models and reports without ..." alt="" coords="3084,189,3243,214"/>
-<area shape="poly" title=" " alt="" coords="3166,147,3166,188,3161,188,3161,147"/>
+<div class="center"><img src="a01971.png" border="0" usemap="#asrc_2libs_2mne_2fs_2label__utils_8cpp" loading="lazy" alt=""/></div>
+<map name="asrc_2libs_2mne_2fs_2label__utils_8cpp" id="asrc_2libs_2mne_2fs_2label__utils_8cpp">
+<area shape="rect" title="Implementation of mne::LabelUtils: grow / split labels on the surface mesh and convert between source..." alt="" coords="1410,5,1563,45"/>
+<area shape="rect" href="a01985.html" title="Surface&#45;mesh label manipulation: grow, split into connected components, STC ↔ label conversion." alt="" coords="389,93,490,119"/>
+<area shape="poly" title=" " alt="" coords="1410,35,505,103,504,97,1409,30"/>
+<area shape="rect" title=" " alt="" coords="1273,387,1340,412"/>
+<area shape="poly" title=" " alt="" coords="1411,48,1370,67,1335,95,1320,115,1313,133,1310,178,1310,254,1309,373,1304,373,1305,254,1305,178,1308,131,1316,112,1331,91,1367,62,1409,43"/>
+<area shape="rect" title=" " alt="" coords="1345,93,1430,119"/>
+<area shape="poly" title=" " alt="" coords="1464,48,1415,87,1412,82,1461,43"/>
+<area shape="rect" title=" " alt="" coords="1455,93,1518,119"/>
+<area shape="poly" title=" " alt="" coords="1489,46,1489,79,1484,79,1484,46"/>
+<area shape="rect" title=" " alt="" coords="1542,93,1601,119"/>
+<area shape="poly" title=" " alt="" coords="1509,44,1551,82,1547,86,1505,48"/>
+<area shape="rect" title=" " alt="" coords="1625,93,1700,119"/>
+<area shape="poly" title=" " alt="" coords="1530,43,1625,85,1623,90,1528,48"/>
+<area shape="rect" title=" " alt="" coords="1724,93,1848,119"/>
+<area shape="poly" title=" " alt="" coords="1559,43,1730,87,1729,92,1558,48"/>
+<area shape="rect" href="a02018.html" title="Export macro of mne_fs — FreeSurfer surface, annotation and parcellation I/O for mne&#45;cpp." alt="" coords="264,240,357,265"/>
+<area shape="poly" title=" " alt="" coords="417,121,384,141,352,168,333,198,320,228,316,226,329,195,348,165,381,137,414,116"/>
+<area shape="rect" href="a02015.html" title="Reader and in&#45;memory representation of a FreeSurfer/MNE surface label (.label)." alt="" coords="101,167,168,192"/>
+<area shape="poly" title=" " alt="" coords="391,121,182,170,180,165,390,116"/>
+<area shape="rect" title=" " alt="" coords="147,240,239,265"/>
+<area shape="poly" title=" " alt="" coords="419,121,332,169,224,235,221,230,329,164,417,116"/>
+<area shape="rect" title=" " alt="" coords="108,387,166,412"/>
+<area shape="poly" title=" " alt="" coords="389,114,227,134,146,150,90,169,45,202,28,222,16,242,10,264,9,288,14,312,26,337,40,354,57,367,96,385,93,390,54,372,36,358,22,340,9,314,3,288,4,264,11,240,24,219,41,198,88,164,145,145,226,129,389,109"/>
+<area shape="rect" href="a02006.html" title="Reader and in&#45;memory representation of a single FreeSurfer triangular surface (e.g...." alt="" coords="363,167,516,192"/>
+<area shape="poly" title=" " alt="" coords="442,119,442,153,437,153,437,119"/>
+<area shape="rect" title=" " alt="" coords="1129,313,1182,339"/>
+<area shape="poly" title=" " alt="" coords="478,116,1117,310,1115,315,476,121"/>
+<area shape="rect" title=" " alt="" coords="1207,313,1270,339"/>
+<area shape="poly" title=" " alt="" coords="491,103,582,105,703,112,837,131,905,145,970,164,1043,195,1112,232,1214,302,1211,307,1109,237,1041,199,968,169,903,151,836,136,702,118,582,110,490,109"/>
+<area shape="rect" title=" " alt="" coords="821,167,957,192"/>
+<area shape="poly" title=" " alt="" coords="491,113,808,163,807,168,490,118"/>
+<area shape="poly" title=" " alt="" coords="164,190,270,232,268,237,162,194"/>
+<area shape="poly" title=" " alt="" coords="146,191,177,228,173,231,142,194"/>
+<area shape="rect" title=" " alt="" coords="460,387,526,412"/>
+<area shape="poly" title=" " alt="" coords="134,193,125,240,124,271,129,296,141,316,164,336,185,348,215,357,291,374,446,392,445,397,290,379,214,363,183,352,161,341,137,320,124,298,119,272,120,240,129,192"/>
+<area shape="rect" title=" " alt="" coords="174,313,265,339"/>
+<area shape="poly" title=" " alt="" coords="134,193,129,227,131,246,137,264,156,287,180,305,177,309,152,291,132,267,126,247,124,226,129,192"/>
+<area shape="poly" title=" " alt="" coords="102,194,69,213,54,226,42,241,30,267,26,289,30,312,42,337,53,352,66,363,96,381,94,386,63,368,49,355,37,340,25,313,21,289,25,265,37,239,50,222,66,208,100,190"/>
+<area shape="poly" title=" " alt="" coords="420,194,345,235,343,231,418,190"/>
+<area shape="poly" title=" " alt="" coords="401,195,247,239,245,234,399,189"/>
+<area shape="poly" title=" " alt="" coords="445,192,450,226,448,247,442,267,428,284,410,292,394,299,381,315,377,326,381,337,394,353,410,366,448,384,445,389,407,371,390,357,376,340,372,326,376,312,391,295,408,287,424,279,437,264,443,246,444,226,440,193"/>
+<area shape="poly" title=" " alt="" coords="442,193,436,229,428,249,415,267,392,282,358,295,279,315,278,310,356,290,390,277,411,263,423,247,431,227,437,192"/>
+<area shape="poly" title=" " alt="" coords="436,194,411,230,392,251,371,268,341,281,313,287,261,286,237,285,213,288,189,297,164,315,154,328,148,342,141,373,136,372,142,341,150,325,161,311,186,292,212,283,237,280,262,281,312,282,339,276,368,263,389,247,407,227,431,191"/>
+<area shape="rect" href="a02693.html" title="Seekable byte streams over memory and files, with big&#45;endian value I/O, in standard C++." alt="" coords="562,240,746,265"/>
+<area shape="poly" title=" " alt="" coords="475,189,608,233,606,238,473,195"/>
+<area shape="poly" title=" " alt="" coords="667,264,690,299,695,320,689,340,674,356,657,369,619,387,578,397,541,401,540,396,577,392,617,382,655,364,671,352,684,337,690,320,685,301,663,267"/>
+<area shape="poly" title=" " alt="" coords="582,268,284,316,279,317,278,312,283,311,581,263"/>
+<area shape="poly" title=" " alt="" coords="591,268,491,288,379,316,270,351,179,384,177,379,269,346,378,311,490,283,590,263"/>
+<area shape="rect" href="a02726.html" title="Byte&#45;order conversion of integers and floating&#45;point values in standard C++." alt="" coords="751,313,830,339"/>
+<area shape="poly" title=" " alt="" coords="678,263,758,305,755,309,675,268"/>
+<area shape="rect" title=" " alt="" coords="756,387,827,412"/>
+<area shape="poly" title=" " alt="" coords="747,262,891,284,950,297,980,311,986,326,980,340,962,351,927,364,841,388,840,383,925,359,960,347,976,337,981,326,977,315,948,302,890,289,746,267"/>
+<area shape="rect" href="a02732.html" title="Error and Expected: why a reader or writer failed, as a value or as an exception." alt="" coords="1041,313,1105,339"/>
+<area shape="poly" title=" " alt="" coords="734,263,1023,311,1028,312,1027,317,1022,316,733,268"/>
+<area shape="rect" href="a02699.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="854,313,966,339"/>
+<area shape="poly" title=" " alt="" coords="696,263,857,307,855,312,695,268"/>
+<area shape="rect" title=" " alt="" coords="390,313,452,339"/>
+<area shape="poly" title=" " alt="" coords="618,268,465,314,464,309,616,263"/>
+<area shape="rect" title=" " alt="" coords="476,313,553,339"/>
+<area shape="poly" title=" " alt="" coords="633,268,550,309,548,305,631,263"/>
+<area shape="poly" title=" " alt="" coords="747,261,939,284,1116,311,1115,316,939,290,746,267"/>
+<area shape="rect" title=" " alt="" coords="578,313,675,339"/>
+<area shape="poly" title=" " alt="" coords="652,267,638,302,634,300,647,265"/>
+<area shape="poly" title=" " alt="" coords="747,257,948,276,1069,291,1194,311,1193,316,1069,296,948,281,746,263"/>
+<area shape="poly" title=" " alt="" coords="752,339,541,389,539,384,750,334"/>
+<area shape="rect" title=" " alt="" coords="694,387,732,412"/>
+<area shape="poly" title=" " alt="" coords="780,341,738,379,734,375,776,337"/>
+<area shape="poly" title=" " alt="" coords="793,339,794,373,789,373,788,339"/>
+<area shape="rect" title=" " alt="" coords="851,387,943,412"/>
+<area shape="poly" title=" " alt="" coords="809,336,870,377,867,381,806,341"/>
+<area shape="poly" title=" " alt="" coords="1041,334,979,341,512,378,180,398,180,393,511,373,978,336,1040,329"/>
+<area shape="poly" title=" " alt="" coords="1046,341,940,384,938,379,1044,336"/>
+<area shape="rect" title=" " alt="" coords="968,387,1050,412"/>
+<area shape="poly" title=" " alt="" coords="1065,341,1030,378,1027,375,1061,337"/>
+<area shape="poly" title=" " alt="" coords="1106,335,1261,381,1259,386,1105,340"/>
+<area shape="rect" title=" " alt="" coords="1075,387,1162,412"/>
+<area shape="poly" title=" " alt="" coords="1083,338,1106,374,1101,377,1078,340"/>
+<area shape="rect" title=" " alt="" coords="1186,387,1246,412"/>
+<area shape="poly" title=" " alt="" coords="1097,336,1181,378,1179,383,1095,341"/>
 </map>
 </div>
 </div>
 <p><a href="a01970_source.html">Go to the source code of this file.</a></p>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Classes</h2></td></tr>
-<tr class="memitem:mne_3A_3AFreeSurferAnnotation" id="r_mne_3A_3AFreeSurferAnnotation"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="a05274.html">mne::FreeSurferAnnotation</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Single-hemisphere FreeSurfer parcellation: vertex → region label plus embedded colortable.  <a href="a05274.html#details">More...</a><br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
-Namespaces</h2></td></tr>
-<tr class="memitem:mne" id="r_mne"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="a03272.html">mne</a></td></tr>
-<tr class="memdesc:a03272"><td class="mdescLeft">&#160;</td><td class="mdescRight">MNE-CPP: reading, processing, source estimation and acquisition of MEG/EEG data in standard C++. <br /></td></tr>
-</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Reader for FreeSurfer per-vertex annotation (parcellation) files such as lh.aparc.annot. </p>
-<p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2012-2026 MNE-CPP Authors</p>
-<dl class="section author"><dt>Author</dt><dd>Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a>; Matti Hamalainen <a href="#" onclick="location.href='mai'+'lto:'+'msh'+'@n'+'mr.'+'mg'+'h.h'+'ar'+'var'+'d.'+'edu'; return false;">msh@n<span class="obfuscator">.nosp@m.</span>mr.m<span class="obfuscator">.nosp@m.</span>gh.ha<span class="obfuscator">.nosp@m.</span>rvar<span class="obfuscator">.nosp@m.</span>d.edu</a>; Gabriel Motta <a href="#" onclick="location.href='mai'+'lto:'+'gab'+'ri'+'elb'+'en'+'mot'+'ta'+'@gm'+'ai'+'l.c'+'om'; return false;">gabri<span class="obfuscator">.nosp@m.</span>elbe<span class="obfuscator">.nosp@m.</span>nmott<span class="obfuscator">.nosp@m.</span>a@gm<span class="obfuscator">.nosp@m.</span>ail.c<span class="obfuscator">.nosp@m.</span>om</a>; Juan GPC <a href="#" onclick="location.href='mai'+'lto:'+'jga'+'rc'+'iap'+'ri'+'eto'+'@m'+'gh.'+'ha'+'rva'+'rd'+'.ed'+'u'; return false;">jgarc<span class="obfuscator">.nosp@m.</span>iapr<span class="obfuscator">.nosp@m.</span>ieto@<span class="obfuscator">.nosp@m.</span>mgh.<span class="obfuscator">.nosp@m.</span>harva<span class="obfuscator">.nosp@m.</span>rd.e<span class="obfuscator">.nosp@m.</span>du</a>; Lorenz Esch <a href="#" onclick="location.href='mai'+'lto:'+'lor'+'en'+'z.e'+'sc'+'h@t'+'u-'+'ilm'+'en'+'au.'+'de'; return false;">loren<span class="obfuscator">.nosp@m.</span>z.es<span class="obfuscator">.nosp@m.</span>ch@tu<span class="obfuscator">.nosp@m.</span>-ilm<span class="obfuscator">.nosp@m.</span>enau.<span class="obfuscator">.nosp@m.</span>de</a> </dd></dl>
-<dl class="section since"><dt>Since</dt><dd>0.1.0 </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>July 2012 </dd></dl>
-<p>A FreeSurfer <code></code>.annot file assigns one parcellation label to each surface vertex and ships the colour-lookup table needed to render it. It is the output of <code>mris_ca_label</code> / <code>mri_annotation2label</code> and is produced by <code>recon-all</code> for every standard atlas (Desikan-Killiany <code>aparc</code>, Destrieux <code>aparc.a2009s</code>, <code>aparc.DKTatlas40</code>, Brodmann <code>BA</code>, …). The file is big-endian and has the layout:</p>
-<ul>
-<li><code>int32</code> num_vertices</li>
-<li><code>num_vertices</code> × (<code>int32</code> vertex_index, <code>int32</code> packed_rgba_label)</li>
-<li>optional <code>TAG_OLD_COLORTABLE / <code>TAG_NEW_COLORTABLE</code> block</code> carrying the embedded colortable (struct names + RGBA), parsed into an <a class="el" href="a05282.html" title="mne::FreeSurferColorTable">mne::FreeSurferColorTable</a></li>
-</ul>
-<p>The per-vertex label is the <code>int32</code> obtained by packing <code>R</code> + (G ≪ 8) + (B ≪ 16) + (A ≪ 24) of the assigned region’s colortable entry; reverse mapping from packed value to colortable row yields the anatomical name. Format reference: <code>utils/read_annotation.c</code> in FreeSurfer.</p>
-<p>This class loads one hemisphere; combine two instances via <a class="el" href="a05278.html" title="mne::FreeSurferAnnotationSet">mne::FreeSurferAnnotationSet</a> for whole-brain parcellations. </p>
+<div class="textblock"><p>Implementation of mne::LabelUtils: grow / split labels on the surface mesh and convert between source-estimate matrices and labels. </p>
+<p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2026 MNE-CPP Authors</p>
+<dl class="section author"><dt>Author</dt><dd>Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a> </dd></dl>
+<dl class="section since"><dt>Since</dt><dd>2.2.1 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>May 2026 </dd></dl>
 
-<p class="definition">Definition in file <a class="el" href="a01970_source.html">freesurfer_annotation.h</a>.</p>
+<p class="definition">Definition in file <a class="el" href="a01970_source.html">label_utils.cpp</a>.</p>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
