@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['value_5ftype_0',['value_type',['../a04564.html#a8967d102c16a72f1ddbc0e4e875a0821',1,'mne::CborArray::value_type'],['../a04568.html#ad29b03286098fc8049506da86fc46e10',1,'mne::CborMap::value_type'],['../a04616.html#a833d37cdfb573723426be088e391d28a',1,'mne::JsonArray::value_type'],['../a04620.html#a8daf1fbc2b4bcdfbf284d891be2a5022',1,'mne::JsonObject::value_type'],['../a04948.html#a19366d00fc0afbf53b6c2319e95c7e46',1,'mne::Annotations::value_type'],['../a04984.html#a06524ed6d9ff4975b06ea10cef353407',1,'mne::DigPointSet::value_type']]],
-  ['vector6t_1',['Vector6T',['../a05768.html#a8ac155815c59a36f0a5ea994c53c38b4',1,'mne::RAPMUSIC']]],
-  ['vectorxt_2',['VectorXT',['../a05768.html#ad03214897d00b38b5ff78dde5d0a72aa',1,'mne::RAPMUSIC']]]
+  ['value_5ftype_0',['value_type',['../a04490.html#a82ee24de99105c59a42f02ee4a0b761c',1,'mne::CBORArray::value_type'],['../a04494.html#a66798a273afffec7d0bf0537b2b699d5',1,'mne::CBORMap::value_type'],['../a04542.html#aa9be9d9eed5734108f9337b711056df9',1,'mne::JSONArray::value_type'],['../a04546.html#a551abe95dcd57eed9ffbbe27a11966c5',1,'mne::JSONObject::value_type'],['../a04874.html#a19366d00fc0afbf53b6c2319e95c7e46',1,'mne::Annotations::value_type'],['../a04918.html#a06524ed6d9ff4975b06ea10cef353407',1,'mne::DigPointSet::value_type']]],
+  ['vector6t_1',['Vector6T',['../a05642.html#a8ac155815c59a36f0a5ea994c53c38b4',1,'mne::RAPMUSIC']]],
+  ['vectorxt_2',['VectorXT',['../a05642.html#ad03214897d00b38b5ff78dde5d0a72aa',1,'mne::RAPMUSIC']]]
 ];

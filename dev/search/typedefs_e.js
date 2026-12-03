@@ -1,8 +1,8 @@
 var searchData=
 [
-  ['rejectmask_0',['RejectMask',['../a06208.html#a7aad9b55c3a452b2f0a5ade2f4baa971',1,'mne::MultipleComparisonCorrection']]],
-  ['ringmatrix_1',['RingMatrix',['../a05296.html#afb91aea150ab58539e8829305b458e51',1,'mne::RawDisplayBuffer']]],
-  ['rowmajormatrixmap_2',['RowMajorMatrixMap',['../a06036.html#abf9bf8f60d08bf658706e63e8d584641',1,'mne::InferenceTensor']]],
-  ['rowmajormatrixxf_3',['RowMajorMatrixXf',['../a05712.html#aca299e0cc30dbb5b845a74bd198f4725',1,'mne::InvRawData::RowMajorMatrixXf'],['../a06036.html#a019c48f2a0a07e0c7545d917dcd55d25',1,'mne::InferenceTensor::RowMajorMatrixXf'],['../a03350.html#a5280a61e1d6ecdf9aea09628312c848e',1,'mne::RowMajorMatrixXf']]],
-  ['rowvectorpair_4',['RowVectorPair',['../a03520.html#a93b995fe4c4569d9e00c58f48018f256',1,'mne::viz::qt']]]
+  ['rejectmask_0',['RejectMask',['../a06062.html#a7aad9b55c3a452b2f0a5ade2f4baa971',1,'mne::MultipleComparisonCorrection']]],
+  ['ringmatrix_1',['RingMatrix',['../a05230.html#afb91aea150ab58539e8829305b458e51',1,'mne::RawDisplayBuffer']]],
+  ['rowmajormatrixmap_2',['RowMajorMatrixMap',['../a05890.html#abf9bf8f60d08bf658706e63e8d584641',1,'mne::InferenceTensor']]],
+  ['rowmajormatrixxf_3',['RowMajorMatrixXf',['../a05482.html#a6a473e28011e1d7e075bb117dcb3604a',1,'mne::detail::EvokedValues::RowMajorMatrixXf'],['../a05498.html#a13564a238683540dc3f7acd1c07ee02e',1,'mne::detail::FilteredRawReader::RowMajorMatrixXf'],['../a05890.html#a019c48f2a0a07e0c7545d917dcd55d25',1,'mne::InferenceTensor::RowMajorMatrixXf'],['../a03275.html#ac5d0490469146caa28f85d419de25fd9',1,'mne::detail::RowMajorMatrixXf']]],
+  ['rowvectorpair_4',['RowVectorPair',['../a03443.html#a93b995fe4c4569d9e00c58f48018f256',1,'mne::viz::qt']]]
 ];

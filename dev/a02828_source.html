@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/viz/panels/raw_view_panel.cpp Source File</title>
+    <title>MNE-CPP: src/libs/mne/dsp/ica/ica.cpp Source File</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -243,12 +243,12 @@ $(function() {
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_87a455bccb09a92130c26a11a880c98a.html">libs</a></li><li class="navelem"><a href="dir_de8d7b2be0853d2f0086a3319b31e7e9.html">mne</a></li><li class="navelem"><a href="dir_7f26cea5f09c0c445243a1d522f12b80.html">viz</a></li><li class="navelem"><a href="dir_f64214c4723465cedec5fe9c7de42b31.html">panels</a></li>  </ul>
+<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_87a455bccb09a92130c26a11a880c98a.html">libs</a></li><li class="navelem"><a href="dir_de8d7b2be0853d2f0086a3319b31e7e9.html">mne</a></li><li class="navelem"><a href="dir_b79f7367980074b5febc9da517d2cbd5.html">dsp</a></li><li class="navelem"><a href="dir_7749f2418324e76684bbaf854b27aeff.html">ica</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
-  <div class="headertitle"><div class="title">raw_view_panel.cpp</div></div>
+  <div class="headertitle"><div class="title">ica.cpp</div></div>
 </div><!--header-->
 <div class="contents">
 <a href="a02828.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">//=============================================================================================================</span></div>
@@ -257,331 +257,265 @@ $(function() {
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">// INCLUDES</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">//=============================================================================================================</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="a02753.html">raw_view_panel.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="a02837.html">ica.h</a>&quot;</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">// STL INCLUDES</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;<a class="code" href="a03047.html">mne/base/log.h</a>&gt;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &lt;charconv&gt;</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#include &lt;system_error&gt;</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">// EIGEN INCLUDES</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &lt;Eigen/Dense&gt;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">// STL INCLUDES</span></div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">// USED NAMESPACES</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keyword">using namespace </span><a class="code hl_namespace" href="a03519.html">mne::viz</a>;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#include &lt;random&gt;</span></div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">// DEFINE STATIC METHODS</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">// USED NAMESPACES</span></div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment">//=============================================================================================================</span></div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">namespace</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>{</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">using namespace </span><a class="code hl_namespace" href="a03272.html">mne</a>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keyword">using namespace </span>Eigen;</div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* kZoom = <span class="stringliteral">&quot;viewZoomFactor&quot;</span>;</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* kWindow = <span class="stringliteral">&quot;viewWindowSize&quot;</span>;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* kSpacer = <span class="stringliteral">&quot;distanceTimeSpacer&quot;</span>;</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* kSignal = <span class="stringliteral">&quot;signalColor&quot;</span>;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* kBackground = <span class="stringliteral">&quot;backgroundColor&quot;</span>;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* kImageType = <span class="stringliteral">&quot;imageType&quot;</span>;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* kScreenshot = <span class="stringliteral">&quot;makeScreenshot&quot;</span>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment">// STATIC MEMBER DEFINITIONS</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment">// PRIVATE HELPERS</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment">//=============================================================================================================</span></div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* kBlue = <span class="stringliteral">&quot;#0000ff&quot;</span>;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* kWhite = <span class="stringliteral">&quot;#ffffff&quot;</span>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">namespace</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>{</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>} <span class="comment">// namespace</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment">// DEFINE MEMBER METHODS</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="foldopen" id="foldopen00059" data-start="{" data-end="}">
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="a07500.html#adce0a3177ce9d04f1062b0134dab8e4c">   59</a></span><a class="code hl_function" href="a07500.html#adce0a3177ce9d04f1062b0134dab8e4c">RawViewPanel::RawViewPanel</a>(<span class="keyword">const</span> std::vector&lt;std::string&gt;&amp; shown)</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>: <a class="code hl_function" href="a07484.html#aba28b9a36a434836b2965e3c411991be">Panel</a>(<span class="stringliteral">&quot;FiffRawViewSettings&quot;</span>, <span class="stringliteral">&quot;Fiff Raw View Settings&quot;</span>)</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>{</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <a class="code hl_function" href="a07484.html#aa33e4c9ec92e8dbe168249081cc15fa3">set_width</a>(330);</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keyword">const</span> <span class="keyword">auto</span> hidden = [&amp;shown](<span class="keyword">const</span> <span class="keywordtype">char</span>* control) {</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keywordflow">return</span> !shown.empty() &amp;&amp; std::ranges::none_of(shown, [control](<span class="keyword">const</span> std::string&amp; name) { <span class="keywordflow">return</span> name == control; });</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    };</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <a class="code hl_class" href="a07072.html">SettingsForm</a>&amp; f = <a class="code hl_function" href="a07484.html#a967b9036eed424b2610ac500b6da2c52">form</a>();</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <a class="code hl_struct" href="a07068.html">SettingField</a> <a class="code hl_function" href="a07500.html#a089558bc95a86ee36e0c87767170e1b7">zoom</a>;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <a class="code hl_function" href="a07500.html#a089558bc95a86ee36e0c87767170e1b7">zoom</a>.key = kZoom;</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <a class="code hl_function" href="a07500.html#a089558bc95a86ee36e0c87767170e1b7">zoom</a>.kind = <a class="code hl_enumvalue" href="a07068.html#abeb22bd79bc4c1822b9122f849d6ab20ad909d38d705ce75386dd86e611a82f5b">SettingField::Kind::Double</a>;</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <a class="code hl_function" href="a07500.html#a089558bc95a86ee36e0c87767170e1b7">zoom</a>.label = <span class="stringliteral">&quot;Number of channels:&quot;</span>;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <a class="code hl_function" href="a07500.html#a089558bc95a86ee36e0c87767170e1b7">zoom</a>.default_value = 16.0;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <a class="code hl_function" href="a07500.html#a089558bc95a86ee36e0c87767170e1b7">zoom</a>.minimum = 1.0;</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <a class="code hl_function" href="a07500.html#a089558bc95a86ee36e0c87767170e1b7">zoom</a>.maximum = 100.0;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <a class="code hl_function" href="a07500.html#a089558bc95a86ee36e0c87767170e1b7">zoom</a>.decimals = 0;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <a class="code hl_function" href="a07500.html#a089558bc95a86ee36e0c87767170e1b7">zoom</a>.hidden = hidden(<span class="stringliteral">&quot;numberChannels&quot;</span>);</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    f.<a class="code hl_function" href="a07072.html#a26357c120cf3160e7d88fd20110b1cad">add</a>(std::move(<a class="code hl_function" href="a07500.html#a089558bc95a86ee36e0c87767170e1b7">zoom</a>));</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keywordtype">void</span> gramSchmidt(VectorXd&amp; w, <span class="keyword">const</span> MatrixXd&amp; W, <span class="keywordtype">int</span> iComp)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>{</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; iComp; ++j) {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        w -= w.dot(W.row(j)) * W.row(j).transpose();</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    }</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>}</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>} <span class="comment">// anonymous namespace</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="comment">// MEMBER DEFINITIONS</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="foldopen" id="foldopen00070" data-start="{" data-end="}">
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="a05086.html#a2066a32ad1cc4b0ecdc5cb8e9d0b84d5">   70</a></span><a class="code hl_class" href="a05086.html">ICA</a> <a class="code hl_function" href="a05086.html#a2066a32ad1cc4b0ecdc5cb8e9d0b84d5">ICA::run</a>(<span class="keyword">const</span> MatrixXd&amp; matData,</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>             <span class="keywordtype">int</span> nComponents,</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>             <span class="keywordtype">int</span> maxIter,</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>             <span class="keywordtype">double</span> tol,</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>             <span class="keywordtype">int</span> randomSeed)</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>{</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> nCh = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(matData.rows());</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> nSamples = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(matData.cols());</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <a class="code hl_struct" href="a07068.html">SettingField</a> window;</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    window.<a class="code hl_variable" href="a07068.html#a206b05d7f1e3a23b3035b1e53f0d1ce3">key</a> = kWindow;</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    window.<a class="code hl_variable" href="a07068.html#ae1e654529f64d9a229e7de1ecf32e229">kind</a> = <a class="code hl_enumvalue" href="a07068.html#abeb22bd79bc4c1822b9122f849d6ab20a1686a6c336b71b36d77354cea19a8b52">SettingField::Kind::Int</a>;</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    window.<a class="code hl_variable" href="a07068.html#af6c847b31d97ac5501bc450002cd0b8f">label</a> = <span class="stringliteral">&quot;Window size:&quot;</span>;</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    window.<a class="code hl_variable" href="a07068.html#a7f4797b3c26711991509bd3529b2b970">unit</a> = <span class="stringliteral">&quot; s&quot;</span>;</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    window.<a class="code hl_variable" href="a07068.html#abd1bf66a0e729d613c8eeb3147a72330">default_value</a> = 10;</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    window.<a class="code hl_variable" href="a07068.html#a1e2c578ed4e38d956195aedd71dee82b">minimum</a> = 1;</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    window.<a class="code hl_variable" href="a07068.html#ac21eebc268d81524846ff15c6f8dc82b">maximum</a> = 120;</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    window.<a class="code hl_variable" href="a07068.html#a1e9d2b8b75dbe2541d156d305b4e176b">decimals</a> = 0;</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    window.<a class="code hl_variable" href="a07068.html#a1cb7dc6989163e6cc4d37e9cb673834f">hidden</a> = hidden(<span class="stringliteral">&quot;windowSize&quot;</span>);</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    f.<a class="code hl_function" href="a07072.html#a26357c120cf3160e7d88fd20110b1cad">add</a>(std::move(window));</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <a class="code hl_struct" href="a07068.html">SettingField</a> spacer;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    spacer.<a class="code hl_variable" href="a07068.html#a206b05d7f1e3a23b3035b1e53f0d1ce3">key</a> = kSpacer;</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    spacer.<a class="code hl_variable" href="a07068.html#ae1e654529f64d9a229e7de1ecf32e229">kind</a> = <a class="code hl_enumvalue" href="a07068.html#abeb22bd79bc4c1822b9122f849d6ab20a458b9dcc0921f46b1192427426d59c10">SettingField::Kind::Choice</a>;</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    spacer.<a class="code hl_variable" href="a07068.html#af6c847b31d97ac5501bc450002cd0b8f">label</a> = <span class="stringliteral">&quot;Time spacer every (ms):&quot;</span>;</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    spacer.<a class="code hl_variable" href="a07068.html#a7d0747be218f0cfc1c02bc14ea38cb4d">choices</a> = {{<span class="stringliteral">&quot;100&quot;</span>, <span class="stringliteral">&quot;100&quot;</span>}, {<span class="stringliteral">&quot;200&quot;</span>, <span class="stringliteral">&quot;200&quot;</span>}, {<span class="stringliteral">&quot;500&quot;</span>, <span class="stringliteral">&quot;500&quot;</span>}, {<span class="stringliteral">&quot;1000&quot;</span>, <span class="stringliteral">&quot;1000&quot;</span>}};</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    spacer.<a class="code hl_variable" href="a07068.html#abd1bf66a0e729d613c8eeb3147a72330">default_value</a> = std::string(<span class="stringliteral">&quot;1000&quot;</span>);</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    spacer.<a class="code hl_variable" href="a07068.html#a1cb7dc6989163e6cc4d37e9cb673834f">hidden</a> = hidden(<span class="stringliteral">&quot;distanceSpacers&quot;</span>);</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    f.<a class="code hl_function" href="a07072.html#a26357c120cf3160e7d88fd20110b1cad">add</a>(std::move(spacer));</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <a class="code hl_struct" href="a07068.html">SettingField</a> signal;</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    signal.<a class="code hl_variable" href="a07068.html#a206b05d7f1e3a23b3035b1e53f0d1ce3">key</a> = kSignal;</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    signal.<a class="code hl_variable" href="a07068.html#ae1e654529f64d9a229e7de1ecf32e229">kind</a> = <a class="code hl_enumvalue" href="a07068.html#abeb22bd79bc4c1822b9122f849d6ab20acb5feb1b7314637725a2e73bdc9f7295">SettingField::Kind::Color</a>;</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    signal.<a class="code hl_variable" href="a07068.html#af6c847b31d97ac5501bc450002cd0b8f">label</a> = <span class="stringliteral">&quot;Signal Color:&quot;</span>;</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    signal.<a class="code hl_variable" href="a07068.html#abd1bf66a0e729d613c8eeb3147a72330">default_value</a> = std::string(kBlue);</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    signal.<a class="code hl_variable" href="a07068.html#a1cb7dc6989163e6cc4d37e9cb673834f">hidden</a> = hidden(<span class="stringliteral">&quot;signalColor&quot;</span>);</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    f.<a class="code hl_function" href="a07072.html#a26357c120cf3160e7d88fd20110b1cad">add</a>(std::move(signal));</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <a class="code hl_struct" href="a07068.html">SettingField</a> background;</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    background.<a class="code hl_variable" href="a07068.html#a206b05d7f1e3a23b3035b1e53f0d1ce3">key</a> = kBackground;</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    background.<a class="code hl_variable" href="a07068.html#ae1e654529f64d9a229e7de1ecf32e229">kind</a> = <a class="code hl_enumvalue" href="a07068.html#abeb22bd79bc4c1822b9122f849d6ab20acb5feb1b7314637725a2e73bdc9f7295">SettingField::Kind::Color</a>;</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    background.<a class="code hl_variable" href="a07068.html#af6c847b31d97ac5501bc450002cd0b8f">label</a> = <span class="stringliteral">&quot;Background Color:&quot;</span>;</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    background.<a class="code hl_variable" href="a07068.html#abd1bf66a0e729d613c8eeb3147a72330">default_value</a> = std::string(kWhite);</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    background.<a class="code hl_variable" href="a07068.html#a1cb7dc6989163e6cc4d37e9cb673834f">hidden</a> = hidden(<span class="stringliteral">&quot;backgroundColor&quot;</span>);</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    f.<a class="code hl_function" href="a07072.html#a26357c120cf3160e7d88fd20110b1cad">add</a>(std::move(background));</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <a class="code hl_struct" href="a07068.html">SettingField</a> imageType;</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    imageType.<a class="code hl_variable" href="a07068.html#a206b05d7f1e3a23b3035b1e53f0d1ce3">key</a> = kImageType;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    imageType.<a class="code hl_variable" href="a07068.html#ae1e654529f64d9a229e7de1ecf32e229">kind</a> = <a class="code hl_enumvalue" href="a07068.html#abeb22bd79bc4c1822b9122f849d6ab20a458b9dcc0921f46b1192427426d59c10">SettingField::Kind::Choice</a>;</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    imageType.<a class="code hl_variable" href="a07068.html#af6c847b31d97ac5501bc450002cd0b8f">label</a> = <span class="stringliteral">&quot;Image type:&quot;</span>;</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    imageType.<a class="code hl_variable" href="a07068.html#a7d0747be218f0cfc1c02bc14ea38cb4d">choices</a> = {{<span class="stringliteral">&quot;PNG&quot;</span>, <span class="stringliteral">&quot;PNG&quot;</span>}, {<span class="stringliteral">&quot;SVG&quot;</span>, <span class="stringliteral">&quot;SVG&quot;</span>}};</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    imageType.<a class="code hl_variable" href="a07068.html#abd1bf66a0e729d613c8eeb3147a72330">default_value</a> = std::string(<span class="stringliteral">&quot;PNG&quot;</span>);</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    imageType.<a class="code hl_variable" href="a07068.html#a1cb7dc6989163e6cc4d37e9cb673834f">hidden</a> = hidden(<span class="stringliteral">&quot;screenshot&quot;</span>);</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    imageType.<a class="code hl_variable" href="a07068.html#a3592ddb4fcc6f725fd96d615090ea696">persistent</a> = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    f.<a class="code hl_function" href="a07072.html#a26357c120cf3160e7d88fd20110b1cad">add</a>(std::move(imageType));</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <a class="code hl_struct" href="a07068.html">SettingField</a> screenshot;</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    screenshot.<a class="code hl_variable" href="a07068.html#a206b05d7f1e3a23b3035b1e53f0d1ce3">key</a> = kScreenshot;</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    screenshot.<a class="code hl_variable" href="a07068.html#ae1e654529f64d9a229e7de1ecf32e229">kind</a> = <a class="code hl_enumvalue" href="a07068.html#abeb22bd79bc4c1822b9122f849d6ab20a004bf6c9a40003140292e97330236c53">SettingField::Kind::Action</a>;</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    screenshot.<a class="code hl_variable" href="a07068.html#af6c847b31d97ac5501bc450002cd0b8f">label</a> = <span class="stringliteral">&quot;Make screenshot&quot;</span>;</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    screenshot.<a class="code hl_variable" href="a07068.html#a1cb7dc6989163e6cc4d37e9cb673834f">hidden</a> = hidden(<span class="stringliteral">&quot;screenshot&quot;</span>);</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    f.<a class="code hl_function" href="a07072.html#a26357c120cf3160e7d88fd20110b1cad">add</a>(std::move(screenshot));</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    m_listener = f.<a class="code hl_function" href="a07072.html#a0e9639a6c610577cec573fdba4caeec4">add_listener</a>([<span class="keyword">this</span>](<span class="keyword">const</span> std::string&amp; key, <span class="keyword">const</span> std::optional&lt;SettingValue&gt;&amp; value) {</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        <span class="keywordflow">if</span> (!m_updating &amp;&amp; (value || key == kScreenshot)) {</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>            changed(key);</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        }</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    });</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>}</div>
-</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> </div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> </div>
-<div class="foldopen" id="foldopen00142" data-start="{" data-end="}">
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="a07500.html#aecf7d45337d79c37644f64eaab5c0fba">  142</a></span><a class="code hl_function" href="a07500.html#aecf7d45337d79c37644f64eaab5c0fba">RawViewPanel::~RawViewPanel</a>()</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>{</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <a class="code hl_function" href="a07484.html#a967b9036eed424b2610ac500b6da2c52">form</a>().<a class="code hl_function" href="a07072.html#aa7c82caf6ea38509e0ffb3f45a0aa64d">remove_listener</a>(m_listener);</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>}</div>
-</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
-<div class="foldopen" id="foldopen00149" data-start="{" data-end="}">
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="a07500.html#a089558bc95a86ee36e0c87767170e1b7">  149</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="a07500.html#a089558bc95a86ee36e0c87767170e1b7">RawViewPanel::zoom</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="a07484.html#a967b9036eed424b2610ac500b6da2c52">form</a>().<a class="code hl_function" href="a07072.html#ab84f7e857a562e2bb4093af12dca4786">get</a>&lt;<span class="keywordtype">double</span>&gt;(kZoom);</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>}</div>
-</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordflow">if</span> (nComponents &lt;= 0 || nComponents &gt; nCh) {</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        nComponents = nCh;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    }</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="comment">//----------------------------------------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="comment">// 1. Center: subtract per-channel mean</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="comment">//----------------------------------------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <a class="code hl_class" href="a05086.html">ICA</a> result;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    result.<a class="code hl_variable" href="a05086.html#a59c9cca4f0fae5d4ec9191cbc5474538">vecMean</a> = matData.rowwise().mean();</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    MatrixXd matCentered = matData.colwise() - result.<a class="code hl_variable" href="a05086.html#a59c9cca4f0fae5d4ec9191cbc5474538">vecMean</a>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="comment">//----------------------------------------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="comment">// 2. Whiten</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="comment">//----------------------------------------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    MatrixXd matWhitening, matDewhitening;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    MatrixXd matWhite = whiten(matCentered, nComponents, matWhitening, matDewhitening);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="comment">//----------------------------------------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="comment">// 3. FastICA — deflationary approach with logcosh (tanh) nonlinearity</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="comment">//</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="comment">//    For each component i, iterate:</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="comment">//      g   = tanh(W[i]^T * X_white)                    [1 x nSamples]</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="comment">//      g&#39;  = 1 - g^2                                    [1 x nSamples]</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="comment">//      w_new = (1/n) * X_white * g^T - mean(g&#39;) * w_i</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="comment">//      Gram-Schmidt orthogonalise against already-found rows</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="comment">//      Normalise</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="comment">//      Convergence: |w_new · w_old| ≥ 1 - tol</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="comment">//----------------------------------------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    std::mt19937 rng(<span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span><span class="keyword">&gt;</span>(randomSeed));</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    std::normal_distribution&lt;double&gt; dist(0.0, 1.0);</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    MatrixXd W_ica(nComponents, nComponents); <span class="comment">// unmixing in whitened space</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    result.<a class="code hl_variable" href="a05086.html#abb5d0e9ad6f70f71fe185281db10ef64">bConverged</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; nComponents; ++i) {</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="comment">// Random unit-vector initialisation</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        VectorXd w(nComponents);</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; nComponents; ++k) {</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>            w(k) = dist(rng);</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        }</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        w.normalize();</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        <span class="keywordtype">bool</span> compConverged = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> iter = 0; iter &lt; maxIter; ++iter) {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>            <span class="comment">// g = tanh(w^T * X_white)  →  row vector (1 x nSamples)</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>            RowVectorXd u = w.transpose() * matWhite;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>            RowVectorXd g = u.array().tanh();</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>            RowVectorXd gPrime = 1.0 - g.array().square(); <span class="comment">// derivative of tanh</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>            <span class="comment">// Newton update</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>            VectorXd wNew = (matWhite * g.transpose()) / nSamples - gPrime.mean() * w;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>            <span class="comment">// Deflation: orthogonalise against already-converged components</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>            gramSchmidt(wNew, W_ica, i);</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>            <span class="comment">// Normalise</span></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>            <span class="keywordtype">double</span> norm = wNew.norm();</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>            <span class="keywordflow">if</span> (norm &lt; 1e-12) {</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>                <span class="comment">// Degenerate — reinitialise randomly and restart this component</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>                <span class="keywordflow">for</span> (<span class="keywordtype">int</span> k = 0; k &lt; nComponents; ++k) {</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>                    w(k) = dist(rng);</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>                }</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>                w.normalize();</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>                <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>            }</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>            wNew /= norm;</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> </div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>            <span class="comment">// Convergence check: |w_new · w_old| should approach 1</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>            <span class="keywordtype">double</span> delta = std::abs(wNew.dot(w)) - 1.0;</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>            w = wNew;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span> </div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>            <span class="keywordflow">if</span> (std::abs(delta) &lt; tol) {</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>                compConverged = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>                <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>            }</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        }</div>
 <div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
-<div class="foldopen" id="foldopen00156" data-start="{" data-end="}">
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="a07500.html#aca43b81e5ab4bf5af440c494effc40f9">  156</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a07500.html#aca43b81e5ab4bf5af440c494effc40f9">RawViewPanel::set_zoom</a>(<span class="keywordtype">double</span> channels)</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>{</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    set_silently(kZoom, channels);</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>}</div>
-</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keywordflow">if</span> (!compConverged) {</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>            result.<a class="code hl_variable" href="a05086.html#abb5d0e9ad6f70f71fe185281db10ef64">bConverged</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>            <a class="code hl_function" href="a04618.html#a1c6b65df8614bc1d2be2671ca0e3ff99">Log::warning</a>(<span class="stringliteral">&quot;ICA::run: component {} did not converge within {} iterations.&quot;</span>, i, maxIter);</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        }</div>
 <div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
-<div class="foldopen" id="foldopen00163" data-start="{" data-end="}">
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="a07500.html#acb030c45fefea8bee49ac2812775a256">  163</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="a07500.html#acb030c45fefea8bee49ac2812775a256">RawViewPanel::window_size</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="a07484.html#a967b9036eed424b2610ac500b6da2c52">form</a>().<a class="code hl_function" href="a07072.html#ab84f7e857a562e2bb4093af12dca4786">get</a>&lt;<span class="keywordtype">int</span>&gt;(kWindow);</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>}</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        W_ica.row(i) = w.transpose();</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    }</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="comment">//----------------------------------------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="comment">// 4. Compose full (sensor-space) unmixing and mixing matrices</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="comment">//</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="comment">//    W_full = W_ica * W_whitening      (n_comp x n_ch)</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="comment">//    A_full = W_dewhitening * W_ica^T  (n_ch x n_comp)  — exact inverse when n_comp == n_ch,</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="comment">//                                                          pseudo-inverse otherwise</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="comment">//----------------------------------------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    result.<a class="code hl_variable" href="a05086.html#a2253c035d4f00cd118152715a7f51339">matUnmixing</a> = W_ica * matWhitening;             <span class="comment">// n_comp x n_ch</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    result.<a class="code hl_variable" href="a05086.html#a925b4e49117d2d4daafe6d133949c7dd">matMixing</a> = matDewhitening * W_ica.transpose(); <span class="comment">// n_ch   x n_comp</span></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <span class="comment">//----------------------------------------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <span class="comment">// 5. Compute source time series</span></div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="comment">//----------------------------------------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    result.<a class="code hl_variable" href="a05086.html#a3ade4af671999421f5fd2c972af307d3">matSources</a> = result.<a class="code hl_variable" href="a05086.html#a2253c035d4f00cd118152715a7f51339">matUnmixing</a> * matCentered; <span class="comment">// n_comp x n_samples</span></div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>}</div>
 </div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span> </div>
-<div class="foldopen" id="foldopen00170" data-start="{" data-end="}">
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="a07500.html#a9bbf955888fd976ed958a99e96eba595">  170</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a07500.html#a9bbf955888fd976ed958a99e96eba595">RawViewPanel::set_window_size</a>(<span class="keywordtype">int</span> seconds)</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>{</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    set_silently(kWindow, seconds);</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>}</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span> </div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
+<div class="foldopen" id="foldopen00184" data-start="{" data-end="}">
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno"><a class="line" href="a05086.html#ada85230c0598566930cd3e2c6ae29e23">  184</a></span>MatrixXd <a class="code hl_function" href="a05086.html#ada85230c0598566930cd3e2c6ae29e23">ICA::applyUnmixing</a>(<span class="keyword">const</span> MatrixXd&amp; matData)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <span class="comment">// Centre using the training mean, then project</span></div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    MatrixXd matCentered = matData.colwise() - <a class="code hl_variable" href="a05086.html#a59c9cca4f0fae5d4ec9191cbc5474538">vecMean</a>;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="a05086.html#a2253c035d4f00cd118152715a7f51339">matUnmixing</a> * matCentered;</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>}</div>
 </div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span> </div>
-<div class="foldopen" id="foldopen00177" data-start="{" data-end="}">
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="a07500.html#a5f64004dbd90fb19d064f80fbb1cf5aa">  177</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="a07500.html#a5f64004dbd90fb19d064f80fbb1cf5aa">RawViewPanel::time_spacer</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keyword">const</span> std::string text = <a class="code hl_function" href="a07484.html#a967b9036eed424b2610ac500b6da2c52">form</a>().<a class="code hl_function" href="a07072.html#ab84f7e857a562e2bb4093af12dca4786">get</a>&lt;std::string&gt;(kSpacer);</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <span class="keywordtype">int</span> milliseconds = 0;</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <span class="keyword">const</span> <span class="keyword">auto</span> [end, error] = std::from_chars(text.data(), text.data() + text.size(), milliseconds);</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <span class="keywordflow">return</span> error == std::errc{} ? milliseconds : 1000;</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>}</div>
-</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> </div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span> </div>
-<div class="foldopen" id="foldopen00187" data-start="{" data-end="}">
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno"><a class="line" href="a07500.html#a326ee2993ea735804d47af3167331345">  187</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a07500.html#a326ee2993ea735804d47af3167331345">RawViewPanel::set_time_spacer</a>(<span class="keywordtype">int</span> milliseconds)</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>{</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    set_silently(kSpacer, std::to_string(milliseconds));</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>}</div>
-</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span> </div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span> </div>
-<div class="foldopen" id="foldopen00194" data-start="{" data-end="}">
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno"><a class="line" href="a07500.html#ad013281ba47c2a7fd83862e61a2a4d88">  194</a></span><a class="code hl_struct" href="a06992.html">Color</a> <a class="code hl_function" href="a07500.html#ad013281ba47c2a7fd83862e61a2a4d88">RawViewPanel::signal_color</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span> </div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span> </div>
+<div class="foldopen" id="foldopen00193" data-start="{" data-end="}">
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno"><a class="line" href="a05086.html#a28b9072944168a09f64322f2307540af">  193</a></span>MatrixXd <a class="code hl_function" href="a05086.html#a28b9072944168a09f64322f2307540af">ICA::excludeComponents</a>(<span class="keyword">const</span> MatrixXd&amp; matData,</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>                                <span class="keyword">const</span> std::vector&lt;int&gt;&amp; excludedComponents)<span class="keyword"> const</span></div>
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="a03519.html#a21911a418f17de0dfdcf1e9b165d5b9b">parse_setting_color</a>(<a class="code hl_function" href="a07484.html#a967b9036eed424b2610ac500b6da2c52">form</a>().get&lt;std::string&gt;(kSignal)).value_or(<a class="code hl_struct" href="a06992.html">Color</a>{0, 0, 255, 255});</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>}</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keywordflow">if</span> (excludedComponents.empty()) {</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        <span class="keywordflow">return</span> matData;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    }</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> </div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <span class="comment">// Subtract only the contribution of excluded components from the original data:</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="comment">//   artifact = A[:, excluded] * W[excluded, :] * (data - mean)</span></div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    <span class="comment">//   cleaned  = data - artifact</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="comment">//</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="comment">// This preserves the full-rank original signal and removes only the estimated</span></div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="comment">// artifact, matching the approach used by MNE-Python&#39;s ica.apply().</span></div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    MatrixXd matCentered = matData.colwise() - <a class="code hl_variable" href="a05086.html#a59c9cca4f0fae5d4ec9191cbc5474538">vecMean</a>;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="comment">// Build partial mixing and partial sources for only the excluded components</span></div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> nExcl = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(excludedComponents.size());</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> nCh = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="a05086.html#a925b4e49117d2d4daafe6d133949c7dd">matMixing</a>.rows());</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> nSamps = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(matCentered.cols());</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span> </div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    MatrixXd partialMixing(nCh, nExcl);</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    MatrixXd partialSources(nExcl, nSamps);</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span> </div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; nExcl; ++i) {</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        <span class="keywordtype">int</span> idx = excludedComponents[i];</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        <span class="keywordflow">if</span> (idx &gt;= 0 &amp;&amp; idx &lt; <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<a class="code hl_variable" href="a05086.html#a2253c035d4f00cd118152715a7f51339">matUnmixing</a>.rows())) {</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>            partialMixing.col(i) = <a class="code hl_variable" href="a05086.html#a925b4e49117d2d4daafe6d133949c7dd">matMixing</a>.col(idx);</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>            partialSources.row(i) = <a class="code hl_variable" href="a05086.html#a2253c035d4f00cd118152715a7f51339">matUnmixing</a>.row(idx) * matCentered;</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>            partialMixing.col(i).setZero();</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>            partialSources.row(i).setZero();</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        }</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    }</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span> </div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    <span class="keywordflow">return</span> matData - partialMixing * partialSources;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>}</div>
 </div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span> </div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span> </div>
-<div class="foldopen" id="foldopen00201" data-start="{" data-end="}">
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno"><a class="line" href="a07500.html#a87f58b6b1ac8e59e8d4d6d9b8af839e9">  201</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a07500.html#a87f58b6b1ac8e59e8d4d6d9b8af839e9">RawViewPanel::set_signal_color</a>(<span class="keyword">const</span> <a class="code hl_struct" href="a06992.html">Color</a>&amp; color)</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>{</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    set_silently(kSignal, <a class="code hl_function" href="a03519.html#a13b86f4679d06207eb86d95651ce905c">setting_color</a>(color));</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>}</div>
-</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span> </div>
-<div class="foldopen" id="foldopen00208" data-start="{" data-end="}">
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno"><a class="line" href="a07500.html#ae7ee558908b8dd5cba36ec0505746d3b">  208</a></span><a class="code hl_struct" href="a06992.html">Color</a> <a class="code hl_function" href="a07500.html#ae7ee558908b8dd5cba36ec0505746d3b">RawViewPanel::background_color</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="a03519.html#a21911a418f17de0dfdcf1e9b165d5b9b">parse_setting_color</a>(<a class="code hl_function" href="a07484.html#a967b9036eed424b2610ac500b6da2c52">form</a>().get&lt;std::string&gt;(kBackground)).value_or(<a class="code hl_function" href="a06992.html#a5da2d1ea578bfd489fb2baa761f0ab1e">Color::white</a>());</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>}</div>
-</div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span> </div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span> </div>
-<div class="foldopen" id="foldopen00215" data-start="{" data-end="}">
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno"><a class="line" href="a07500.html#a584c37d1c9ad09f69a8edc51941e423f">  215</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a07500.html#a584c37d1c9ad09f69a8edc51941e423f">RawViewPanel::set_background_color</a>(<span class="keyword">const</span> <a class="code hl_struct" href="a06992.html">Color</a>&amp; color)</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>{</div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    set_silently(kBackground, <a class="code hl_function" href="a03519.html#a13b86f4679d06207eb86d95651ce905c">setting_color</a>(color));</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>}</div>
-</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span> </div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
-<div class="foldopen" id="foldopen00222" data-start="{" data-end="}">
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno"><a class="line" href="a07500.html#a1ca4ec412d7696909b92626d96fb9e15">  222</a></span>std::string <a class="code hl_function" href="a07500.html#a1ca4ec412d7696909b92626d96fb9e15">RawViewPanel::image_type</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="a07484.html#a967b9036eed424b2610ac500b6da2c52">form</a>().<a class="code hl_function" href="a07072.html#ab84f7e857a562e2bb4093af12dca4786">get</a>&lt;std::string&gt;(kImageType);</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>}</div>
-</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span> </div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span> </div>
-<div class="foldopen" id="foldopen00229" data-start="{" data-end="}">
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno"><a class="line" href="a07500.html#a9a4bedbe185959cf657641de56894755">  229</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a07500.html#a9a4bedbe185959cf657641de56894755">RawViewPanel::load</a>(<span class="keyword">const</span> <a class="code hl_class" href="a07244.html">SettingsStore</a>&amp; store, <span class="keyword">const</span> std::string&amp; path)</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>{</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> updating = std::exchange(m_updating, <span class="keyword">true</span>);</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    <a class="code hl_function" href="a07484.html#a8bbee0d438d86dc1abcb7a8004b43ef0">Panel::load</a>(store, path);</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    m_updating = updating;</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>}</div>
-</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span> </div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span> </div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span><span class="keywordtype">void</span> RawViewPanel::set_silently(<span class="keyword">const</span> std::string&amp; key, <span class="keyword">const</span> <a class="code hl_typedef" href="a03519.html#a5c4714ed124d987bd835597f6ce91456">SettingValue</a>&amp; value)</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>{</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> updating = std::exchange(m_updating, <span class="keyword">true</span>);</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    <a class="code hl_function" href="a07484.html#a967b9036eed424b2610ac500b6da2c52">form</a>().<a class="code hl_function" href="a07072.html#a4f177181dff84c022ce99c60eb764ede">set_value</a>(key, value);</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    m_updating = updating;</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>}</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span> </div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span> </div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span><span class="keywordtype">void</span> RawViewPanel::changed(<span class="keyword">const</span> std::string&amp; key)</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>{</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    <span class="keywordflow">if</span> (key == kZoom &amp;&amp; m_callbacks.<a class="code hl_variable" href="a07504.html#a36fa0a560e201dce5f0f8c92dacf6ec1">zoom_changed</a>) {</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        m_callbacks.<a class="code hl_variable" href="a07504.html#a36fa0a560e201dce5f0f8c92dacf6ec1">zoom_changed</a>(<a class="code hl_function" href="a07500.html#a089558bc95a86ee36e0c87767170e1b7">zoom</a>());</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (key == kWindow &amp;&amp; m_callbacks.<a class="code hl_variable" href="a07504.html#a83adf25c861c3c0b430f485fdd5adf6d">window_size_changed</a>) {</div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>        m_callbacks.<a class="code hl_variable" href="a07504.html#a83adf25c861c3c0b430f485fdd5adf6d">window_size_changed</a>(<a class="code hl_function" href="a07500.html#acb030c45fefea8bee49ac2812775a256">window_size</a>());</div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (key == kSpacer &amp;&amp; m_callbacks.time_spacer_changed) {</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>        m_callbacks.time_spacer_changed(<a class="code hl_function" href="a07500.html#a5f64004dbd90fb19d064f80fbb1cf5aa">time_spacer</a>());</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (key == kSignal &amp;&amp; m_callbacks.signal_color_changed) {</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>        m_callbacks.signal_color_changed(<a class="code hl_function" href="a07500.html#ad013281ba47c2a7fd83862e61a2a4d88">signal_color</a>());</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (key == kBackground &amp;&amp; m_callbacks.background_color_changed) {</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        m_callbacks.background_color_changed(<a class="code hl_function" href="a07500.html#ae7ee558908b8dd5cba36ec0505746d3b">background_color</a>());</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (key == kScreenshot &amp;&amp; m_callbacks.screenshot_wanted) {</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>        m_callbacks.screenshot_wanted(<a class="code hl_function" href="a07500.html#a1ca4ec412d7696909b92626d96fb9e15">image_type</a>());</div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    }</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>}</div>
-<div class="ttc" id="aa02753_html"><div class="ttname"><a href="a02753.html">raw_view_panel.h</a></div><div class="ttdoc">RawViewPanel sets how a raw data view looks: channels shown, time window, spacers and colours.</div></div>
-<div class="ttc" id="aa03519_html"><div class="ttname"><a href="a03519.html">mne::viz</a></div><div class="ttdoc">Visualization without a GUI toolkit: figures as display lists (figures/), the logic of the trace and ...</div><div class="ttdef"><b>Definition</b> <a href="a02171_source.html#l00021">cameracontroller.cpp:22</a></div></div>
-<div class="ttc" id="aa03519_html_a13b86f4679d06207eb86d95651ce905c"><div class="ttname"><a href="a03519.html#a13b86f4679d06207eb86d95651ce905c">mne::viz::setting_color</a></div><div class="ttdeci">VIZSHARED_EXPORT std::string setting_color(const Color &amp;color)</div><div class="ttdef"><b>Definition</b> <a href="a02327_source.html#l00580">settings_form.cpp:580</a></div></div>
-<div class="ttc" id="aa03519_html_a21911a418f17de0dfdcf1e9b165d5b9b"><div class="ttname"><a href="a03519.html#a21911a418f17de0dfdcf1e9b165d5b9b">mne::viz::parse_setting_color</a></div><div class="ttdeci">VIZSHARED_EXPORT std::optional&lt; Color &gt; parse_setting_color(const std::string &amp;text)</div><div class="ttdef"><b>Definition</b> <a href="a02327_source.html#l00562">settings_form.cpp:562</a></div></div>
-<div class="ttc" id="aa03519_html_a5c4714ed124d987bd835597f6ce91456"><div class="ttname"><a href="a03519.html#a5c4714ed124d987bd835597f6ce91456">mne::viz::SettingValue</a></div><div class="ttdeci">std::variant&lt; bool, int, double, std::string &gt; SettingValue</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00048">settings_form.h:48</a></div></div>
-<div class="ttc" id="aa06992_html"><div class="ttname"><a href="a06992.html">mne::viz::Color</a></div><div class="ttdef"><b>Definition</b> <a href="a02495_source.html#l00047">style.h:48</a></div></div>
-<div class="ttc" id="aa06992_html_a5da2d1ea578bfd489fb2baa761f0ab1e"><div class="ttname"><a href="a06992.html#a5da2d1ea578bfd489fb2baa761f0ab1e">mne::viz::Color::white</a></div><div class="ttdeci">static constexpr Color white()</div><div class="ttdef"><b>Definition</b> <a href="a02495_source.html#l00063">style.h:63</a></div></div>
-<div class="ttc" id="aa07068_html"><div class="ttname"><a href="a07068.html">mne::viz::SettingField</a></div><div class="ttdoc">A field of a settings panel.</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00068">settings_form.h:69</a></div></div>
-<div class="ttc" id="aa07068_html_a1cb7dc6989163e6cc4d37e9cb673834f"><div class="ttname"><a href="a07068.html#a1cb7dc6989163e6cc4d37e9cb673834f">mne::viz::SettingField::hidden</a></div><div class="ttdeci">bool hidden</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00128">settings_form.h:128</a></div></div>
-<div class="ttc" id="aa07068_html_a1e2c578ed4e38d956195aedd71dee82b"><div class="ttname"><a href="a07068.html#a1e2c578ed4e38d956195aedd71dee82b">mne::viz::SettingField::minimum</a></div><div class="ttdeci">double minimum</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00114">settings_form.h:114</a></div></div>
-<div class="ttc" id="aa07068_html_a1e9d2b8b75dbe2541d156d305b4e176b"><div class="ttname"><a href="a07068.html#a1e9d2b8b75dbe2541d156d305b4e176b">mne::viz::SettingField::decimals</a></div><div class="ttdeci">int decimals</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00117">settings_form.h:117</a></div></div>
-<div class="ttc" id="aa07068_html_a206b05d7f1e3a23b3035b1e53f0d1ce3"><div class="ttname"><a href="a07068.html#a206b05d7f1e3a23b3035b1e53f0d1ce3">mne::viz::SettingField::key</a></div><div class="ttdeci">std::string key</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00109">settings_form.h:109</a></div></div>
-<div class="ttc" id="aa07068_html_a3592ddb4fcc6f725fd96d615090ea696"><div class="ttname"><a href="a07068.html#a3592ddb4fcc6f725fd96d615090ea696">mne::viz::SettingField::persistent</a></div><div class="ttdeci">bool persistent</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00129">settings_form.h:129</a></div></div>
-<div class="ttc" id="aa07068_html_a7d0747be218f0cfc1c02bc14ea38cb4d"><div class="ttname"><a href="a07068.html#a7d0747be218f0cfc1c02bc14ea38cb4d">mne::viz::SettingField::choices</a></div><div class="ttdeci">std::vector&lt; SettingChoice &gt; choices</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00122">settings_form.h:122</a></div></div>
-<div class="ttc" id="aa07068_html_a7f4797b3c26711991509bd3529b2b970"><div class="ttname"><a href="a07068.html#a7f4797b3c26711991509bd3529b2b970">mne::viz::SettingField::unit</a></div><div class="ttdeci">std::string unit</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00119">settings_form.h:119</a></div></div>
-<div class="ttc" id="aa07068_html_abd1bf66a0e729d613c8eeb3147a72330"><div class="ttname"><a href="a07068.html#abd1bf66a0e729d613c8eeb3147a72330">mne::viz::SettingField::default_value</a></div><div class="ttdeci">SettingValue default_value</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00113">settings_form.h:113</a></div></div>
-<div class="ttc" id="aa07068_html_abeb22bd79bc4c1822b9122f849d6ab20a004bf6c9a40003140292e97330236c53"><div class="ttname"><a href="a07068.html#abeb22bd79bc4c1822b9122f849d6ab20a004bf6c9a40003140292e97330236c53">mne::viz::SettingField::Kind::Action</a></div><div class="ttdeci">@ Action</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00079">settings_form.h:79</a></div></div>
-<div class="ttc" id="aa07068_html_abeb22bd79bc4c1822b9122f849d6ab20a1686a6c336b71b36d77354cea19a8b52"><div class="ttname"><a href="a07068.html#abeb22bd79bc4c1822b9122f849d6ab20a1686a6c336b71b36d77354cea19a8b52">mne::viz::SettingField::Kind::Int</a></div><div class="ttdeci">@ Int</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00074">settings_form.h:74</a></div></div>
-<div class="ttc" id="aa07068_html_abeb22bd79bc4c1822b9122f849d6ab20a458b9dcc0921f46b1192427426d59c10"><div class="ttname"><a href="a07068.html#abeb22bd79bc4c1822b9122f849d6ab20a458b9dcc0921f46b1192427426d59c10">mne::viz::SettingField::Kind::Choice</a></div><div class="ttdeci">@ Choice</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00076">settings_form.h:76</a></div></div>
-<div class="ttc" id="aa07068_html_abeb22bd79bc4c1822b9122f849d6ab20acb5feb1b7314637725a2e73bdc9f7295"><div class="ttname"><a href="a07068.html#abeb22bd79bc4c1822b9122f849d6ab20acb5feb1b7314637725a2e73bdc9f7295">mne::viz::SettingField::Kind::Color</a></div><div class="ttdeci">@ Color</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00083">settings_form.h:83</a></div></div>
-<div class="ttc" id="aa07068_html_abeb22bd79bc4c1822b9122f849d6ab20ad909d38d705ce75386dd86e611a82f5b"><div class="ttname"><a href="a07068.html#abeb22bd79bc4c1822b9122f849d6ab20ad909d38d705ce75386dd86e611a82f5b">mne::viz::SettingField::Kind::Double</a></div><div class="ttdeci">@ Double</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00075">settings_form.h:75</a></div></div>
-<div class="ttc" id="aa07068_html_ac21eebc268d81524846ff15c6f8dc82b"><div class="ttname"><a href="a07068.html#ac21eebc268d81524846ff15c6f8dc82b">mne::viz::SettingField::maximum</a></div><div class="ttdeci">double maximum</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00115">settings_form.h:115</a></div></div>
-<div class="ttc" id="aa07068_html_ae1e654529f64d9a229e7de1ecf32e229"><div class="ttname"><a href="a07068.html#ae1e654529f64d9a229e7de1ecf32e229">mne::viz::SettingField::kind</a></div><div class="ttdeci">Kind kind</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00110">settings_form.h:110</a></div></div>
-<div class="ttc" id="aa07068_html_af6c847b31d97ac5501bc450002cd0b8f"><div class="ttname"><a href="a07068.html#af6c847b31d97ac5501bc450002cd0b8f">mne::viz::SettingField::label</a></div><div class="ttdeci">std::string label</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00111">settings_form.h:111</a></div></div>
-<div class="ttc" id="aa07072_html"><div class="ttname"><a href="a07072.html">mne::viz::SettingsForm</a></div><div class="ttdoc">A settings panel: its fields in order and their values.</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00144">settings_form.h:145</a></div></div>
-<div class="ttc" id="aa07072_html_a0e9639a6c610577cec573fdba4caeec4"><div class="ttname"><a href="a07072.html#a0e9639a6c610577cec573fdba4caeec4">mne::viz::SettingsForm::add_listener</a></div><div class="ttdeci">int add_listener(Listener listener)</div><div class="ttdef"><b>Definition</b> <a href="a02327_source.html#l00526">settings_form.cpp:526</a></div></div>
-<div class="ttc" id="aa07072_html_a26357c120cf3160e7d88fd20110b1cad"><div class="ttname"><a href="a07072.html#a26357c120cf3160e7d88fd20110b1cad">mne::viz::SettingsForm::add</a></div><div class="ttdeci">const SettingField &amp; add(SettingField field)</div><div class="ttdef"><b>Definition</b> <a href="a02327_source.html#l00067">settings_form.cpp:67</a></div></div>
-<div class="ttc" id="aa07072_html_a4f177181dff84c022ce99c60eb764ede"><div class="ttname"><a href="a07072.html#a4f177181dff84c022ce99c60eb764ede">mne::viz::SettingsForm::set_value</a></div><div class="ttdeci">bool set_value(const std::string &amp;key, const SettingValue &amp;value)</div><div class="ttdef"><b>Definition</b> <a href="a02327_source.html#l00388">settings_form.cpp:388</a></div></div>
-<div class="ttc" id="aa07072_html_aa7c82caf6ea38509e0ffb3f45a0aa64d"><div class="ttname"><a href="a07072.html#aa7c82caf6ea38509e0ffb3f45a0aa64d">mne::viz::SettingsForm::remove_listener</a></div><div class="ttdeci">void remove_listener(int id)</div><div class="ttdef"><b>Definition</b> <a href="a02327_source.html#l00544">settings_form.cpp:544</a></div></div>
-<div class="ttc" id="aa07072_html_ab84f7e857a562e2bb4093af12dca4786"><div class="ttname"><a href="a07072.html#ab84f7e857a562e2bb4093af12dca4786">mne::viz::SettingsForm::get</a></div><div class="ttdeci">T get(const std::string &amp;key, T fallback=T{}) const</div><div class="ttdef"><b>Definition</b> <a href="a02330_source.html#l00429">settings_form.h:429</a></div></div>
-<div class="ttc" id="aa07244_html"><div class="ttname"><a href="a07244.html">mne::viz::SettingsStore</a></div><div class="ttdoc">Key/value storage for the persistent state of views.</div><div class="ttdef"><b>Definition</b> <a href="a02186_source.html#l00059">settings_store.h:60</a></div></div>
-<div class="ttc" id="aa07484_html_a8bbee0d438d86dc1abcb7a8004b43ef0"><div class="ttname"><a href="a07484.html#a8bbee0d438d86dc1abcb7a8004b43ef0">mne::viz::Panel::load</a></div><div class="ttdeci">virtual void load(const SettingsStore &amp;store, const std::string &amp;path)</div><div class="ttdef"><b>Definition</b> <a href="a02798_source.html#l00108">panel.cpp:108</a></div></div>
-<div class="ttc" id="aa07484_html_a967b9036eed424b2610ac500b6da2c52"><div class="ttname"><a href="a07484.html#a967b9036eed424b2610ac500b6da2c52">mne::viz::Panel::form</a></div><div class="ttdeci">SettingsForm &amp; form()</div><div class="ttdef"><b>Definition</b> <a href="a02837_source.html#l00100">panel.h:100</a></div></div>
-<div class="ttc" id="aa07484_html_aa33e4c9ec92e8dbe168249081cc15fa3"><div class="ttname"><a href="a07484.html#aa33e4c9ec92e8dbe168249081cc15fa3">mne::viz::Panel::set_width</a></div><div class="ttdeci">void set_width(int width)</div><div class="ttdef"><b>Definition</b> <a href="a02837_source.html#l00224">panel.h:224</a></div></div>
-<div class="ttc" id="aa07484_html_aba28b9a36a434836b2965e3c411991be"><div class="ttname"><a href="a07484.html#aba28b9a36a434836b2965e3c411991be">mne::viz::Panel::Panel</a></div><div class="ttdeci">Panel(std::string id, std::string title)</div><div class="ttdef"><b>Definition</b> <a href="a02798_source.html#l00039">panel.cpp:39</a></div></div>
-<div class="ttc" id="aa07500_html_a089558bc95a86ee36e0c87767170e1b7"><div class="ttname"><a href="a07500.html#a089558bc95a86ee36e0c87767170e1b7">mne::viz::RawViewPanel::zoom</a></div><div class="ttdeci">double zoom() const</div><div class="ttdef"><b>Definition</b> <a href="#l00149">raw_view_panel.cpp:149</a></div></div>
-<div class="ttc" id="aa07500_html_a1ca4ec412d7696909b92626d96fb9e15"><div class="ttname"><a href="a07500.html#a1ca4ec412d7696909b92626d96fb9e15">mne::viz::RawViewPanel::image_type</a></div><div class="ttdeci">std::string image_type() const</div><div class="ttdef"><b>Definition</b> <a href="#l00222">raw_view_panel.cpp:222</a></div></div>
-<div class="ttc" id="aa07500_html_a326ee2993ea735804d47af3167331345"><div class="ttname"><a href="a07500.html#a326ee2993ea735804d47af3167331345">mne::viz::RawViewPanel::set_time_spacer</a></div><div class="ttdeci">void set_time_spacer(int milliseconds)</div><div class="ttdef"><b>Definition</b> <a href="#l00187">raw_view_panel.cpp:187</a></div></div>
-<div class="ttc" id="aa07500_html_a584c37d1c9ad09f69a8edc51941e423f"><div class="ttname"><a href="a07500.html#a584c37d1c9ad09f69a8edc51941e423f">mne::viz::RawViewPanel::set_background_color</a></div><div class="ttdeci">void set_background_color(const Color &amp;color)</div><div class="ttdef"><b>Definition</b> <a href="#l00215">raw_view_panel.cpp:215</a></div></div>
-<div class="ttc" id="aa07500_html_a5f64004dbd90fb19d064f80fbb1cf5aa"><div class="ttname"><a href="a07500.html#a5f64004dbd90fb19d064f80fbb1cf5aa">mne::viz::RawViewPanel::time_spacer</a></div><div class="ttdeci">int time_spacer() const</div><div class="ttdef"><b>Definition</b> <a href="#l00177">raw_view_panel.cpp:177</a></div></div>
-<div class="ttc" id="aa07500_html_a87f58b6b1ac8e59e8d4d6d9b8af839e9"><div class="ttname"><a href="a07500.html#a87f58b6b1ac8e59e8d4d6d9b8af839e9">mne::viz::RawViewPanel::set_signal_color</a></div><div class="ttdeci">void set_signal_color(const Color &amp;color)</div><div class="ttdef"><b>Definition</b> <a href="#l00201">raw_view_panel.cpp:201</a></div></div>
-<div class="ttc" id="aa07500_html_a9a4bedbe185959cf657641de56894755"><div class="ttname"><a href="a07500.html#a9a4bedbe185959cf657641de56894755">mne::viz::RawViewPanel::load</a></div><div class="ttdeci">void load(const SettingsStore &amp;store, const std::string &amp;path) override</div><div class="ttdef"><b>Definition</b> <a href="#l00229">raw_view_panel.cpp:229</a></div></div>
-<div class="ttc" id="aa07500_html_a9bbf955888fd976ed958a99e96eba595"><div class="ttname"><a href="a07500.html#a9bbf955888fd976ed958a99e96eba595">mne::viz::RawViewPanel::set_window_size</a></div><div class="ttdeci">void set_window_size(int seconds)</div><div class="ttdef"><b>Definition</b> <a href="#l00170">raw_view_panel.cpp:170</a></div></div>
-<div class="ttc" id="aa07500_html_aca43b81e5ab4bf5af440c494effc40f9"><div class="ttname"><a href="a07500.html#aca43b81e5ab4bf5af440c494effc40f9">mne::viz::RawViewPanel::set_zoom</a></div><div class="ttdeci">void set_zoom(double channels)</div><div class="ttdef"><b>Definition</b> <a href="#l00156">raw_view_panel.cpp:156</a></div></div>
-<div class="ttc" id="aa07500_html_acb030c45fefea8bee49ac2812775a256"><div class="ttname"><a href="a07500.html#acb030c45fefea8bee49ac2812775a256">mne::viz::RawViewPanel::window_size</a></div><div class="ttdeci">int window_size() const</div><div class="ttdef"><b>Definition</b> <a href="#l00163">raw_view_panel.cpp:163</a></div></div>
-<div class="ttc" id="aa07500_html_ad013281ba47c2a7fd83862e61a2a4d88"><div class="ttname"><a href="a07500.html#ad013281ba47c2a7fd83862e61a2a4d88">mne::viz::RawViewPanel::signal_color</a></div><div class="ttdeci">Color signal_color() const</div><div class="ttdef"><b>Definition</b> <a href="#l00194">raw_view_panel.cpp:194</a></div></div>
-<div class="ttc" id="aa07500_html_adce0a3177ce9d04f1062b0134dab8e4c"><div class="ttname"><a href="a07500.html#adce0a3177ce9d04f1062b0134dab8e4c">mne::viz::RawViewPanel::RawViewPanel</a></div><div class="ttdeci">RawViewPanel(const std::vector&lt; std::string &gt; &amp;shown={})</div><div class="ttdef"><b>Definition</b> <a href="#l00059">raw_view_panel.cpp:59</a></div></div>
-<div class="ttc" id="aa07500_html_ae7ee558908b8dd5cba36ec0505746d3b"><div class="ttname"><a href="a07500.html#ae7ee558908b8dd5cba36ec0505746d3b">mne::viz::RawViewPanel::background_color</a></div><div class="ttdeci">Color background_color() const</div><div class="ttdef"><b>Definition</b> <a href="#l00208">raw_view_panel.cpp:208</a></div></div>
-<div class="ttc" id="aa07500_html_aecf7d45337d79c37644f64eaab5c0fba"><div class="ttname"><a href="a07500.html#aecf7d45337d79c37644f64eaab5c0fba">mne::viz::RawViewPanel::~RawViewPanel</a></div><div class="ttdeci">~RawViewPanel() override</div><div class="ttdef"><b>Definition</b> <a href="#l00142">raw_view_panel.cpp:142</a></div></div>
-<div class="ttc" id="aa07504_html_a36fa0a560e201dce5f0f8c92dacf6ec1"><div class="ttname"><a href="a07504.html#a36fa0a560e201dce5f0f8c92dacf6ec1">mne::viz::RawViewPanel::Callbacks::zoom_changed</a></div><div class="ttdeci">std::function&lt; void(double channels)&gt; zoom_changed</div><div class="ttdef"><b>Definition</b> <a href="a02753_source.html#l00055">raw_view_panel.h:55</a></div></div>
-<div class="ttc" id="aa07504_html_a83adf25c861c3c0b430f485fdd5adf6d"><div class="ttname"><a href="a07504.html#a83adf25c861c3c0b430f485fdd5adf6d">mne::viz::RawViewPanel::Callbacks::window_size_changed</a></div><div class="ttdeci">std::function&lt; void(int seconds)&gt; window_size_changed</div><div class="ttdef"><b>Definition</b> <a href="a02753_source.html#l00056">raw_view_panel.h:56</a></div></div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span> </div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span> </div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>MatrixXd ICA::whiten(<span class="keyword">const</span> MatrixXd&amp; matCentered,</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>                     <span class="keywordtype">int</span> nComponents,</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>                     MatrixXd&amp; matWhitening,</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>                     MatrixXd&amp; matDewhitening)</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>{</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> nSamples = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(matCentered.cols());</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span> </div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    <span class="comment">// Sample covariance (unscaled)</span></div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    MatrixXd cov = matCentered * matCentered.transpose() / <span class="keyword">static_cast&lt;</span><span class="keywordtype">double</span><span class="keyword">&gt;</span>(nSamples);</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span> </div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    <span class="comment">// Eigendecomposition — SelfAdjointEigenSolver returns eigenvalues in ascending order</span></div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    SelfAdjointEigenSolver&lt;MatrixXd&gt; eig(cov);</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span> </div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="comment">// Take the nComponents largest eigenvalues/vectors (rightmost columns)</span></div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    VectorXd eigenvalues = eig.eigenvalues().tail(nComponents).cwiseMax(1e-12);</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    MatrixXd eigenvectors = eig.eigenvectors().rightCols(nComponents); <span class="comment">// n_ch x n_comp</span></div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span> </div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    <span class="comment">// Whitening  : W_w = D^{-1/2} * V^T   (n_comp x n_ch)</span></div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    <span class="comment">// Dewhitening: W_d = V * D^{1/2}       (n_ch   x n_comp)</span></div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    VectorXd sqrtEig = eigenvalues.cwiseSqrt();</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    VectorXd invSqrtEig = sqrtEig.cwiseInverse();</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span> </div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    matWhitening = invSqrtEig.asDiagonal() * eigenvectors.transpose();</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    matDewhitening = eigenvectors * sqrtEig.asDiagonal();</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span> </div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    <span class="keywordflow">return</span> matWhitening * matCentered;</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>}</div>
+<div class="ttc" id="aa02837_html"><div class="ttname"><a href="a02837.html">ica.h</a></div><div class="ttdoc">FastICA-based independent component analysis for MEG / EEG artifact removal.</div></div>
+<div class="ttc" id="aa03047_html"><div class="ttname"><a href="a03047.html">log.h</a></div><div class="ttdoc">Logging: a std::format facade with a replaceable sink, the console and file writer,...</div></div>
+<div class="ttc" id="aa03272_html"><div class="ttname"><a href="a03272.html">mne</a></div><div class="ttdoc">MNE-CPP: reading, processing, source estimation and acquisition of MEG/EEG data in standard C++.</div><div class="ttdef"><b>Definition</b> <a href="a00332_source.html#l00047">acq_global.h:48</a></div></div>
+<div class="ttc" id="aa04618_html_a1c6b65df8614bc1d2be2671ca0e3ff99"><div class="ttname"><a href="a04618.html#a1c6b65df8614bc1d2be2671ca0e3ff99">mne::Log::warning</a></div><div class="ttdeci">static void warning(std::format_string&lt; Args... &gt; format, Args &amp;&amp;... args)</div><div class="ttdef"><b>Definition</b> <a href="a03047_source.html#l00122">log.h:122</a></div></div>
+<div class="ttc" id="aa05086_html"><div class="ttname"><a href="a05086.html">mne::ICA</a></div><div class="ttdoc">Independent Component Analysis, as mne.preprocessing.ICA: fitted by run() (FastICA,...</div><div class="ttdef"><b>Definition</b> <a href="a02837_source.html#l00068">ica.h:69</a></div></div>
+<div class="ttc" id="aa05086_html_a2066a32ad1cc4b0ecdc5cb8e9d0b84d5"><div class="ttname"><a href="a05086.html#a2066a32ad1cc4b0ecdc5cb8e9d0b84d5">mne::ICA::run</a></div><div class="ttdeci">static ICA run(const Eigen::MatrixXd &amp;matData, int nComponents=-1, int maxIter=200, double tol=1e-4, int randomSeed=42)</div><div class="ttdef"><b>Definition</b> <a href="#l00070">ica.cpp:70</a></div></div>
+<div class="ttc" id="aa05086_html_a2253c035d4f00cd118152715a7f51339"><div class="ttname"><a href="a05086.html#a2253c035d4f00cd118152715a7f51339">mne::ICA::matUnmixing</a></div><div class="ttdeci">Eigen::MatrixXd matUnmixing</div><div class="ttdef"><b>Definition</b> <a href="a02837_source.html#l00119">ica.h:119</a></div></div>
+<div class="ttc" id="aa05086_html_a28b9072944168a09f64322f2307540af"><div class="ttname"><a href="a05086.html#a28b9072944168a09f64322f2307540af">mne::ICA::excludeComponents</a></div><div class="ttdeci">Eigen::MatrixXd excludeComponents(const Eigen::MatrixXd &amp;matData, const std::vector&lt; int &gt; &amp;excludedComponents) const</div><div class="ttdef"><b>Definition</b> <a href="#l00193">ica.cpp:193</a></div></div>
+<div class="ttc" id="aa05086_html_a3ade4af671999421f5fd2c972af307d3"><div class="ttname"><a href="a05086.html#a3ade4af671999421f5fd2c972af307d3">mne::ICA::matSources</a></div><div class="ttdeci">Eigen::MatrixXd matSources</div><div class="ttdef"><b>Definition</b> <a href="a02837_source.html#l00120">ica.h:120</a></div></div>
+<div class="ttc" id="aa05086_html_a59c9cca4f0fae5d4ec9191cbc5474538"><div class="ttname"><a href="a05086.html#a59c9cca4f0fae5d4ec9191cbc5474538">mne::ICA::vecMean</a></div><div class="ttdeci">Eigen::VectorXd vecMean</div><div class="ttdef"><b>Definition</b> <a href="a02837_source.html#l00121">ica.h:121</a></div></div>
+<div class="ttc" id="aa05086_html_a925b4e49117d2d4daafe6d133949c7dd"><div class="ttname"><a href="a05086.html#a925b4e49117d2d4daafe6d133949c7dd">mne::ICA::matMixing</a></div><div class="ttdeci">Eigen::MatrixXd matMixing</div><div class="ttdef"><b>Definition</b> <a href="a02837_source.html#l00118">ica.h:118</a></div></div>
+<div class="ttc" id="aa05086_html_abb5d0e9ad6f70f71fe185281db10ef64"><div class="ttname"><a href="a05086.html#abb5d0e9ad6f70f71fe185281db10ef64">mne::ICA::bConverged</a></div><div class="ttdeci">bool bConverged</div><div class="ttdef"><b>Definition</b> <a href="a02837_source.html#l00123">ica.h:123</a></div></div>
+<div class="ttc" id="aa05086_html_ada85230c0598566930cd3e2c6ae29e23"><div class="ttname"><a href="a05086.html#ada85230c0598566930cd3e2c6ae29e23">mne::ICA::applyUnmixing</a></div><div class="ttdeci">Eigen::MatrixXd applyUnmixing(const Eigen::MatrixXd &amp;matData) const</div><div class="ttdef"><b>Definition</b> <a href="#l00184">ica.cpp:184</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

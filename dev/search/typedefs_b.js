@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['native_0',['Native',['../a03353.html#aab0c2c115628a90cfed1f9ac3483ca29',1,'mne::detail']]],
-  ['normalst_1',['NormalsT',['../a05540.html#a11af198a7984adb3a929591f908296ad',1,'mne::SurfaceOrVolume']]]
+  ['native_0',['Native',['../a03275.html#aab0c2c115628a90cfed1f9ac3483ca29',1,'mne::detail']]],
+  ['normalst_1',['NormalsT',['../a05458.html#a11af198a7984adb3a929591f908296ad',1,'mne::SurfaceOrVolume']]]
 ];
