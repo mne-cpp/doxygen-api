@@ -5,7 +5,7 @@ var searchData=
   ['waiters_2',['waiters',['../a03642.html#ab7a3f6b707cdc41d4f4573b7bc29c073',1,'mne::detail::SampleStreamCore']]],
   ['waiting_3',['waiting',['../a03638.html#a3c3b27d75e7546eb8d665a344307ef8b',1,'mne::detail::ReaderSlot']]],
   ['wake_4',['wake',['../a03638.html#a1311fbc6be26189de9cb38e70a03c686',1,'mne::detail::ReaderSlot']]],
-  ['wall_5ftime_5fms_5',['wall_time_ms',['../a05962.html#a586b095143bcdf17655eb7c484f5438f',1,'mne::MnaProvenance']]],
+  ['wall_5ftime_5fms_5',['wall_time_ms',['../a05950.html#afd008b11d97972ec2b7de3c5ce7be317',1,'mne::Provenance']]],
   ['warning_6',['warning',['../a06826.html#a9590ed6a774d59f459d63732d72dde21',1,'mne::viz::Theme']]],
   ['weight_7',['weight',['../a06810.html#a15bfc6127f8bc360905eefa21132155d',1,'mne::viz::SystemFontInfo']]],
   ['weightnorm_8',['weightNorm',['../a05466.html#a677e92613cd6e738ccf34b81cb1e0d1e',1,'mne::Beamformer']]],

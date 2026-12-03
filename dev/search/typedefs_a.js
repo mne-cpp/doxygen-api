@@ -8,8 +8,7 @@ var searchData=
   ['matrixx6t_5',['MatrixX6T',['../a05642.html#a19f8968e1764d1b88b66e5c07d13bf31',1,'mne::RAPMUSIC']]],
   ['matrixxdr_6',['MatrixXdR',['../a03443.html#a96fbc0ce2fb1b1e5b411c63163fed749',1,'mne::viz::qt']]],
   ['matrixxt_7',['MatrixXT',['../a05642.html#aec482feae910d191b62c47bcde57e7c7',1,'mne::RAPMUSIC']]],
-  ['mnavalues_8',['MnaValues',['../a03272.html#adeb211e43e02995568f56d5f19addb74',1,'mne']]],
-  ['musicdipole_5fdouble_9',['MUSICDipole_DOUBLE',['../a01133.html#a2e6f166f5dc867630274877ef1aae232',1,'music_dipole.h']]],
-  ['musicdipole_5ffloat_10',['MUSICDipole_FLOAT',['../a01133.html#aaab5ce3eede5d2f2e9d361b9f2a03acc',1,'music_dipole.h']]],
-  ['musicdipole_5fint_11',['MUSICDipole_INT',['../a01133.html#a6242da37984d435ab417dbd2a662e304',1,'music_dipole.h']]]
+  ['musicdipole_5fdouble_8',['MUSICDipole_DOUBLE',['../a02558.html#a2e6f166f5dc867630274877ef1aae232',1,'music_dipole.h']]],
+  ['musicdipole_5ffloat_9',['MUSICDipole_FLOAT',['../a02558.html#aaab5ce3eede5d2f2e9d361b9f2a03acc',1,'music_dipole.h']]],
+  ['musicdipole_5fint_10',['MUSICDipole_INT',['../a02558.html#a6242da37984d435ab417dbd2a662e304',1,'music_dipole.h']]]
 ];

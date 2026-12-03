@@ -6,7 +6,7 @@ var searchData=
   ['map_3',['Map',['../a04498.html#ad14bf9e514e8442e37381b1f08d48481adebf8c55ed5c16c482c5fe29cf854c1b',1,'mne::CBORValue']]],
   ['mappedlayoutname_4',['MappedLayoutName',['../a07090.html#a646f927574e5cf79f358f858bc1a680ea3027806e7cb11a52e8af8c6ae89c6ccd',1,'mne::viz::ChannelTable']]],
   ['marker_5',['Marker',['../a03275.html#a86554dac767c534dc497f91f6c18f934a0235c996b43b3799573658df41ef82f2',1,'mne::detail::Marker'],['../a03272.html#a97a20b766a7b3e38379cc19ed026d3d9a0235c996b43b3799573658df41ef82f2',1,'mne::Marker']]],
-  ['matrix_6',['Matrix',['../a03272.html#a41b953755a2fde5ce34aa659deb8c6bbaf53df0293e169f562bc1d9a20e1d2589',1,'mne::Matrix'],['../a03272.html#a6f0f13b39e92820eda555f21cc0c104caf53df0293e169f562bc1d9a20e1d2589',1,'mne::Matrix']]],
+  ['matrix_6',['Matrix',['../a03272.html#a41b953755a2fde5ce34aa659deb8c6bbaf53df0293e169f562bc1d9a20e1d2589',1,'mne::Matrix'],['../a03272.html#ad102c66a848fdc4458cb0455a13f9c38af53df0293e169f562bc1d9a20e1d2589',1,'mne::Matrix']]],
   ['maxpower_7',['MaxPower',['../a03272.html#ae2773de622039719ec5fae5400b6974cac03742dcadb478ce5f5766c4c183b46c',1,'mne']]],
   ['mean_8',['Mean',['../a03443.html#aeadbc753cb20e5ba821fb9ffd75b04b3a3d6c9ac08ada31c184094bbc67afe00d',1,'mne::viz::qt::Mean'],['../a03442.html#a852c86238adb1081ccb09ce9401645fca3d6c9ac08ada31c184094bbc67afe00d',1,'mne::viz::Mean']]],
   ['meascoh_9',['MeasCoh',['../a03272.html#a7dc6eef3e47a972f1a9adbb567966644af3ae52c0956b1971e987153f05329f23',1,'mne']]],

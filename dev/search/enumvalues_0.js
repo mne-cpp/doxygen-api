@@ -16,7 +16,7 @@ var searchData=
   ['amperemeter_13',['AmpereMeter',['../a03272.html#a117cb4117df55bb8bb471bdd3afe0a35a7b5c7bcfc73cb4439eec60710ef4461d',1,'mne']]],
   ['amplitude_14',['Amplitude',['../a03272.html#a7dc6eef3e47a972f1a9adbb567966644af4d00f19181bdfc0474954a43262febf',1,'mne']]],
   ['anatomical_15',['Anatomical',['../a03442.html#a8935ec80ba85abea04a952030584fdafaf5897cf1beefce8bf08d2ef5caaf6434',1,'mne::viz::Anatomical'],['../a03442.html#a2569ded8f17cbc076a8f7772b03ebfeaaf5897cf1beefce8bf08d2ef5caaf6434',1,'mne::viz::Anatomical']]],
-  ['annotation_16',['Annotation',['../a03272.html#accef4ea64353452ed841fd92fe9562a3a55f6611cb342565cf0f5002400f53a95',1,'mne::Annotation'],['../a03272.html#a6f0f13b39e92820eda555f21cc0c104ca55f6611cb342565cf0f5002400f53a95',1,'mne::Annotation']]],
+  ['annotation_16',['Annotation',['../a03272.html#a74ac2dcf8006a5ee76065e68db93cc56a55f6611cb342565cf0f5002400f53a95',1,'mne::Annotation'],['../a03272.html#ad102c66a848fdc4458cb0455a13f9c38a55f6611cb342565cf0f5002400f53a95',1,'mne::Annotation']]],
   ['annotationbased_17',['AnnotationBased',['../a06554.html#a392879b1879e75ccac51c57dd31812efaf815aa5827efcde5baa4d22600877d90',1,'mne::viz::SourceInterpolationMatrixWorker']]],
   ['annotationdatarole_18',['AnnotationDataRole',['../a06114.html#a9947217531fd43b02c8b3e28a4765327a6f94b017741d378d6b4025b2dae04bf5',1,'mne::viz::qt::SurfaceTreeItem']]],
   ['annotations_19',['Annotations',['../a07050.html#a12516e5914fd7b558a50509b6e15f85ea933e469cb306a0ea9faabd3e4235d3be',1,'mne::viz::TraceBrowserClient']]],

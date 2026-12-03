@@ -1,7 +1,7 @@
 var searchData=
 [
   ['iblocksize_0',['iBlockSize',['../a05102.html#a02ad5c4cf8cd8246ec225146d36a594a',1,'mne::BadChannelsMaxwellParams']]],
-  ['id_1',['id',['../a03666.html#a95a9f0e2ef1bce375fee21106c7f9d71',1,'mne::DeviceControlInfo::id'],['../a05458.html#ae6192d19fd3d5a76001eb0c2be5350a0',1,'mne::SurfaceOrVolume::id'],['../a05670.html#af3f0c5d0a180eb32d77025c2475648cc',1,'mne::SourceToken::id'],['../a05738.html#a576035febfb3ca92d96976fbbbee3cbd',1,'mne::FIFFDirNode::id'],['../a05910.html#a9834425748b9a7280b67d0906e8fcf16',1,'mne::MnaNode::id'],['../a05934.html#a29b3560a4e538280a531f8ec34d0374d',1,'mne::MnaRecording::id'],['../a05942.html#a6085cbc54fe7523a157f40bc3be0a4cf',1,'mne::MnaSession::id'],['../a05946.html#ac08400041b0d4b462954cb25fd1fea19',1,'mne::MnaSubject::id'],['../a05954.html#a5a709ee68241d4e054d6bffbfe451a3d',1,'mne::MnaVerificationCheck::id'],['../a06510.html#a2a4a13bf4d50bbf2b1aa012947c141fd',1,'mne::viz::SceneLayer::id'],['../a07102.html#a53444d30b0dcd294c8407f424bb1b975',1,'mne::viz::ItemTree::Item::id']]],
+  ['id_1',['id',['../a03666.html#a95a9f0e2ef1bce375fee21106c7f9d71',1,'mne::DeviceControlInfo::id'],['../a05458.html#ae6192d19fd3d5a76001eb0c2be5350a0',1,'mne::SurfaceOrVolume::id'],['../a05670.html#af3f0c5d0a180eb32d77025c2475648cc',1,'mne::SourceToken::id'],['../a05738.html#a576035febfb3ca92d96976fbbbee3cbd',1,'mne::FIFFDirNode::id'],['../a05922.html#a2d72ed24d3dc0a967095e19a8f3ee183',1,'mne::PipelineNode::id'],['../a05942.html#abf895f2ef391eb4a95ae84b7e2bb14a3',1,'mne::ProjectVerificationCheck::id'],['../a05958.html#accccffd62693b441faaa5def4c264a17',1,'mne::Recording::id'],['../a05962.html#a2461e3d231c08abaf2744af99b4393cd',1,'mne::Session::id'],['../a05966.html#a4fd66809f6d5ba9c5580e0f44b2d7457',1,'mne::Subject::id'],['../a06510.html#a2a4a13bf4d50bbf2b1aa012947c141fd',1,'mne::viz::SceneLayer::id'],['../a07102.html#a53444d30b0dcd294c8407f424bb1b975',1,'mne::viz::ItemTree::Item::id']]],
   ['ident_2',['ident',['../a04914.html#a02415bb70527430b938d6b51b73ca4dd',1,'mne::DigPoint']]],
   ['ident_5fnumber_3',['ident_number',['../a04062.html#abe72e70e66561a7412cb949ec0e9d98c',1,'mne::DigitizedPoint']]],
   ['idle_4',['idle',['../a03638.html#a683582853f52cb4acc90b17d969aaddb',1,'mne::detail::ReaderSlot::idle'],['../a04434.html#a8aa833450b95cc5fe69a4d5099167815',1,'mne::StreamReaderStats::idle']]],
@@ -42,9 +42,9 @@ var searchData=
   ['inin_39',['iNin',['../a05126.html#a6885cd1fea39020a7b09c8d8b3e3655c',1,'mne::MaxwellFilter::Basis']]],
   ['inneighbors_40',['iNNeighbors',['../a05022.html#ac0620f5834fe780e0068694237a7608c',1,'mne::BadChannelsLOFParams']]],
   ['inout_41',['iNout',['../a05126.html#a6f9cf5904809643f2e92dd1dc8f7eb99',1,'mne::MaxwellFilter::Basis']]],
-  ['input_5fhashes_42',['input_hashes',['../a05962.html#a42ecac1014211f1115f0fc96cd135b08',1,'mne::MnaProvenance']]],
+  ['input_5fhashes_42',['input_hashes',['../a05950.html#a4414a3f2bcfe3a21039f0060dc9044ef',1,'mne::Provenance']]],
   ['input_5fports_43',['input_ports',['../a05262.html#a446728b2e9ec88e1117b73374ede05d3',1,'mne::OperationSchema']]],
-  ['inputs_44',['inputs',['../a03966.html#ad97fcb8647b4d2ef6622ce618e9b0dd1',1,'mne::detail::GUSBampSetup::inputs'],['../a05910.html#aa7073124562ef1f562fc8c66962678ce',1,'mne::MnaNode::inputs']]],
+  ['inputs_44',['inputs',['../a03966.html#ad97fcb8647b4d2ef6622ce618e9b0dd1',1,'mne::detail::GUSBampSetup::inputs'],['../a05922.html#abaf7eed6f0b47c2255b35ede7b14c49f',1,'mne::PipelineNode::inputs']]],
   ['inputweights_45',['inputWeights',['../a04718.html#a4cb185c88d01118423fc5b9d8bb6086b',1,'mne::DerivationRule']]],
   ['instance_5fcount_46',['instance_count',['../a06898.html#aa3cc821ee3dd29b439c05698348c6b87',1,'mne::viz::BrainInstancedStreams::instance_count'],['../a06950.html#ae23d2be406ea6698005774b36970ec3d',1,'mne::viz::GPUDraw::instance_count']]],
   ['instancecount_47',['instanceCount',['../a06502.html#adc5994fd617fe60c67282c50d07ecbd5',1,'mne::viz::InstancedStreams']]],
@@ -52,8 +52,8 @@ var searchData=
   ['integ_49',['integ',['../a05534.html#a0252c5a167bdd321b05e9256528c19d1',1,'mne::DipoleFitSettings']]],
   ['interpolation_50',['interpolation',['../a06834.html#af3c3eaccd763cd32bd71ce3c965ea164',1,'mne::viz::TopoInterpolatorOptions']]],
   ['interpolator_51',['interpolator',['../a05458.html#aafcfb6ce069641797d1c875599426946',1,'mne::SurfaceOrVolume']]],
-  ['interpreter_52',['interpreter',['../a05938.html#ac24d3791cddeef4ec5982286d3c2ee06',1,'mne::MnaScript']]],
-  ['interpreter_5fargs_53',['interpreter_args',['../a05938.html#a02b2c6c468abda5d5b57f9beef5d1eb5',1,'mne::MnaScript']]],
+  ['interpreter_52',['interpreter',['../a05930.html#ab05f5cd90e96c2d39f012ee32d6e1680',1,'mne::PipelineScript']]],
+  ['interpreter_5fargs_53',['interpreter_args',['../a05930.html#aa914aafd434432b87d502ed4cd66f47b',1,'mne::PipelineScript']]],
   ['inuse_54',['inUse',['../a03638.html#a40a07f3096b4edead5a33cbfc6adc768',1,'mne::detail::ReaderSlot']]],
   ['inuse_55',['inuse',['../a05458.html#ad2bd07998c296ad2b6cff0687c355861',1,'mne::SurfaceOrVolume']]],
   ['inversion_56',['inversion',['../a05466.html#ae37c2bb1c4541fa4dd3d98c0b80b4bc2',1,'mne::Beamformer']]],
@@ -62,10 +62,10 @@ var searchData=
   ['iorderin_59',['iOrderIn',['../a05102.html#afae1ef2d6fc878b605f9dc67fd46547d',1,'mne::BadChannelsMaxwellParams::iOrderIn'],['../a05118.html#a22a2329d8dc295ed92af0413657241a3',1,'mne::MaxwellFilterParams::iOrderIn'],['../a05126.html#a6bfdd96529a92c1262b737b53ffd329a',1,'mne::MaxwellFilter::Basis::iOrderIn'],['../a05134.html#a8aec3f48d97f5ce590b3d05b86836cd0',1,'mne::MovementCompensationParams::iOrderIn']]],
   ['iorderout_60',['iOrderOut',['../a05102.html#a63684ed1f12dc7dffe906559997495d2',1,'mne::BadChannelsMaxwellParams::iOrderOut'],['../a05118.html#aba2b5f902040d32eb13e8c9c6b4ec988',1,'mne::MaxwellFilterParams::iOrderOut'],['../a05126.html#aee652acef60b54243f9f489ed9fe04cb',1,'mne::MaxwellFilter::Basis::iOrderOut'],['../a05134.html#a95d47af87b6d556d7b1fbd9c6b9419da',1,'mne::MovementCompensationParams::iOrderOut']]],
   ['ip_5fapproach_5flimit_61',['ip_approach_limit',['../a05334.html#ad292a25a3e4a07e2f2051556913e274d',1,'mne::ConductorModel']]],
-  ['ipc_5fargs_62',['ipc_args',['../a05910.html#a9225befbf2620fb6e973c841d3151c0d',1,'mne::MnaNode']]],
-  ['ipc_5fcommand_63',['ipc_command',['../a05910.html#a16f6ffc7ab009bdc6fcfe87bb6f8302e',1,'mne::MnaNode']]],
-  ['ipc_5ftransport_64',['ipc_transport',['../a05910.html#a0ada741cf51b66609e4d8de3ddbcf19b',1,'mne::MnaNode']]],
-  ['ipc_5fwork_5fdir_65',['ipc_work_dir',['../a05910.html#a769b9d02e59396a005022c5d2049108d',1,'mne::MnaNode']]],
+  ['ipc_5fargs_62',['ipc_args',['../a05922.html#a4a19ae62c3e714d2f128923f9deacdc9',1,'mne::PipelineNode']]],
+  ['ipc_5fcommand_63',['ipc_command',['../a05922.html#a7f252e16b0626a1f17f9a4112ca39add',1,'mne::PipelineNode']]],
+  ['ipc_5ftransport_64',['ipc_transport',['../a05922.html#a06198c2b6d239f1e0941864cafbfcff8',1,'mne::PipelineNode']]],
+  ['ipc_5fwork_5fdir_65',['ipc_work_dir',['../a05922.html#a14579817f608104093455e6833eccc0b',1,'mne::PipelineNode']]],
   ['irefidx_66',['iRefIdx',['../a05134.html#a93274cecc7de4fc1f3fdf4a33f2b94cc',1,'mne::MovementCompensationParams']]],
   ['is_5fmatrix_67',['IS_MATRIX',['../a03272.html#a5badf40af40206943269a3b061f93c50',1,'mne']]],
   ['is_5fraw_68',['is_raw',['../a05534.html#ab833773434e97562a79757375eab8d59',1,'mne::DipoleFitSettings']]],
@@ -83,5 +83,5 @@ var searchData=
   ['item_80',['item',['../a06070.html#acfdecc02a8e186e9b67f3de2df296924',1,'mne::viz::qt::RayHit::item'],['../a07086.html#ae503881248ddfb9b7318379c139cce61',1,'mne::viz::BIDSTree::Placement::item'],['../a07716.html#ae503881248ddfb9b7318379c139cce61',1,'BIDSTree::Placement::item']]],
   ['iterations_81',['iterations',['../a06050.html#aea4a5f74523b0957c568cdab162c53ed',1,'mne::FactorAnalysisCovariance']]],
   ['itris_82',['itris',['../a05458.html#a3abd0f84f3d48c335ea1d3f60c5b84db',1,'mne::SurfaceOrVolume']]],
-  ['itrmax_83',['ITRMAX',['../a02978.html#af34898925bbac702dcb9e2bbe1a068ab',1,'parks_mcclellan.cpp']]]
+  ['itrmax_83',['ITRMAX',['../a02117.html#af34898925bbac702dcb9e2bbe1a068ab',1,'parks_mcclellan.cpp']]]
 ];

@@ -33,7 +33,7 @@ var searchData=
   ['vectimes_30',['vecTimes',['../a05146.html#a4e89951b5114b4de7bddb3cec71652ce',1,'mne::AverageTFR']]],
   ['venv_5fdir_31',['venv_dir',['../a06030.html#a974077cde65c3ef16bb3ddccfe4fa432',1,'mne::PythonRunnerConfig']]],
   ['verbose_32',['verbose',['../a05534.html#af73a70005b9b985c3bafe022d7061574',1,'mne::DipoleFitSettings']]],
-  ['verification_33',['verification',['../a05910.html#a8baf11c032097f1790fe780f82a393a1',1,'mne::MnaNode']]],
+  ['verification_33',['verification',['../a05922.html#a86ce1c19b93e62466723ede14cf18d28',1,'mne::PipelineNode']]],
   ['version_34',['version',['../a04422.html#a2873294bc93fb669ea810a8290af8d7e',1,'mne::StreamInfo::version'],['../a04962.html#a525028277b0d32235450263ea4e4eaed',1,'mne::InfoId::version'],['../a05262.html#ab6015427d266cad309d661f132d46b35',1,'mne::OperationSchema::version'],['../a05758.html#a1e33d932742045215ae7e057817f79a7',1,'mne::FIFFId::version'],['../a06002.html#aa2b88ddf8cc55181d622184aba02710b',1,'mne::MRIVolume::version']]],
   ['versioncount_35',['versionCount',['../a03642.html#ae2f37b200f04303e6095fb5e4662d035',1,'mne::detail::SampleStreamCore']]],
   ['versions_36',['versions',['../a03642.html#aafe775615e387b8b29838a938c2c25ed',1,'mne::detail::SampleStreamCore']]],

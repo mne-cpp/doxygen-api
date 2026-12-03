@@ -16,7 +16,7 @@ var searchData=
   ['out_13',['out',['../a03272.html#a378868b034e6fc78dccfb792e8707f8bac68271a63ddbc431c307beb7d2918275',1,'mne']]],
   ['outcubic_14',['OutCubic',['../a07526.html#a39b2668c57d35bf19bda9037d8877251aedc965d37685ff8169a45b9ac24449b3',1,'mne::viz::ViewAnimator']]],
   ['outofmemory_15',['OutOfMemory',['../a03272.html#a1fa27ce8ca152f14372a4daa3e447593ab498327feeb51430af73e07deac268fd',1,'mne']]],
-  ['output_16',['Output',['../a03272.html#ab88fc1d2de948fcdd6b3147fbcb555a3a29c2c02a361c9d7028472e5d92cd4a54',1,'mne::Output'],['../a03272.html#acfcf4694e66fd703ce872e78a97ef906a29c2c02a361c9d7028472e5d92cd4a54',1,'mne::Output']]],
+  ['output_16',['Output',['../a03272.html#ab88fc1d2de948fcdd6b3147fbcb555a3a29c2c02a361c9d7028472e5d92cd4a54',1,'mne::Output'],['../a03272.html#ac807dc73a3d0945ea1679712cd14741aa29c2c02a361c9d7028472e5d92cd4a54',1,'mne::Output']]],
   ['overrun_17',['Overrun',['../a03272.html#a1fa27ce8ca152f14372a4daa3e447593a9fa996dc830f67a458e46cf1463d5cd3',1,'mne']]],
   ['overview_18',['Overview',['../a03442.html#acf77e7e3a0c72c5583d2e9c5f650599aa3b878279a04dc47d60932cb294d96259',1,'mne::viz']]],
   ['overviewbar_19',['OverviewBar',['../a07050.html#a12516e5914fd7b558a50509b6e15f85eabc14f11bbd604c709c8299f20a9e5faf',1,'mne::viz::TraceBrowserClient']]]

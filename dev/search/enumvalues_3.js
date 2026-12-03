@@ -23,7 +23,7 @@ var searchData=
   ['devicestopped_20',['DeviceStopped',['../a03272.html#a1fa27ce8ca152f14372a4daa3e447593a3b4481b69a8af83f7b2000a6d8ee822f',1,'mne']]],
   ['dics_21',['DICS',['../a03272.html#aa9182a6f0823698223e45d6a21136f90abca3775038822ce0be6483af819485f1',1,'mne']]],
   ['dig_22',['Dig',['../a03275.html#a86554dac767c534dc497f91f6c18f934a11c3eff89f16757c6f9bf785a488d544',1,'mne::detail']]],
-  ['digitizer_23',['Digitizer',['../a07090.html#a646f927574e5cf79f358f858bc1a680ea02d3268c1419bc6522d01c0606e67cb9',1,'mne::viz::ChannelTable::Digitizer'],['../a03272.html#accef4ea64353452ed841fd92fe9562a3a02d3268c1419bc6522d01c0606e67cb9',1,'mne::Digitizer']]],
+  ['digitizer_23',['Digitizer',['../a07090.html#a646f927574e5cf79f358f858bc1a680ea02d3268c1419bc6522d01c0606e67cb9',1,'mne::viz::ChannelTable::Digitizer'],['../a03272.html#a74ac2dcf8006a5ee76065e68db93cc56a02d3268c1419bc6522d01c0606e67cb9',1,'mne::Digitizer']]],
   ['digitizeritem_24',['DigitizerItem',['../a06082.html#a3278f14fab14f2142afabb22ee203d83a0bc2d30b137b98b1d4fa9a5412a7d253',1,'mne::viz::qt::AbstractTreeItem']]],
   ['dipole_25',['Dipole',['../a03442.html#aca1e2bbcb7c17e13993670fcacd66827a7627ce84eadbc3098e818fa89b368c2c',1,'mne::viz::Dipole'],['../a03442.html#a8935ec80ba85abea04a952030584fdafa7627ce84eadbc3098e818fa89b368c2c',1,'mne::viz::Dipole'],['../a03442.html#ae06cfd8962aea20b03b825b39fc6fe57a7627ce84eadbc3098e818fa89b368c2c',1,'mne::viz::Dipole'],['../a03442.html#a2569ded8f17cbc076a8f7772b03ebfeaa7627ce84eadbc3098e818fa89b368c2c',1,'mne::viz::Dipole']]],
   ['dipolebegin_26',['DipoleBegin',['../a03272.html#a7dc6eef3e47a972f1a9adbb567966644af17bcbeda3d74cccb6bab987fe37802e',1,'mne']]],

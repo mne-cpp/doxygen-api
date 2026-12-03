@@ -8,7 +8,7 @@ var searchData=
   ['lambda_5',['lambda',['../a05342.html#a5c98838f2608dfe844e9bfd8423396c5',1,'mne::BergSchergPar::lambda'],['../a05350.html#a8eca0744ce548fd2977fcd1af63766cc',1,'mne::EEGSphereModel::lambda']]],
   ['lambda2_6',['lambda2',['../a05246.html#ae8058dc04584a7d6f0b0e53df804dfd0',1,'mne::SourceEstimateStream::Settings::lambda2'],['../a05614.html#af5b667adc0dcac72d0b5e029a920afeb',1,'mne::CMNESettings::lambda2'],['../a05622.html#a29ee1cfc18f3f03bddfb9f998dfd3fc6',1,'mne::SNREstimate::lambda2']]],
   ['lambda2_5fest_7',['lambda2_est',['../a05622.html#a4dd42174b151f015571788a58cdbeb7b',1,'mne::SNREstimate']]],
-  ['language_8',['language',['../a05938.html#a3ba1f53aed33d03f2dfdf107bc6ef79f',1,'mne::MnaScript']]],
+  ['language_8',['language',['../a05930.html#a51dc66a3c29f7dbfe6a69c26ff3a305c',1,'mne::PipelineScript']]],
   ['last_9',['last',['../a04942.html#a98f8b4f7970c92d603e34ba0d94d2b20',1,'mne::Evoked::last'],['../a05762.html#aea904fd5ea0c99c4544b99ce631bb33a',1,'mne::FIFFRawDir::last']]],
   ['last_5fsamp_10',['last_samp',['../a04978.html#a4d114f6790c451010a852132294815b3',1,'mne::Raw']]],
   ['lasterror_11',['lastError',['../a03538.html#a5fda8ac58197fd472c78cd2dbdead9ee',1,'AcquisitionDevice::Impl']]],

@@ -46,7 +46,7 @@ var searchData=
   ['kecg_43',['kEcg',['../a03276.html#ac2a963316116dc8de4442a3a8a063ae2',1,'mne::detail::fiff_kind']]],
   ['kecog_44',['kEcog',['../a03276.html#a5959e0c5fcd458c8c2b6c8e648578837',1,'mne::detail::fiff_kind']]],
   ['keeg_45',['kEeg',['../a03276.html#a4fd4d3c15f5719115599423cc3eba7a8',1,'mne::detail::fiff_kind']]],
-  ['keep_5ftemp_5ffile_46',['keep_temp_file',['../a05938.html#addbf12222adc4a47fbd3705d784b7d1d',1,'mne::MnaScript']]],
+  ['keep_5ftemp_5ffile_46',['keep_temp_file',['../a05930.html#aebabf4af7094c84e3c575d700c32af66',1,'mne::PipelineScript']]],
   ['kemg_47',['kEmg',['../a03276.html#a9b7c336f3f338392b3f80317b8389af5',1,'mne::detail::fiff_kind']]],
   ['keog_48',['kEog',['../a03276.html#a41f32b6e5ee6f12bb7d5276d5f4cadcb',1,'mne::detail::fiff_kind']]],
   ['kerrormessage_49',['kErrorMessage',['../a03310.html#af51bec8638813c50b5319af41980d4f1',1,'mne::detail::fiff']]],

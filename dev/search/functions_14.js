@@ -37,7 +37,7 @@ var searchData=
   ['upper_5fbin_34',['upper_bin',['../a07110.html#a08ea35e531f80c0e1413cd052c1f2cef',1,'mne::viz::SpectrumTable']]],
   ['upper_5fbound_35',['upper_bound',['../a07306.html#a3d1dd2690bad6ed384fb6e109e65d4ff',1,'mne::viz::SpectrumPanel']]],
   ['upper_5ffrequency_36',['upper_frequency',['../a07182.html#a7b1fe3845cd51809e9479303a84c8359',1,'mne::viz::ConnectivityPanel']]],
-  ['upstream_5fnodes_37',['upstream_nodes',['../a05906.html#a040eb8acfb31440a3644079beee71833',1,'mne::MnaGraph']]],
+  ['upstream_5fnodes_37',['upstream_nodes',['../a05918.html#a0d9bc4c819519eab43952a7ec7863482',1,'mne::PipelineGraph']]],
   ['use_5fcompensators_38',['use_compensators',['../a07254.html#acab34632aef37f887f7600998aa914f8',1,'mne::viz::HPIPanel']]],
   ['use_5fssp_39',['use_ssp',['../a07254.html#af3d7c44980a031299e81e07e44a65a14',1,'mne::viz::HPIPanel']]],
   ['used_5ffreq_5fbins_40',['used_freq_bins',['../a04858.html#aed04846f98ecdfbb9e12e34b9291d686',1,'mne::ConnectivityNetwork']]],

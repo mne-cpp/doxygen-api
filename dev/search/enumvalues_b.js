@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['label_0',['Label',['../a03272.html#a6f0f13b39e92820eda555f21cc0c104cab021df6aac4654c454f46c77646e745f',1,'mne']]],
+  ['label_0',['Label',['../a03272.html#ad102c66a848fdc4458cb0455a13f9c38ab021df6aac4654c454f46c77646e745f',1,'mne']]],
   ['labels_1',['Labels',['../a03442.html#acf77e7e3a0c72c5583d2e9c5f650599aa3ad6cb6100190c8f81e99fd52debf7ef',1,'mne::viz']]],
   ['late_2',['Late',['../a03272.html#a1fa27ce8ca152f14372a4daa3e447593ad9359722ca1b596c94882e47ad970cb5',1,'mne']]],
   ['latest_3',['Latest',['../a04442.html#a579aa53137aebce116dee45a3d68d97dacd118d21c3b0b4762c6e0063661e6e45',1,'mne::StreamReader']]],

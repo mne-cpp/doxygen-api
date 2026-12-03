@@ -40,7 +40,7 @@ var searchData=
   ['bidsviewmodel_37',['BIDSViewModel',['../a06306.html#a2e65ed914af610c7ddf0474b816e102d',1,'mne::viz::qt::BIDSViewModel']]],
   ['big_5fto_5fnative_38',['big_to_native',['../a03275.html#a5912949b1b47aba47afbbcb880f2fe58',1,'mne::detail']]],
   ['bind_39',['bind',['../a06022.html#a392bb178db8423fb0cd377d98423f6c2',1,'mne::UDPSocket::bind()'],['../a07688.html#a392bb178db8423fb0cd377d98423f6c2',1,'UDPSocket::bind()']]],
-  ['bindings_40',['bindings',['../a05922.html#ac3d7fb61f0e1dbee96677a4a15af43d6',1,'mne::MnaParamTree']]],
+  ['bindings_40',['bindings',['../a05914.html#a0b59a016296eb1397b7e9030d2894b95',1,'mne::ParameterTree']]],
   ['bindquerysocket_41',['bindQuerySocket',['../a03275.html#a8c33c6174d08539e902809a48b77e19b',1,'mne::detail']]],
   ['bins_42',['bins',['../a07110.html#a4f6f2ef0a469105cb96a4f8ebd3bccd0',1,'mne::viz::SpectrumTable']]],
   ['bipolar_5franges_43',['bipolar_ranges',['../a03882.html#ab7a5a871d9c9bf28c6cba367470061a5',1,'mne::detail::EegoTransport']]],

@@ -6,7 +6,7 @@ var searchData=
   ['identity_3',['identity',['../a04982.html#a21b0a7c86d55a4f42db9c660e5ace9c2',1,'mne::Transform::identity()'],['../a06730.html#af49cb790e1e12a7822f9668106568494',1,'mne::viz::Affine2D::identity()'],['../a07700.html#a21b0a7c86d55a4f42db9c660e5ace9c2',1,'Transform::identity()']]],
   ['ieegimplantation_4',['IEEGImplantation',['../a04754.html#ae7237574331b20f5927a9f5ab9230949',1,'mne::IEEGImplantation::IEEGImplantation()=default'],['../a04754.html#aa98466c58c1b4561084917156c83a9ab',1,'mne::IEEGImplantation::IEEGImplantation(const std::vector&lt; IEEGContact &gt; &amp;contacts, const std::string &amp;coordinateSystem={})']]],
   ['iequals_5',['iequals',['../a03272.html#aa1c6cfb31db99ae305b4da7b29c7ab97',1,'mne']]],
-  ['if_6',['if',['../a00839.html#a124e6bc6b014a20703353ec5460df510',1,'transform.cpp']]],
+  ['if_6',['if',['../a01829.html#a124e6bc6b014a20703353ec5460df510',1,'transform.cpp']]],
   ['iirstreamfilter_7',['IIRStreamFilter',['../a05066.html#ad4059fc93fdddc36239c0c54e8c191fe',1,'mne::IIRStreamFilter']]],
   ['ilinefreq_8',['iLineFreq',['../a05578.html#ab5a9f9de7d418629f033a1493a96f0f5',1,'mne::HPIModelParameters']]],
   ['imagcoherence_9',['ImagCoherence',['../a04826.html#a18fdc708c586d6d446c3f19cea2ab320',1,'mne::ImagCoherence']]],

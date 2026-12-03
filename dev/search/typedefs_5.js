@@ -16,7 +16,7 @@ var searchData=
   ['fiff_5fuint_5ft_13',['fiff_uint_t',['../a03272.html#a3e3bad95849568d0480dfcc7f8a1ff26',1,'mne']]],
   ['fiff_5fulong_5ft_14',['fiff_ulong_t',['../a03272.html#a0809b0ea13f9872551a0a08b70e4ac4b',1,'mne']]],
   ['fiff_5fushort_5ft_15',['fiff_ushort_t',['../a03272.html#a5be381b2e29fc8b8f9f33b9f3e0c6fa3',1,'mne']]],
-  ['fwdfieldfunc_16',['fwdFieldFunc',['../a02636.html#a595357253facb390ab01145f2f2a09c0',1,'fwd_types.h']]],
-  ['fwdfieldgradfunc_17',['fwdFieldGradFunc',['../a02636.html#a67abc37ded4957ddd2b488a7fc4979a1',1,'fwd_types.h']]],
-  ['fwdvecfieldfunc_18',['fwdVecFieldFunc',['../a02636.html#ab75996ea9a12583d07ee30634165fb1c',1,'fwd_types.h']]]
+  ['fwdfieldfunc_16',['fwdFieldFunc',['../a00527.html#a595357253facb390ab01145f2f2a09c0',1,'fwd_types.h']]],
+  ['fwdfieldgradfunc_17',['fwdFieldGradFunc',['../a00527.html#a67abc37ded4957ddd2b488a7fc4979a1',1,'fwd_types.h']]],
+  ['fwdvecfieldfunc_18',['fwdVecFieldFunc',['../a00527.html#ab75996ea9a12583d07ee30634165fb1c',1,'fwd_types.h']]]
 ];

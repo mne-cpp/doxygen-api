@@ -13,8 +13,8 @@ var searchData=
   ['viewportnamelabel_10',['ViewportNameLabel',['../a06162.html#ac395923c7327af7e865616a5c86ac1a2a6eac96f310f4d4fb26e8fa363fef6d5a',1,'mne::viz::qt::BrainViewCore::ViewportNameLabel'],['../a07346.html#a21b6d5217566bb2f2deebd043f3e7879a9e3e4781a35be4ef225b967f0e06869d',1,'mne::viz::BrainViewOverlay::ViewportNameLabel']]],
   ['viridis_11',['Viridis',['../a03442.html#a7cbeb20bec9f748eb04ca15024b0c2caa951ee92ee5e947e1e7e1cb6376523c1a',1,'mne::viz']]],
   ['viridisnegated_12',['ViridisNegated',['../a03442.html#a7cbeb20bec9f748eb04ca15024b0c2caa975c31b5f5fbb0f56d1d48c0edf89504',1,'mne::viz']]],
-  ['virtualchannel_13',['VirtualChannel',['../a03272.html#accef4ea64353452ed841fd92fe9562a3ab21d1564dad8c0a7702864d987673c82',1,'mne']]],
+  ['virtualchannel_13',['VirtualChannel',['../a03272.html#a74ac2dcf8006a5ee76065e68db93cc56ab21d1564dad8c0a7702864d987673c82',1,'mne']]],
   ['visiblerole_14',['VisibleRole',['../a06082.html#a2a50b79fc69c28e957f6ee4db3b46286a959a37fccdab340d0657dfa5ad1bce67',1,'mne::viz::qt::AbstractTreeItem']]],
   ['volt_15',['Volt',['../a03275.html#aa8e11cb6b38fe5078e751af62e18fb28ae991c96ea6cbafafe60de03464daeadc',1,'mne::detail::Volt'],['../a03272.html#a117cb4117df55bb8bb471bdd3afe0a35ae991c96ea6cbafafe60de03464daeadc',1,'mne::Volt']]],
-  ['volume_16',['Volume',['../a03272.html#a539a40452674bfd51a218b7e65ef5c89abd7a9717d29c5ddcab1bc175eda1e298',1,'mne::Volume'],['../a03272.html#a6f0f13b39e92820eda555f21cc0c104cabd7a9717d29c5ddcab1bc175eda1e298',1,'mne::Volume']]]
+  ['volume_16',['Volume',['../a03272.html#a539a40452674bfd51a218b7e65ef5c89abd7a9717d29c5ddcab1bc175eda1e298',1,'mne::Volume'],['../a03272.html#ad102c66a848fdc4458cb0455a13f9c38abd7a9717d29c5ddcab1bc175eda1e298',1,'mne::Volume']]]
 ];

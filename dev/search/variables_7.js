@@ -28,7 +28,7 @@ var searchData=
   ['hop_25',['hop',['../a05222.html#ac5777994692e323525bad1f9c8f6f7dc',1,'mne::HeadPositionStream::Settings']]],
   ['horizontal_26',['horizontal',['../a07402.html#a56b59c1a565107290883ca6b9f91a5c8',1,'mne::viz::PaneLayout::Separators']]],
   ['host_27',['host',['../a04054.html#afab45d72243bc2b7427a81e942db79ee',1,'mne::detail::NeuromagDACQ']]],
-  ['host_5fname_28',['host_name',['../a05962.html#ae5a6d2857631b5688a66ee6f869d3e27',1,'mne::MnaProvenance']]],
+  ['host_5fname_28',['host_name',['../a05950.html#aec5e415ba3c8004505e6b52ce6eee20a',1,'mne::Provenance']]],
   ['hostns_29',['hostNs',['../a03670.html#ad4957a851a57b594b6a0398a48470189',1,'mne::DeviceControlEvent']]],
   ['hovered_30',['hovered',['../a07342.html#af82507f205b32496c21840904a391fb5',1,'mne::viz::BrainViewInteraction::Effects']]],
   ['hpi_5fcoil_5ffreqs_31',['hpi_coil_freqs',['../a04954.html#a58d91ca9c320eded43ac66890a9f28ac',1,'mne::Info']]],

@@ -251,7 +251,7 @@ var searchData=
   ['confidences_248',['confidences',['../a05874.html#ad76c7416c1565506cddedece0b9eca13',1,'mne::ICALabel']]],
   ['config_249',['config',['../a06034.html#a03df919a4df42420688431d9207c3fab',1,'mne::PythonRunner']]],
   ['confine_250',['confine',['../a04762.html#acc55d321f749251ad5de0af4b3bf8208',1,'mne::Layout']]],
-  ['connect_251',['connect',['../a05906.html#afa747d5cdf8f56250f9c3ee2bddab0d2',1,'mne::MnaGraph::connect()'],['../a06014.html#ad6074bbb9fa8c4810a6091260d9c5e1a',1,'mne::TCPSocket::connect()'],['../a07684.html#ad6074bbb9fa8c4810a6091260d9c5e1a',1,'TCPSocket::connect()']]],
+  ['connect_251',['connect',['../a05918.html#aca4e0d4d71e177376add701b9e40cc10',1,'mne::PipelineGraph::connect()'],['../a06014.html#ad6074bbb9fa8c4810a6091260d9c5e1a',1,'mne::TCPSocket::connect()'],['../a07684.html#ad6074bbb9fa8c4810a6091260d9c5e1a',1,'TCPSocket::connect()']]],
   ['connect_5fbabymeg_252',['connect_babymeg',['../a03275.html#ad0748c147f5a3d95b13e502e1049912c',1,'mne::detail']]],
   ['connect_5fftbuffer_253',['connect_ftbuffer',['../a03275.html#a7124d3b642d072c33171538987e10537',1,'mne::detail']]],
   ['connect_5frtserver_254',['connect_rtserver',['../a03275.html#ae5d9eca6bfc4290087b38e4c3b30a499',1,'mne::detail']]],
