@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['jsonformat_0',['JsonFormat',['../a04522.html#ad4791c0aa4eddcb0798f3db5e94d2cce',1,'mne::JSONDocument']]]
+  ['jsonformat_0',['JsonFormat',['../a04536.html#ad4791c0aa4eddcb0798f3db5e94d2cce',1,'mne::JSONDocument']]]
 ];
