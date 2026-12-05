@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/core/channel_position.cpp File Reference</title>
+    <title>MNE-CPP: src/libs/mne/core/transform.cpp File Reference</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -255,45 +255,401 @@ $(function() {
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
-  <div class="headertitle"><div class="title">channel_position.cpp File Reference</div></div>
+  <div class="summary">
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">transform.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Implementation of ChannelPosition: streaming of the coil-frame origin and (ex, ey, ez) orientation triad sub-record.  
+<p>Implementation of Transform: 4x4 FIFF affine I/O, composition, inversion and (from, to) frame lookup.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="a01988_source.html">channel_position.h</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="a01976_source.html">transform.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="a01895_source.html">constants.h</a>&quot;</code><br />
+<code>#include &lt;<a class="el" href="a02798_source.html">mne/base/log.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a02831_source.html">mne/base/string_utils.h</a>&gt;</code><br />
+<code>#include &lt;Eigen/Dense&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;format&gt;</code><br />
 <code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;numbers&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Include dependency graph for channel_position.cpp:</div>
+Include dependency graph for transform.cpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="a01899.png" border="0" usemap="#asrc_2libs_2mne_2core_2channel__position_8cpp" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2core_2channel__position_8cpp" id="asrc_2libs_2mne_2core_2channel__position_8cpp">
-<area shape="rect" title="Implementation of ChannelPosition: streaming of the coil&#45;frame origin and (ex, ey,..." alt="" coords="242,5,430,45"/>
-<area shape="rect" href="a01988.html" title="Coil&#45;frame position record embedded inside FIFF_CH_INFO: coil location and 3x3 EX/EY/EZ orientation t..." alt="" coords="209,93,353,119"/>
-<area shape="poly" title=" " alt="" coords="325,47,299,84,295,80,321,44"/>
-<area shape="rect" title=" " alt="" coords="357,167,424,192"/>
-<area shape="poly" title=" " alt="" coords="348,45,368,92,387,152,382,154,363,94,343,47"/>
-<area shape="rect" href="a01919.html" title="Export macro of mne_core — the data model, independent of file formats." alt="" coords="5,167,115,192"/>
-<area shape="poly" title=" " alt="" coords="247,121,109,165,108,160,245,116"/>
-<area shape="rect" title=" " alt="" coords="139,167,231,192"/>
-<area shape="poly" title=" " alt="" coords="267,121,214,160,211,156,264,117"/>
-<area shape="rect" title=" " alt="" coords="256,167,333,192"/>
-<area shape="poly" title=" " alt="" coords="286,119,293,153,287,154,281,119"/>
-<area shape="poly" title=" " alt="" coords="300,116,363,157,360,161,297,121"/>
+<div class="center"><img src="a01899.png" border="0" usemap="#asrc_2libs_2mne_2core_2transform_8cpp" loading="lazy" alt=""/></div>
+<map name="asrc_2libs_2mne_2core_2transform_8cpp" id="asrc_2libs_2mne_2core_2transform_8cpp">
+<area shape="rect" title="Implementation of Transform: 4x4 FIFF affine I/O, composition, inversion and (from,..." alt="" coords="1073,5,1301,31"/>
+<area shape="rect" href="a01976.html" title="4x4 affine FIFF coordinate transform (FIFF_COORD_TRANS) annotated with source/destination coordinate&#45;..." alt="" coords="919,79,1017,104"/>
+<area shape="poly" title=" " alt="" coords="1152,33,1017,77,1016,72,1151,28"/>
+<area shape="rect" href="a02831.html" title="Text and path helpers in standard C++ for the QString calls the libraries use most." alt="" coords="419,152,594,177"/>
+<area shape="poly" title=" " alt="" coords="1111,33,985,54,843,81,690,117,561,151,560,146,688,112,842,76,984,49,1110,28"/>
+<area shape="rect" title=" " alt="" coords="1196,225,1273,251"/>
+<area shape="poly" title=" " alt="" coords="1228,28,1265,47,1281,60,1294,77,1306,104,1309,127,1305,151,1294,178,1281,201,1264,219,1260,215,1277,197,1290,176,1299,149,1304,127,1301,105,1290,80,1277,64,1262,51,1226,33"/>
+<area shape="rect" title=" " alt="" coords="1169,152,1236,177"/>
+<area shape="poly" title=" " alt="" coords="1170,33,1152,47,1136,64,1127,83,1129,103,1146,125,1168,143,1165,147,1142,129,1124,105,1122,82,1132,61,1149,43,1167,29"/>
+<area shape="rect" href="a01895.html" title="The measurement vocabulary of the data model: channel kinds, coil types, units, coordinate frames,..." alt="" coords="1138,79,1235,104"/>
+<area shape="poly" title=" " alt="" coords="1189,31,1189,65,1184,65,1184,31"/>
+<area shape="rect" href="a02798.html" title="Logging: a std::format facade with a replaceable sink, the console and file writer,..." alt="" coords="671,152,793,177"/>
+<area shape="poly" title=" " alt="" coords="1109,33,1011,52,908,81,830,114,765,147,763,143,827,109,906,76,1010,47,1108,28"/>
+<area shape="rect" title=" " alt="" coords="1105,225,1172,251"/>
+<area shape="poly" title=" " alt="" coords="1207,29,1231,49,1250,77,1261,105,1265,129,1262,152,1250,179,1238,195,1222,208,1187,226,1184,221,1219,203,1234,191,1246,176,1257,151,1260,129,1256,107,1246,80,1227,53,1203,33"/>
+<area shape="rect" title=" " alt="" coords="1362,79,1465,104"/>
+<area shape="poly" title=" " alt="" coords="1224,28,1364,72,1363,77,1222,33"/>
+<area shape="rect" title=" " alt="" coords="1489,79,1567,104"/>
+<area shape="poly" title=" " alt="" coords="1245,28,1475,76,1474,81,1244,33"/>
+<area shape="rect" href="a01922.html" title="Export macro of mne_core — the data model, independent of file formats." alt="" coords="985,152,1095,177"/>
+<area shape="poly" title=" " alt="" coords="982,102,1020,140,1017,144,978,106"/>
+<area shape="poly" title=" " alt="" coords="919,103,594,153,593,147,918,98"/>
+<area shape="rect" title=" " alt="" coords="368,225,427,251"/>
+<area shape="poly" title=" " alt="" coords="919,101,799,120,729,135,660,155,633,167,606,180,440,228,439,222,604,175,631,162,658,149,727,130,798,115,918,96"/>
+<area shape="rect" title=" " alt="" coords="789,225,886,251"/>
+<area shape="poly" title=" " alt="" coords="930,106,891,125,873,138,858,154,845,182,840,212,835,211,840,181,854,150,870,134,889,120,927,102"/>
+<area shape="rect" title=" " alt="" coords="869,152,961,177"/>
+<area shape="poly" title=" " alt="" coords="961,106,934,143,929,140,957,103"/>
+<area shape="poly" title=" " alt="" coords="1000,102,1051,122,1108,150,1163,183,1210,215,1207,220,1161,188,1105,154,1049,127,998,107"/>
+<area shape="poly" title=" " alt="" coords="1006,101,1157,147,1156,152,1005,107"/>
+<area shape="rect" href="a02825.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="451,225,563,251"/>
+<area shape="poly" title=" " alt="" coords="509,178,509,212,504,212,504,178"/>
+<area shape="rect" title=" " alt="" coords="181,225,248,251"/>
+<area shape="poly" title=" " alt="" coords="460,180,262,228,261,222,458,175"/>
+<area shape="rect" title=" " alt="" coords="273,225,343,251"/>
+<area shape="poly" title=" " alt="" coords="476,180,354,223,353,218,474,175"/>
+<area shape="rect" title=" " alt="" coords="587,225,677,251"/>
+<area shape="poly" title=" " alt="" coords="528,175,601,216,598,221,525,180"/>
+<area shape="rect" title=" " alt="" coords="5,225,80,251"/>
+<area shape="poly" title=" " alt="" coords="419,179,271,199,94,228,93,223,270,194,419,174"/>
+<area shape="rect" title=" " alt="" coords="104,225,157,251"/>
+<area shape="poly" title=" " alt="" coords="428,180,311,199,172,228,170,223,310,194,427,175"/>
+<area shape="poly" title=" " alt="" coords="491,180,428,220,425,215,488,175"/>
+<area shape="poly" title=" " alt="" coords="560,175,776,221,775,226,559,180"/>
+<area shape="rect" title=" " alt="" coords="702,225,765,251"/>
+<area shape="poly" title=" " alt="" coords="544,175,690,220,688,225,542,180"/>
+<area shape="poly" title=" " alt="" coords="697,180,557,224,555,219,695,175"/>
+<area shape="poly" title=" " alt="" coords="717,180,661,219,658,215,714,175"/>
+<area shape="poly" title=" " alt="" coords="671,180,441,228,440,222,670,175"/>
+<area shape="poly" title=" " alt="" coords="750,175,810,215,808,220,747,180"/>
+<area shape="poly" title=" " alt="" coords="735,178,736,212,730,212,730,178"/>
+<area shape="poly" title=" " alt="" coords="794,170,965,190,1183,223,1182,228,964,195,793,175"/>
+<area shape="poly" title=" " alt="" coords="794,172,927,192,1092,223,1091,228,926,198,793,177"/>
+<area shape="rect" title=" " alt="" coords="910,225,997,251"/>
+<area shape="poly" title=" " alt="" coords="768,175,906,219,904,224,767,180"/>
+<area shape="rect" title=" " alt="" coords="1021,225,1081,251"/>
+<area shape="poly" title=" " alt="" coords="791,175,1008,222,1007,228,790,180"/>
 </map>
 </div>
 </div>
 <p><a href="a01898_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a124e6bc6b014a20703353ec5460df510" id="r_a124e6bc6b014a20703353ec5460df510"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a124e6bc6b014a20703353ec5460df510">if</a> (w.size() &gt; 0)</td></tr>
+<tr class="memitem:ac619cdb3c182400d3565b7c0177e402c" id="r_ac619cdb3c182400d3565b7c0177e402c"><td class="memItemLeft">Eigen::JacobiSVD&lt; Eigen::Matrix3f &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac619cdb3c182400d3565b7c0177e402c">svd</a> (<a class="el" href="#abf0ab34206186176842dbc1e16b000fe">S</a>, Eigen::ComputeFullU|Eigen::ComputeFullV)</td></tr>
+<tr class="memitem:a6194bb73e16eb731a1b81e2f6b49ff5e" id="r_a6194bb73e16eb731a1b81e2f6b49ff5e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6194bb73e16eb731a1b81e2f6b49ff5e">for</a> (int p=0;p&lt; np;++p)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a8185c822bcf6d26e11b5769996235d8b" id="r_a8185c822bcf6d26e11b5769996235d8b"><td class="memItemLeft">Eigen::Vector3f&#160;</td><td class="memItemRight"><a class="el" href="#a8185c822bcf6d26e11b5769996235d8b">from0</a> = fromPts.colwise().mean()</td></tr>
+<tr class="memitem:a4ce652b82dba994bfd4265ead5c244ed" id="r_a4ce652b82dba994bfd4265ead5c244ed"><td class="memItemLeft">Eigen::Vector3f&#160;</td><td class="memItemRight"><a class="el" href="#a4ce652b82dba994bfd4265ead5c244ed">to0</a> = toPts.colwise().mean()</td></tr>
+<tr class="memitem:a1fd2fbe4d6f9da755b9346dd4b8b9c01" id="r_a1fd2fbe4d6f9da755b9346dd4b8b9c01"><td class="memItemLeft">Eigen::MatrixXf&#160;</td><td class="memItemRight"><a class="el" href="#a1fd2fbe4d6f9da755b9346dd4b8b9c01">fromC</a> = fromPts.rowwise() - from0.transpose()</td></tr>
+<tr class="memitem:a1069787c9fac7f149d1f8a65eff6656e" id="r_a1069787c9fac7f149d1f8a65eff6656e"><td class="memItemLeft">Eigen::MatrixXf&#160;</td><td class="memItemRight"><a class="el" href="#a1069787c9fac7f149d1f8a65eff6656e">toC</a> = toPts.rowwise() - to0.transpose()</td></tr>
+<tr class="memitem:abf0ab34206186176842dbc1e16b000fe" id="r_abf0ab34206186176842dbc1e16b000fe"><td class="memItemLeft">Eigen::Matrix3f&#160;</td><td class="memItemRight"><a class="el" href="#abf0ab34206186176842dbc1e16b000fe">S</a></td></tr>
+<tr class="memitem:a0544c3fe466e421738dae463968b70ba" id="r_a0544c3fe466e421738dae463968b70ba"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0544c3fe466e421738dae463968b70ba">else</a></td></tr>
+<tr class="memitem:a2e226cc9fbbb9684a3fb74c39c04f846" id="r_a2e226cc9fbbb9684a3fb74c39c04f846"><td class="memItemLeft">Eigen::Matrix3f&#160;</td><td class="memItemRight"><a class="el" href="#a2e226cc9fbbb9684a3fb74c39c04f846">R</a> = svd.matrixV() * svd.matrixU().transpose()</td></tr>
+<tr class="memitem:a461620097650214f5a9ba44444a23f14" id="r_a461620097650214f5a9ba44444a23f14"><td class="memItemLeft">Eigen::Vector3f&#160;</td><td class="memItemRight"><a class="el" href="#a461620097650214f5a9ba44444a23f14">moveVec</a> = <a class="el" href="#a4ce652b82dba994bfd4265ead5c244ed">to0</a> - <a class="el" href="#a2e226cc9fbbb9684a3fb74c39c04f846">R</a> * <a class="el" href="#a8185c822bcf6d26e11b5769996235d8b">from0</a></td></tr>
+</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Implementation of ChannelPosition: streaming of the coil-frame origin and (ex, ey, ez) orientation triad sub-record. </p>
+<div class="textblock"><p>Implementation of Transform: 4x4 FIFF affine I/O, composition, inversion and (from, to) frame lookup. </p>
 <p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2012-2026 MNE-CPP Authors</p>
-<dl class="section author"><dt>Author</dt><dd>Matti Hamalainen <a href="#" onclick="location.href='mai'+'lto:'+'msh'+'@n'+'mr.'+'mg'+'h.h'+'ar'+'var'+'d.'+'edu'; return false;">msh@n<span class="obfuscator">.nosp@m.</span>mr.m<span class="obfuscator">.nosp@m.</span>gh.ha<span class="obfuscator">.nosp@m.</span>rvar<span class="obfuscator">.nosp@m.</span>d.edu</a>; Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a>; Lorenz Esch <a href="#" onclick="location.href='mai'+'lto:'+'lor'+'en'+'z.e'+'sc'+'h@t'+'u-'+'ilm'+'en'+'au.'+'de'; return false;">loren<span class="obfuscator">.nosp@m.</span>z.es<span class="obfuscator">.nosp@m.</span>ch@tu<span class="obfuscator">.nosp@m.</span>-ilm<span class="obfuscator">.nosp@m.</span>enau.<span class="obfuscator">.nosp@m.</span>de</a>; Gabriel Motta <a href="#" onclick="location.href='mai'+'lto:'+'gab'+'ri'+'elb'+'en'+'mot'+'ta'+'@gm'+'ai'+'l.c'+'om'; return false;">gabri<span class="obfuscator">.nosp@m.</span>elbe<span class="obfuscator">.nosp@m.</span>nmott<span class="obfuscator">.nosp@m.</span>a@gm<span class="obfuscator">.nosp@m.</span>ail.c<span class="obfuscator">.nosp@m.</span>om</a> </dd></dl>
+<dl class="section author"><dt>Author</dt><dd>Matti Hamalainen <a href="#" onclick="location.href='mai'+'lto:'+'msh'+'@n'+'mr.'+'mg'+'h.h'+'ar'+'var'+'d.'+'edu'; return false;">msh@n<span class="obfuscator">.nosp@m.</span>mr.m<span class="obfuscator">.nosp@m.</span>gh.ha<span class="obfuscator">.nosp@m.</span>rvar<span class="obfuscator">.nosp@m.</span>d.edu</a>; Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a>; Jana Kiesel <a href="#" onclick="location.href='mai'+'lto:'+'jan'+'a.'+'kie'+'se'+'l@t'+'u-'+'ilm'+'en'+'au.'+'de'; return false;">jana.<span class="obfuscator">.nosp@m.</span>kies<span class="obfuscator">.nosp@m.</span>el@tu<span class="obfuscator">.nosp@m.</span>-ilm<span class="obfuscator">.nosp@m.</span>enau.<span class="obfuscator">.nosp@m.</span>de</a>; Lorenz Esch <a href="#" onclick="location.href='mai'+'lto:'+'lor'+'en'+'z.e'+'sc'+'h@t'+'u-'+'ilm'+'en'+'au.'+'de'; return false;">loren<span class="obfuscator">.nosp@m.</span>z.es<span class="obfuscator">.nosp@m.</span>ch@tu<span class="obfuscator">.nosp@m.</span>-ilm<span class="obfuscator">.nosp@m.</span>enau.<span class="obfuscator">.nosp@m.</span>de</a>; Ruben Doerfel <a href="#" onclick="location.href='mai'+'lto:'+'doe'+'rf'+'elr'+'ub'+'en@'+'ao'+'l.c'+'om'; return false;">doerf<span class="obfuscator">.nosp@m.</span>elru<span class="obfuscator">.nosp@m.</span>ben@a<span class="obfuscator">.nosp@m.</span>ol.c<span class="obfuscator">.nosp@m.</span>om</a>; Gabriel Motta <a href="#" onclick="location.href='mai'+'lto:'+'gab'+'ri'+'elb'+'en'+'mot'+'ta'+'@gm'+'ai'+'l.c'+'om'; return false;">gabri<span class="obfuscator">.nosp@m.</span>elbe<span class="obfuscator">.nosp@m.</span>nmott<span class="obfuscator">.nosp@m.</span>a@gm<span class="obfuscator">.nosp@m.</span>ail.c<span class="obfuscator">.nosp@m.</span>om</a> </dd></dl>
 <dl class="section since"><dt>Since</dt><dd>0.1.0 </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>October 2012 </dd></dl>
-<p>Twelve floats on disk (r0, ex, ey, ez), matching the legacy <code>fiffChPosRec</code> struct so the record can be streamed without per-field marshalling. </p>
+<p>Backs the <code>FIFFV_COORD_DEVICE</code> / <code>FIFFV_COORD_HEAD</code> / <code>FIFFV_COORD_MRI</code> / <code>FIFFV_COORD_HPI</code> transforms threaded through Info and through ``-trans.fif'' files. */</p>
+<hr  />
+ <h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+INCLUDES</h1>
+<hr  />
+ <h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+EIGEN INCLUDES</h1>
+<hr  />
+ <h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+STL INCLUDES</h1>
+<hr  />
+ <h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+USED NAMESPACES</h1>
+<p>using namespace mne; using namespace Eigen;</p>
+<hr  />
+ <h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+DEFINE MEMBER METHODS</h1>
+<p><a class="el" href="a05136.html#ae34bc2735b1996b50087965101f5ea32">mne::Transform::Transform()</a> : from(-1) , to(-1) , trans(MatrixXf::Identity(4, 4)) , invtrans(MatrixXf::Identity(4, 4)) { }</p>
+<hr  />
+<p><a class="el" href="a05136.html#a4b4f5ba93a20d898c2c87182a8caf0d9">mne::Transform::Transform(const mne::Transform&amp; p_Transform)</a> : from(p_Transform.from) , to(p_Transform.to) , trans(p_Transform.trans) , invtrans(p_Transform.invtrans) { }</p>
+<hr  />
+<p><a class="el" href="a05136.html#afa2489d0868a2a30557ae50c378799db">mne::Transform::~Transform()</a> { }</p>
+<hr  />
+<p>void <a class="el" href="a05136.html#ae6afddfae87d1c6ef624bb617b55e19c">mne::Transform::clear()</a> { from = -1; to = -1; trans.setIdentity(); invtrans.setIdentity(); }</p>
+<hr  />
+<p>bool <a class="el" href="a05136.html#aa426206b401debcd6f96bc1bdacc7c52">mne::Transform::invert_transform()</a> { std::int32_t from_new = this-&gt;to; this-&gt;to = this-&gt;from; this-&gt;from = from_new; this-&gt;trans = this-&gt;trans.inverse().eval(); this-&gt;invtrans = this-&gt;invtrans.inverse().eval();</p>
+<p>return true; }</p>
+<hr  />
+<p>MatrixX3f mne::Transform::apply_trans(const MatrixX3f&amp; rr, bool do_move) const { MatrixX4f rr_ones(rr.rows(), 4); if (do_move) { rr_ones.setOnes(); } else { rr_ones.setZero(); } rr_ones.block(0, 0, rr.rows(), 3) = rr; return rr_ones * trans.block&lt;3, 4&gt;(0, 0).transpose(); }</p>
+<hr  />
+<p>MatrixX3f mne::Transform::apply_inverse_trans(const MatrixX3f&amp; rr, bool do_move) const { MatrixX4f rr_ones(rr.rows(), 4); if (do_move) { rr_ones.setOnes(); } else { rr_ones.setZero(); } rr_ones.block(0, 0, rr.rows(), 3) = rr; return rr_ones * invtrans.block&lt;3, 4&gt;(0, 0).transpose(); }</p>
+<hr  />
+<p>std::string_view <a class="el" href="a05136.html#a52086b9bae58fe3266cb94e840b6d919">mne::Transform::frame_name(int frame)</a> { switch (frame) { case FIFFV_COORD_UNKNOWN: return "unknown"; case FIFFV_COORD_DEVICE: return "MEG device"; case FIFFV_COORD_ISOTRAK: return "isotrak"; case FIFFV_COORD_HPI: return "hpi"; case FIFFV_COORD_HEAD: return "head"; case FIFFV_COORD_MRI: return "MRI (surface RAS)"; case FIFFV_MNE_COORD_MRI_VOXEL: return "MRI voxel"; case FIFFV_COORD_MRI_SLICE: return "MRI slice"; case FIFFV_COORD_MRI_DISPLAY: return "MRI display"; case FIFFV_MNE_COORD_CTF_DEVICE: return "CTF MEG device"; case FIFFV_MNE_COORD_CTF_HEAD: return "CTF/4D/KIT head"; case FIFFV_MNE_COORD_RAS: return "RAS (non-zero origin)"; case FIFFV_MNE_COORD_MNI_TAL: return "MNI Talairach"; case FIFFV_MNE_COORD_FS_TAL_GTZ: return "Talairach (MNI z &gt; 0)"; case FIFFV_MNE_COORD_FS_TAL_LTZ: return "Talairach (MNI z &lt; 0)"; default: return "unknown"; } }</p>
+<hr  />
+<p>mne::Transform::Transform(int from, int to, const Matrix3f&amp; rot, const Vector3f&amp; move) { this-&gt;trans = MatrixXf::Zero(4, 4);</p>
+<p>this-&gt;from = from; this-&gt;to = to;</p>
+<p>this-&gt;trans.block&lt;3, 3&gt;(0, 0) = rot; this-&gt;trans.block&lt;3, 1&gt;(0, 3) = move; this-&gt;trans(3, 3) = 1.0f;</p>
+<p>add_inverse(*this); }</p>
+<hr  />
+<p>mne::Transform::Transform(int from, int to, const Matrix4f&amp; matTrans, bool bStandard) { this-&gt;trans = matTrans; this-&gt;from = from; this-&gt;to = to;</p>
+<p>if (bStandard) { make sure that it is a standard transform if requested this-&gt;trans.row(3) = Vector4f(0, 0, 0, 1).transpose(); }</p>
+<p>add_inverse(*this); }</p>
+<hr  />
+<p>bool <a class="el" href="a05136.html#aa530671be4b2a77c1140f2d504bb0caa">mne::Transform::add_inverse(mne::Transform&amp; t)</a> { t.invtrans = t.trans.inverse().eval(); return true; }</p>
+<hr  />
+<p>void <a class="el" href="a05136.html#a80b5bc5dd9a5518087416c43982667b8">mne::Transform::print() const</a> { <a class="el" href="a04796.html#ad7aa001d6378856052a1ebe982484003">mne::Log::info</a>("Coordinate transformation: {} -&gt; {}", frame_name(from), frame_name(to)); for (int p = 0; p &lt; 3; p++) <a class="el" href="a04796.html#ad7aa001d6378856052a1ebe982484003">mne::Log::info</a>("\t{: 8.6f} {: 8.6f} {: 8.6f}\t{: 7.2f} mm", trans(p, 0), trans(p, 1), trans(p, 2), 1000 * trans(p, 3)); <a class="el" href="a04796.html#ad7aa001d6378856052a1ebe982484003">mne::Log::info</a>("\t{: 8.6f} {: 8.6f} {: 8.6f}   {: 7.2f}", trans(3, 0), trans(3, 1), trans(3, 2), trans(3, 3)); }</p>
+<hr  />
+<p>float <a class="el" href="a05136.html#a57da6a3bd4caa8256fa8ba11b6788aeb">mne::Transform::angle_to(const Eigen::MatrixX4f&amp; mTransDest) const</a> { MatrixX4f mDevHeadT = this-&gt;trans; Matrix3f mRot = mDevHeadT.block(0, 0, 3, 3); Matrix3f mRotNew = mTransDest.block(0, 0, 3, 3);</p>
+<p>Quaternionf quat(mRot); Quaternionf quatNew(mRotNew);</p>
+<p>float fAngle;</p>
+<p>calculate rotation Quaternionf quatCompare;</p>
+<p>quatCompare = quat * quatNew.inverse(); fAngle = quat.angularDistance(quatNew); fAngle = fAngle * 180 / std::numbers::pi;</p>
+<p>return fAngle; }</p>
+<hr  />
+<p>float <a class="el" href="a05136.html#a2adce096711d092bae0c8c8ad2c88ea9">mne::Transform::translation_to(const Eigen::MatrixX4f&amp; mTransDest) const</a> { VectorXf vTrans = this-&gt;trans.col(3); VectorXf vTransDest = mTransDest.col(3);</p>
+<p>float fMove = (vTrans - vTransDest).norm(); return fMove; }</p>
+<hr  />
+<p>void <a class="el" href="a05136.html#aad89efa130c780a8543091f8f62562de">mne::Transform::apply_trans(float r[3], const mne::Transform&amp; t, bool do_move)</a> { float res[3]; for (int j = 0; j &lt; 3; j++) { res[j] = do_move ? t.trans(j, 3) : 0.0f; for (int k = 0; k &lt; 3; k++) res[j] += t.trans(j, k) * r[k]; } for (int j = 0; j &lt; 3; j++) r[j] = res[j]; }</p>
+<hr  />
+<p>void <a class="el" href="a05136.html#af1316510f24b713207972075262610e9">mne::Transform::apply_inverse_trans(float r[3], const mne::Transform&amp; t, bool do_move)</a> { float res[3]; for (int j = 0; j &lt; 3; j++) { res[j] = do_move ? t.invtrans(j, 3) : 0.0f; for (int k = 0; k &lt; 3; k++) res[j] += t.invtrans(j, k) * r[k]; } for (int j = 0; j &lt; 3; j++) r[j] = res[j]; }</p>
+<hr  />
+<p><a class="el" href="a05136.html" title="Labelled 4x4 FIFF affine: source frame, destination frame, rotation, translation and cached inverse.">mne::Transform</a> <a class="el" href="a05136.html#a21b0a7c86d55a4f42db9c660e5ace9c2">mne::Transform::identity(int from, int to)</a> { <a class="el" href="a05136.html" title="Labelled 4x4 FIFF affine: source frame, destination frame, rotation, translation and cached inverse.">mne::Transform</a> t; t.from = from; t.to = to; trans and invtrans are already identity from default constructor return t; }</p>
+<hr  />
+<p><a class="el" href="a05136.html" title="Labelled 4x4 FIFF affine: source frame, destination frame, rotation, translation and cached inverse.">mne::Transform</a> <a class="el" href="a05136.html#a1d71a84d4e2d8cac74503b16ac98619b">mne::Transform::inverted() const</a> { <a class="el" href="a05136.html" title="Labelled 4x4 FIFF affine: source frame, destination frame, rotation, translation and cached inverse.">mne::Transform</a> t; t.from = this-&gt;to; t.to = this-&gt;from; t.trans = this-&gt;invtrans; t.invtrans = this-&gt;trans; return t; }</p>
+<hr  />
+<p><a class="el" href="a05136.html" title="Labelled 4x4 FIFF affine: source frame, destination frame, rotation, translation and cached inverse.">mne::Transform</a> <a class="el" href="a05136.html#a78c47e03c8eaa4bec9c645e7e278d92e">mne::Transform::combine(int from, int to, const mne::Transform&amp; t1, const mne::Transform&amp; t2)</a> { <a class="el" href="a05136.html" title="Labelled 4x4 FIFF affine: source frame, destination frame, rotation, translation and cached inverse.">mne::Transform</a> a, b; bool found = false;</p>
+<p>for (int swapped = 0; swapped &lt; 2 &amp;&amp; !found; swapped++) { const <a class="el" href="a05136.html" title="Labelled 4x4 FIFF affine: source frame, destination frame, rotation, translation and cached inverse.">mne::Transform</a>&amp; s1 = (swapped == 0) ? t1 : t2; const <a class="el" href="a05136.html" title="Labelled 4x4 FIFF affine: source frame, destination frame, rotation, translation and cached inverse.">mne::Transform</a>&amp; s2 = (swapped == 0) ? t2 : t1;</p>
+<p>if (s1.to == to &amp;&amp; s2.from == from) { a = s1; b = s2; found = true; } else if (s1.from == to &amp;&amp; s2.from == from) { a = s1.inverted(); b = s2; found = true; } else if (s1.to == to &amp;&amp; s2.to == from) { a = s1; b = s2.inverted(); found = true; } else if (s1.from == to &amp;&amp; s2.to == from) { a = s1.inverted(); b = s2.inverted(); found = true; } }</p>
+<p>if (!found || a.from != b.to) { <a class="el" href="a04796.html#a700749e2de744e6833c00ce58ab8c209">mne::Log::critical</a>("Cannot combine coordinate transforms"); return <a class="el" href="a03425.html#a74ac2dcf8006a5ee76065e68db93cc56a2ff4148554480a37f85efd299df04850">mne::Transform()</a>; }</p>
+<p>Catenate: result = a * b (apply b first, then a) <a class="el" href="a05136.html" title="Labelled 4x4 FIFF affine: source frame, destination frame, rotation, translation and cached inverse.">mne::Transform</a> result; result.from = b.from; result.to = a.to; result.trans = a.trans * b.trans; result.trans.row(3) &lt;&lt; 0.0f, 0.0f, 0.0f, 1.0f; add_inverse(result); return result; }</p>
+<hr  />
+<p><a class="el" href="a05136.html" title="Labelled 4x4 FIFF affine: source frame, destination frame, rotation, translation and cached inverse.">mne::Transform</a> <a class="el" href="a05136.html#a5a1fa7e1867bdc13181c0f5e9f3c67b3">mne::Transform::from_cardinal_points(int from, int to,
+                                                    const float* rL,
+                                                    const float* rN,
+                                                    const float* rR)</a> { Map&lt;const Vector3f&gt; L(rL); Map&lt;const Vector3f&gt; N(rN); Map&lt;const Vector3f&gt; <a class="el" href="#a2e226cc9fbbb9684a3fb74c39c04f846">R(rR)</a>;</p>
+<p>Vector3f diff1 = N - L; Vector3f diff2 = R - L;</p>
+<p>float alpha = diff1.dot(diff2) / diff2.dot(diff2); Vector3f r0 = (1.0f - alpha) * L + alpha * R; Vector3f ex = diff2.normalized(); Vector3f ey = (N - r0).normalized(); Vector3f ez = ex.cross(ey);</p>
+<p><a class="el" href="a05136.html" title="Labelled 4x4 FIFF affine: source frame, destination frame, rotation, translation and cached inverse.">mne::Transform</a> result; result.from = from; result.to = to; result.rot().col(0) = ex; result.rot().col(1) = ey; result.rot().col(2) = ez; result.move() = r0; add_inverse(result); return result; }</p>
+<hr  />
+<p><a class="el" href="a05136.html" title="Labelled 4x4 FIFF affine: source frame, destination frame, rotation, translation and cached inverse.">mne::Transform</a> <a class="el" href="a05136.html#af1e94e88ee7b16c6679251160100be71">mne::Transform::procrustes_align(int from_frame,
+                                                int to_frame,
+                                                const Eigen::MatrixXf&amp; fromPts,
+                                                const Eigen::MatrixXf&amp; toPts,
+                                                const Eigen::VectorXf&amp; w,
+                                                float max_diff)</a> { int np = fromPts.rows();</p>
+<p>/* Calculate centroids and subtract </p>
 
-<p class="definition">Definition in file <a class="el" href="a01898_source.html">channel_position.cpp</a>.</p>
-</div></div><!-- contents -->
+<p class="definition">Definition in file <a class="el" href="a01898_source.html">transform.cpp</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a6194bb73e16eb731a1b81e2f6b49ff5e" name="a6194bb73e16eb731a1b81e2f6b49ff5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6194bb73e16eb731a1b81e2f6b49ff5e">&#9670;&#160;</a></span>for()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">for </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="a01898_source.html#l00419">419</a> of file <a class="el" href="a01898_source.html">transform.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a124e6bc6b014a20703353ec5460df510" name="a124e6bc6b014a20703353ec5460df510"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a124e6bc6b014a20703353ec5460df510">&#9670;&#160;</a></span>if()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">if </td>
+          <td>(</td>
+          <td class="paramtype">w.</td>          <td class="paramname"><span class="paramname"><em>size</em></span>(), </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">0</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="a01898_source.html#l00405">405</a> of file <a class="el" href="a01898_source.html">transform.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac619cdb3c182400d3565b7c0177e402c" name="ac619cdb3c182400d3565b7c0177e402c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac619cdb3c182400d3565b7c0177e402c">&#9670;&#160;</a></span>svd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::JacobiSVD&lt; Eigen::Matrix3f &gt; svd </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#abf0ab34206186176842dbc1e16b000fe">S</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Eigen::ComputeFullU|Eigen::ComputeFullV</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="a0544c3fe466e421738dae463968b70ba" name="a0544c3fe466e421738dae463968b70ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0544c3fe466e421738dae463968b70ba">&#9670;&#160;</a></span>else</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">else</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">{</div>
+<div class="line">        <a class="code hl_variable" href="#abf0ab34206186176842dbc1e16b000fe">S</a> = <a class="code hl_variable" href="#a1fd2fbe4d6f9da755b9346dd4b8b9c01">fromC</a>.transpose() * <a class="code hl_variable" href="#a1069787c9fac7f149d1f8a65eff6656e">toC</a></div>
+<div class="ttc" id="aa01898_html_a1069787c9fac7f149d1f8a65eff6656e"><div class="ttname"><a href="#a1069787c9fac7f149d1f8a65eff6656e">toC</a></div><div class="ttdeci">Eigen::MatrixXf toC</div><div class="ttdef"><b>Definition</b> <a href="a01898_source.html#l00401">transform.cpp:401</a></div></div>
+<div class="ttc" id="aa01898_html_a1fd2fbe4d6f9da755b9346dd4b8b9c01"><div class="ttname"><a href="#a1fd2fbe4d6f9da755b9346dd4b8b9c01">fromC</a></div><div class="ttdeci">Eigen::MatrixXf fromC</div><div class="ttdef"><b>Definition</b> <a href="a01898_source.html#l00400">transform.cpp:400</a></div></div>
+<div class="ttc" id="aa01898_html_abf0ab34206186176842dbc1e16b000fe"><div class="ttname"><a href="#abf0ab34206186176842dbc1e16b000fe">S</a></div><div class="ttdeci">Eigen::Matrix3f S</div><div class="ttdef"><b>Definition</b> <a href="a01898_source.html#l00404">transform.cpp:404</a></div></div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="a01898_source.html#l00407">407</a> of file <a class="el" href="a01898_source.html">transform.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8185c822bcf6d26e11b5769996235d8b" name="a8185c822bcf6d26e11b5769996235d8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8185c822bcf6d26e11b5769996235d8b">&#9670;&#160;</a></span>from0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::Vector3f from0 = fromPts.colwise().mean()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="a01898_source.html#l00397">397</a> of file <a class="el" href="a01898_source.html">transform.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a1fd2fbe4d6f9da755b9346dd4b8b9c01" name="a1fd2fbe4d6f9da755b9346dd4b8b9c01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fd2fbe4d6f9da755b9346dd4b8b9c01">&#9670;&#160;</a></span>fromC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::MatrixXf fromC = fromPts.rowwise() - from0.transpose()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="a01898_source.html#l00400">400</a> of file <a class="el" href="a01898_source.html">transform.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a461620097650214f5a9ba44444a23f14" name="a461620097650214f5a9ba44444a23f14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a461620097650214f5a9ba44444a23f14">&#9670;&#160;</a></span>moveVec</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::Vector3f moveVec = <a class="el" href="#a4ce652b82dba994bfd4265ead5c244ed">to0</a> - <a class="el" href="#a2e226cc9fbbb9684a3fb74c39c04f846">R</a> * <a class="el" href="#a8185c822bcf6d26e11b5769996235d8b">from0</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="a01898_source.html#l00416">416</a> of file <a class="el" href="a01898_source.html">transform.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a2e226cc9fbbb9684a3fb74c39c04f846" name="a2e226cc9fbbb9684a3fb74c39c04f846"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e226cc9fbbb9684a3fb74c39c04f846">&#9670;&#160;</a></span>R</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::Matrix3f R = svd.matrixV() * svd.matrixU().transpose()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="a01898_source.html#l00413">413</a> of file <a class="el" href="a01898_source.html">transform.cpp</a>.</p>
+
+</div>
+</div>
+<a id="abf0ab34206186176842dbc1e16b000fe" name="abf0ab34206186176842dbc1e16b000fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf0ab34206186176842dbc1e16b000fe">&#9670;&#160;</a></span>S</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::Matrix3f S</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="a01898_source.html#l00404">404</a> of file <a class="el" href="a01898_source.html">transform.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a4ce652b82dba994bfd4265ead5c244ed" name="a4ce652b82dba994bfd4265ead5c244ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ce652b82dba994bfd4265ead5c244ed">&#9670;&#160;</a></span>to0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::Vector3f to0 = toPts.colwise().mean()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="a01898_source.html#l00398">398</a> of file <a class="el" href="a01898_source.html">transform.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a1069787c9fac7f149d1f8a65eff6656e" name="a1069787c9fac7f149d1f8a65eff6656e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1069787c9fac7f149d1f8a65eff6656e">&#9670;&#160;</a></span>toC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Eigen::MatrixXf toC = toPts.rowwise() - to0.transpose()</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="a01898_source.html#l00401">401</a> of file <a class="el" href="a01898_source.html">transform.cpp</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
 Generated on <span class="timestamp"></span> for MNE-CPP by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1

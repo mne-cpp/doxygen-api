@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/dsp/filter/fir_filter.cpp File Reference</title>
+    <title>MNE-CPP: src/libs/mne/dsp/filter/filter_kernel.cpp File Reference</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -255,89 +255,112 @@ $(function() {
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
-  <div class="headertitle"><div class="title">fir_filter.cpp File Reference</div></div>
+  <div class="headertitle"><div class="title">filter_kernel.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Implementation of <a class="el" href="a05205.html" title="Discoverable façade over the FilterKernel FIR-filter engine.">FIRFilter</a>.  
+<p>Contains all <a class="el" href="a05200.html" title="The FilterKernel class provides methods to create/design a FIR filter kernel.">FilterKernel</a>.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="a02180_source.html">fir_filter.h</a>&quot;</code><br />
-<code>#include &lt;Eigen/Core&gt;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="a02171_source.html">filter_kernel.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="a02195_source.html">parks_mcclellan.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="a02207_source.html">cosine_filter.h</a>&quot;</code><br />
+<code>#include &lt;<a class="el" href="a02798_source.html">mne/base/log.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a03338_source.html">mne/math/numerics.h</a>&gt;</code><br />
+<code>#include &lt;Eigen/SparseCore&gt;</code><br />
 <code>#include &lt;unsupported/Eigen/FFT&gt;</code><br />
-<code>#include &lt;algorithm&gt;</code><br />
-<code>#include &lt;cmath&gt;</code><br />
-<code>#include &lt;complex&gt;</code><br />
-<code>#include &lt;format&gt;</code><br />
-<code>#include &lt;string&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
-<code>#include &lt;numbers&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;format&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Include dependency graph for fir_filter.cpp:</div>
+Include dependency graph for filter_kernel.cpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="a02202.png" border="0" usemap="#asrc_2libs_2mne_2dsp_2filter_2fir__filter_8cpp" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2dsp_2filter_2fir__filter_8cpp" id="asrc_2libs_2mne_2dsp_2filter_2fir__filter_8cpp">
-<area shape="rect" title="Implementation of FIRFilter." alt="" coords="817,5,980,45"/>
-<area shape="rect" href="a02180.html" title="Discoverable design / apply façade over the mne::FilterKernel FIR engine." alt="" coords="488,93,571,119"/>
-<area shape="poly" title=" " alt="" coords="818,46,585,96,584,90,817,41"/>
-<area shape="rect" title=" " alt="" coords="5,387,64,412"/>
-<area shape="poly" title=" " alt="" coords="817,36,615,56,373,87,261,107,169,129,107,154,91,166,85,179,85,254,82,288,73,321,50,376,45,374,68,320,77,287,80,254,80,177,87,163,104,149,168,124,260,102,372,82,615,50,817,31"/>
-<area shape="rect" title=" " alt="" coords="825,387,887,412"/>
-<area shape="poly" title=" " alt="" coords="818,44,769,64,747,78,727,95,712,115,705,132,703,178,703,254,706,276,714,296,742,331,778,358,816,379,813,383,775,363,738,335,709,298,700,277,697,254,697,178,700,131,708,112,723,92,744,74,767,59,816,39"/>
-<area shape="rect" title=" " alt="" coords="167,240,259,265"/>
-<area shape="poly" title=" " alt="" coords="817,29,705,37,638,45,567,58,495,76,423,100,354,130,290,169,256,199,231,231,226,227,252,195,286,165,351,126,421,95,493,71,566,53,638,40,705,31,817,24"/>
-<area shape="rect" title=" " alt="" coords="737,93,908,119"/>
-<area shape="poly" title=" " alt="" coords="882,47,846,85,842,81,878,44"/>
-<area shape="rect" title=" " alt="" coords="932,93,1017,119"/>
-<area shape="poly" title=" " alt="" coords="919,44,956,81,952,85,915,47"/>
-<area shape="rect" title=" " alt="" coords="1042,93,1105,119"/>
-<area shape="poly" title=" " alt="" coords="942,43,1036,85,1034,90,939,48"/>
-<area shape="rect" title=" " alt="" coords="1129,93,1207,119"/>
-<area shape="poly" title=" " alt="" coords="964,43,1116,87,1115,92,962,48"/>
-<area shape="rect" title=" " alt="" coords="1232,93,1299,119"/>
-<area shape="poly" title=" " alt="" coords="981,40,1219,90,1218,96,980,45"/>
-<area shape="rect" title=" " alt="" coords="1323,93,1402,119"/>
-<area shape="poly" title=" " alt="" coords="981,36,1310,91,1309,96,980,41"/>
-<area shape="rect" href="a02114.html" title="Export macro of mne_dsp — Digital signal processing (filtering, spectrograms, real&#45;time averaging,..." alt="" coords="447,240,611,265"/>
-<area shape="poly" title=" " alt="" coords="532,119,532,226,527,226,527,119"/>
-<area shape="poly" title=" " alt="" coords="540,117,626,239,641,268,651,292,662,314,683,336,733,357,813,382,811,387,731,362,680,341,658,317,646,294,637,270,622,241,536,120"/>
-<area shape="rect" href="a02168.html" title="Linear&#45;phase FIR filter kernel with overlap&#45;add FFT convolution back&#45;end." alt="" coords="347,167,458,192"/>
-<area shape="poly" title=" " alt="" coords="510,121,437,162,434,157,508,116"/>
-<area shape="poly" title=" " alt="" coords="489,119,417,138,337,169,283,201,239,234,236,229,280,196,335,164,415,133,487,114"/>
-<area shape="rect" href="a02828.html" title="Text and path helpers in standard C++ for the QString calls the libraries use most." alt="" coords="386,313,561,339"/>
-<area shape="poly" title=" " alt="" coords="522,267,493,304,489,301,518,264"/>
-<area shape="rect" href="a02822.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="211,387,323,412"/>
-<area shape="poly" title=" " alt="" coords="441,341,314,385,312,380,439,336"/>
-<area shape="rect" title=" " alt="" coords="347,387,413,412"/>
-<area shape="poly" title=" " alt="" coords="460,341,408,380,404,376,457,337"/>
-<area shape="rect" title=" " alt="" coords="438,387,509,412"/>
-<area shape="poly" title=" " alt="" coords="476,339,476,373,471,373,471,339"/>
-<area shape="rect" title=" " alt="" coords="533,387,624,412"/>
-<area shape="poly" title=" " alt="" coords="492,336,552,377,549,381,489,341"/>
-<area shape="rect" title=" " alt="" coords="648,387,723,412"/>
-<area shape="poly" title=" " alt="" coords="508,336,639,380,637,385,507,341"/>
-<area shape="rect" title=" " alt="" coords="747,387,800,412"/>
-<area shape="poly" title=" " alt="" coords="529,336,734,384,733,389,528,341"/>
-<area shape="poly" title=" " alt="" coords="386,340,245,359,78,389,77,384,245,354,386,335"/>
-<area shape="rect" title=" " alt="" coords="89,387,186,412"/>
-<area shape="poly" title=" " alt="" coords="420,341,200,388,199,382,419,336"/>
-<area shape="poly" title=" " alt="" coords="548,336,668,356,812,384,811,389,667,361,548,341"/>
-<area shape="poly" title=" " alt="" coords="424,190,498,231,495,235,422,194"/>
-<area shape="poly" title=" " alt="" coords="387,195,273,268,70,382,67,378,271,263,384,190"/>
-<area shape="poly" title=" " alt="" coords="402,193,392,222,376,262,351,304,318,341,297,353,267,365,198,386,197,381,266,360,295,348,314,337,347,301,371,260,387,220,397,191"/>
-<area shape="poly" title=" " alt="" coords="407,192,416,227,425,247,438,263,470,286,500,295,534,300,574,311,632,336,812,384,811,389,630,341,572,316,533,305,499,300,468,291,434,267,420,249,411,229,402,193"/>
-<area shape="poly" title=" " alt="" coords="373,195,258,237,256,232,371,190"/>
+<div class="center"><img src="a02202.png" border="0" usemap="#asrc_2libs_2mne_2dsp_2filter_2filter__kernel_8cpp" loading="lazy" alt=""/></div>
+<map name="asrc_2libs_2mne_2dsp_2filter_2filter__kernel_8cpp" id="asrc_2libs_2mne_2dsp_2filter_2filter__kernel_8cpp">
+<area shape="rect" title="Contains all FilterKernel." alt="" coords="1191,5,1353,45"/>
+<area shape="rect" href="a02171.html" title="Linear&#45;phase FIR filter kernel with overlap&#45;add FFT convolution back&#45;end." alt="" coords="662,93,773,119"/>
+<area shape="poly" title=" " alt="" coords="1191,40,792,96,786,97,786,92,792,91,1190,35"/>
+<area shape="rect" title=" " alt="" coords="1038,313,1101,339"/>
+<area shape="poly" title=" " alt="" coords="1268,47,1242,113,1222,154,1198,194,1146,257,1095,306,1092,302,1142,254,1194,190,1217,152,1237,111,1263,45"/>
+<area shape="rect" href="a02195.html" title="Parks–McClellan equiripple FIR design via the Remez exchange algorithm." alt="" coords="498,93,638,119"/>
+<area shape="poly" title=" " alt="" coords="1191,37,953,62,652,96,651,90,952,56,1190,32"/>
+<area shape="rect" href="a02207.html" title="Frequency&#45;domain cosine&#45;tapered (raised&#45;cosine) FIR filter design." alt="" coords="361,93,473,119"/>
+<area shape="poly" title=" " alt="" coords="1190,34,885,56,689,74,487,96,487,91,689,68,885,51,1190,29"/>
+<area shape="rect" href="a02798.html" title="Logging: a std::format facade with a replaceable sink, the console and file writer,..." alt="" coords="805,240,928,265"/>
+<area shape="poly" title=" " alt="" coords="1191,37,1049,59,985,76,943,95,916,125,896,160,882,196,874,227,869,226,877,195,891,158,911,122,940,91,983,71,1048,54,1190,32"/>
+<area shape="rect" title=" " alt="" coords="1308,313,1375,339"/>
+<area shape="poly" title=" " alt="" coords="1290,44,1305,67,1317,92,1333,149,1341,207,1345,299,1340,300,1336,207,1327,150,1312,94,1300,69,1285,47"/>
+<area shape="rect" title=" " alt="" coords="1191,313,1251,339"/>
+<area shape="poly" title=" " alt="" coords="1282,45,1295,86,1306,143,1308,205,1303,237,1293,267,1277,290,1256,308,1252,304,1273,286,1288,264,1298,235,1303,205,1301,143,1290,88,1277,47"/>
+<area shape="rect" href="a03338.html" title="General numerical helpers: GCD, log2, histogram binning, baseline rescaling, sparsity tests." alt="" coords="953,93,1119,119"/>
+<area shape="poly" title=" " alt="" coords="1216,48,1084,92,1082,87,1215,43"/>
+<area shape="rect" title=" " alt="" coords="1411,93,1547,119"/>
+<area shape="poly" title=" " alt="" coords="1322,43,1437,86,1435,91,1321,48"/>
+<area shape="rect" title=" " alt="" coords="1571,93,1741,119"/>
+<area shape="poly" title=" " alt="" coords="1354,41,1587,88,1586,93,1353,46"/>
+<area shape="rect" title=" " alt="" coords="1765,93,1851,119"/>
+<area shape="poly" title=" " alt="" coords="1354,34,1533,57,1752,91,1751,96,1532,62,1353,39"/>
+<area shape="rect" href="a02117.html" title="Export macro of mne_dsp — Digital signal processing (filtering, spectrograms, real&#45;time averaging,..." alt="" coords="346,167,510,192"/>
+<area shape="poly" title=" " alt="" coords="671,121,489,166,487,161,670,116"/>
+<area shape="rect" title=" " alt="" coords="741,313,800,339"/>
+<area shape="poly" title=" " alt="" coords="722,119,733,181,752,265,764,300,759,301,747,266,727,182,716,119"/>
+<area shape="rect" title=" " alt="" coords="369,313,466,339"/>
+<area shape="poly" title=" " alt="" coords="710,121,681,155,640,194,593,230,542,262,455,309,453,305,540,257,590,225,637,190,677,152,706,117"/>
+<area shape="poly" title=" " alt="" coords="739,116,941,238,1043,303,1040,308,939,242,736,121"/>
+<area shape="rect" title=" " alt="" coords="535,167,627,192"/>
+<area shape="poly" title=" " alt="" coords="697,121,617,163,614,158,694,116"/>
+<area shape="rect" href="a02831.html" title="Text and path helpers in standard C++ for the QString calls the libraries use most." alt="" coords="334,240,509,265"/>
+<area shape="poly" title=" " alt="" coords="430,193,426,227,421,226,424,192"/>
+<area shape="rect" href="a02825.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="605,313,717,339"/>
+<area shape="poly" title=" " alt="" coords="461,263,610,307,608,312,459,268"/>
+<area shape="rect" title=" " alt="" coords="5,313,72,339"/>
+<area shape="poly" title=" " alt="" coords="348,268,229,288,86,316,85,311,228,283,348,263"/>
+<area shape="rect" title=" " alt="" coords="97,313,167,339"/>
+<area shape="poly" title=" " alt="" coords="375,268,181,315,180,310,374,263"/>
+<area shape="rect" title=" " alt="" coords="491,313,581,339"/>
+<area shape="poly" title=" " alt="" coords="441,263,507,304,504,308,438,268"/>
+<area shape="rect" title=" " alt="" coords="192,313,267,339"/>
+<area shape="poly" title=" " alt="" coords="391,268,275,311,273,306,390,263"/>
+<area shape="rect" title=" " alt="" coords="291,313,344,339"/>
+<area shape="poly" title=" " alt="" coords="406,268,347,307,344,303,403,263"/>
+<area shape="poly" title=" " alt="" coords="489,263,597,283,728,311,727,316,596,288,488,268"/>
+<area shape="poly" title=" " alt="" coords="423,266,421,300,416,300,418,266"/>
+<area shape="poly" title=" " alt="" coords="509,256,739,273,880,289,1025,311,1024,316,879,295,738,279,509,261"/>
+<area shape="poly" title=" " alt="" coords="547,121,464,163,462,158,544,116"/>
+<area shape="poly" title=" " alt="" coords="573,119,579,153,574,154,568,119"/>
+<area shape="poly" title=" " alt="" coords="422,119,427,153,422,154,416,119"/>
+<area shape="poly" title=" " alt="" coords="445,116,543,159,541,164,443,121"/>
+<area shape="poly" title=" " alt="" coords="835,268,708,311,707,306,833,263"/>
+<area shape="poly" title=" " alt="" coords="814,268,595,315,594,310,813,263"/>
+<area shape="poly" title=" " alt="" coords="853,268,799,307,796,303,850,263"/>
+<area shape="poly" title=" " alt="" coords="805,265,480,316,479,311,805,260"/>
+<area shape="poly" title=" " alt="" coords="900,263,1026,307,1024,312,898,268"/>
+<area shape="poly" title=" " alt="" coords="929,261,1294,315,1294,320,928,266"/>
+<area shape="rect" title=" " alt="" coords="825,313,911,339"/>
+<area shape="poly" title=" " alt="" coords="870,266,870,300,865,300,864,266"/>
+<area shape="rect" title=" " alt="" coords="936,313,1013,339"/>
+<area shape="poly" title=" " alt="" coords="885,263,947,303,944,308,883,268"/>
+<area shape="poly" title=" " alt="" coords="924,263,1179,313,1178,319,923,268"/>
+<area shape="poly" title=" " alt="" coords="995,121,948,138,894,163,841,198,817,218,796,242,781,270,775,300,770,299,776,268,791,238,813,215,837,193,892,159,946,133,994,116"/>
+<area shape="poly" title=" " alt="" coords="1016,121,990,140,969,168,966,179,969,191,984,224,1005,255,1048,302,1044,306,1001,258,980,227,964,193,961,179,964,166,986,137,1013,117"/>
+<area shape="poly" title=" " alt="" coords="963,121,641,171,641,166,963,116"/>
+<area shape="poly" title=" " alt="" coords="1114,116,1159,134,1180,148,1198,165,1216,198,1226,234,1228,270,1227,300,1222,300,1223,270,1220,235,1212,200,1194,168,1177,152,1157,139,1112,121"/>
+<area shape="rect" href="a03362.html" title="Export macro of mne_math — Mathematical algorithms and geometry (linear algebra, optimization,..." alt="" coords="979,167,1093,192"/>
+<area shape="poly" title=" " alt="" coords="1039,119,1039,153,1033,153,1033,119"/>
+<area shape="rect" title=" " alt="" coords="1117,167,1184,192"/>
+<area shape="poly" title=" " alt="" coords="1056,116,1122,157,1119,162,1053,121"/>
 </map>
 </div>
 </div>
 <p><a href="a02201_source.html">Go to the source code of this file.</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Implementation of <a class="el" href="a05205.html" title="Discoverable façade over the FilterKernel FIR-filter engine.">FIRFilter</a>. </p>
-<p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2026 MNE-CPP Authors</p>
-<dl class="section author"><dt>Author</dt><dd>Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a> </dd></dl>
-<dl class="section since"><dt>Since</dt><dd>2.1.0 </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>March 2026 </dd></dl>
+<div class="textblock"><p>Contains all <a class="el" href="a05200.html" title="The FilterKernel class provides methods to create/design a FIR filter kernel.">FilterKernel</a>. </p>
+<p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2014-2026 MNE-CPP Authors</p>
+<dl class="section author"><dt>Author</dt><dd>Lorenz Esch <a href="#" onclick="location.href='mai'+'lto:'+'lor'+'en'+'z.e'+'sc'+'h@t'+'u-'+'ilm'+'en'+'au.'+'de'; return false;">loren<span class="obfuscator">.nosp@m.</span>z.es<span class="obfuscator">.nosp@m.</span>ch@tu<span class="obfuscator">.nosp@m.</span>-ilm<span class="obfuscator">.nosp@m.</span>enau.<span class="obfuscator">.nosp@m.</span>de</a>; Florian Schlembach <a href="#" onclick="location.href='mai'+'lto:'+'fsc'+'hl'+'emb'+'ac'+'h@w'+'eb'+'.de'; return false;">fschl<span class="obfuscator">.nosp@m.</span>emba<span class="obfuscator">.nosp@m.</span>ch@we<span class="obfuscator">.nosp@m.</span>b.de</a>; Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a>; Matti Hamalainen <a href="#" onclick="location.href='mai'+'lto:'+'msh'+'@n'+'mr.'+'mg'+'h.h'+'ar'+'var'+'d.'+'edu'; return false;">msh@n<span class="obfuscator">.nosp@m.</span>mr.m<span class="obfuscator">.nosp@m.</span>gh.ha<span class="obfuscator">.nosp@m.</span>rvar<span class="obfuscator">.nosp@m.</span>d.edu</a>; Jens Haueisen <a href="#" onclick="location.href='mai'+'lto:'+'jen'+'s.'+'hau'+'ei'+'sen'+'@t'+'u-i'+'lm'+'ena'+'u.'+'de'; return false;">jens.<span class="obfuscator">.nosp@m.</span>haue<span class="obfuscator">.nosp@m.</span>isen@<span class="obfuscator">.nosp@m.</span>tu-i<span class="obfuscator">.nosp@m.</span>lmena<span class="obfuscator">.nosp@m.</span>u.de</a>; Ruben Doerfel <a href="#" onclick="location.href='mai'+'lto:'+'doe'+'rf'+'elr'+'ub'+'en@'+'ao'+'l.c'+'om'; return false;">doerf<span class="obfuscator">.nosp@m.</span>elru<span class="obfuscator">.nosp@m.</span>ben@a<span class="obfuscator">.nosp@m.</span>ol.c<span class="obfuscator">.nosp@m.</span>om</a>; Gabriel Motta <a href="#" onclick="location.href='mai'+'lto:'+'gab'+'ri'+'elb'+'en'+'mot'+'ta'+'@gm'+'ai'+'l.c'+'om'; return false;">gabri<span class="obfuscator">.nosp@m.</span>elbe<span class="obfuscator">.nosp@m.</span>nmott<span class="obfuscator">.nosp@m.</span>a@gm<span class="obfuscator">.nosp@m.</span>ail.c<span class="obfuscator">.nosp@m.</span>om</a>; Juan GPC <a href="#" onclick="location.href='mai'+'lto:'+'jga'+'rc'+'iap'+'ri'+'eto'+'@m'+'gh.'+'ha'+'rva'+'rd'+'.ed'+'u'; return false;">jgarc<span class="obfuscator">.nosp@m.</span>iapr<span class="obfuscator">.nosp@m.</span>ieto@<span class="obfuscator">.nosp@m.</span>mgh.<span class="obfuscator">.nosp@m.</span>harva<span class="obfuscator">.nosp@m.</span>rd.e<span class="obfuscator">.nosp@m.</span>du</a>; Felix Arndt <a href="#" onclick="location.href='mai'+'lto:'+'Fel'+'ix'+'.Ar'+'nd'+'t@t'+'u-'+'ilm'+'en'+'au.'+'de'; return false;">Felix<span class="obfuscator">.nosp@m.</span>.Arn<span class="obfuscator">.nosp@m.</span>dt@tu<span class="obfuscator">.nosp@m.</span>-ilm<span class="obfuscator">.nosp@m.</span>enau.<span class="obfuscator">.nosp@m.</span>de</a> </dd></dl>
+<dl class="section since"><dt>Since</dt><dd>0.1.0 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>February 2014 </dd></dl>
 
-<p class="definition">Definition in file <a class="el" href="a02201_source.html">fir_filter.cpp</a>.</p>
+<p class="definition">Definition in file <a class="el" href="a02201_source.html">filter_kernel.cpp</a>.</p>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

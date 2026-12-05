@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/engine/nodes/display_correction.h File Reference</title>
+    <title>MNE-CPP: src/libs/mne/engine/nodes/covariance_stream.h File Reference</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -258,61 +258,209 @@ $(function() {
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#namespaces">Namespaces</a>  </div>
-  <div class="headertitle"><div class="title">display_correction.h File Reference</div></div>
+  <div class="headertitle"><div class="title">covariance_stream.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>DisplayCorrection applies the SSP projector and the CTF compensator to data shown in a viewer.  
+<p>Streaming noise covariance estimation from streaming MEG / EEG data blocks.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;<a class="el" href="a03104_source.html">mne/engine/engine_global.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;<a class="el" href="a01946_source.html">mne/core/covariance.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a02006_source.html">mne/core/info.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a02225_source.html">mne/dsp/recursive_covariance.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a03107_source.html">mne/engine/engine_global.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a03143_source.html">mne/engine/node.h</a>&gt;</code><br />
 <code>#include &lt;Eigen/Core&gt;</code><br />
-<code>#include &lt;Eigen/SparseCore&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Include dependency graph for display_correction.h:</div>
+Include dependency graph for covariance_stream.h:</div>
 <div class="dyncontent">
-<div class="center"><img src="a03048.png" border="0" usemap="#asrc_2libs_2mne_2engine_2nodes_2display__correction_8h" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2engine_2nodes_2display__correction_8h" id="asrc_2libs_2mne_2engine_2nodes_2display__correction_8h">
-<area shape="rect" title="DisplayCorrection applies the SSP projector and the CTF compensator to data shown in a viewer." alt="" coords="182,5,382,45"/>
-<area shape="rect" href="a03104.html" title="Export macro of mne_engine — graph execution, operation registry and stream nodes." alt="" coords="5,93,212,119"/>
-<area shape="poly" title=" " alt="" coords="242,48,148,90,146,85,239,43"/>
-<area shape="rect" title=" " alt="" coords="236,93,328,119"/>
-<area shape="poly" title=" " alt="" coords="285,46,285,79,279,79,279,46"/>
-<area shape="rect" title=" " alt="" coords="353,93,489,119"/>
-<area shape="poly" title=" " alt="" coords="317,43,389,84,387,89,314,48"/>
+<div class="center"><img src="a03048.png" border="0" usemap="#asrc_2libs_2mne_2engine_2nodes_2covariance__stream_8h" loading="lazy" alt=""/></div>
+<map name="asrc_2libs_2mne_2engine_2nodes_2covariance__stream_8h" id="asrc_2libs_2mne_2engine_2nodes_2covariance__stream_8h">
+<area shape="rect" title="Streaming noise covariance estimation from streaming MEG / EEG data blocks." alt="" coords="2977,5,3183,45"/>
+<area shape="rect" href="a01946.html" title="Noise / data covariance matrix with channel names, kind, projector list and rank info." alt="" coords="2995,93,3165,119"/>
+<area shape="poly" title=" " alt="" coords="3083,46,3083,79,3077,79,3077,46"/>
+<area shape="rect" href="a02006.html" title="Full FIFF measurement metadata: everything from FIFFB_MEAS / FIFFB_MEAS_INFO needed to interpret a re..." alt="" coords="2033,167,2092,192"/>
+<area shape="poly" title=" " alt="" coords="2978,45,2106,174,2105,169,2977,39"/>
+<area shape="rect" title=" " alt="" coords="4127,533,4201,559"/>
+<area shape="poly" title=" " alt="" coords="3183,27,3390,34,3645,46,3891,65,3992,77,4068,91,4140,100,4205,105,4232,112,4253,125,4267,146,4272,178,4272,401,4264,440,4244,475,4218,504,4193,527,4189,523,4215,501,4240,472,4259,438,4267,400,4267,178,4262,148,4249,129,4230,117,4204,110,4139,105,4068,96,3991,82,3890,70,3645,52,3390,39,3183,32"/>
+<area shape="rect" title=" " alt="" coords="3909,533,3971,559"/>
+<area shape="poly" title=" " alt="" coords="3183,27,3463,40,3634,51,3806,66,3965,85,4097,110,4148,124,4187,140,4212,157,4219,167,4221,178,4221,401,4214,437,4195,467,4167,491,4132,510,4094,524,4055,533,3985,544,3984,539,4054,528,4093,518,4130,505,4164,487,4191,464,4209,435,4216,400,4216,178,4214,170,4208,161,4184,145,4146,129,4096,115,3964,90,3806,71,3634,56,3463,45,3183,32"/>
+<area shape="rect" title=" " alt="" coords="3539,533,3631,559"/>
+<area shape="poly" title=" " alt="" coords="3183,30,3416,47,3691,77,3817,97,3921,120,3961,132,3992,146,4011,161,4019,177,4019,401,4016,416,4007,430,3976,455,3931,476,3875,495,3753,523,3645,540,3644,535,3752,518,3874,489,3929,471,3973,450,4003,426,4011,414,4013,400,4013,179,4007,164,3989,151,3959,137,3919,125,3816,102,3690,82,3415,53,3183,35"/>
+<area shape="rect" href="a02225.html" title="RecursiveCovariance, the weighted covariance of a stream with exponential forgetting,..." alt="" coords="424,313,656,339"/>
+<area shape="poly" title=" " alt="" coords="2977,29,2443,32,1696,41,1330,49,1014,61,784,76,713,85,676,96,649,116,625,140,588,197,563,254,548,301,543,299,558,252,584,194,621,137,645,112,673,91,712,80,784,71,1014,55,1329,44,1696,35,2443,26,2977,24"/>
+<area shape="rect" href="a03107.html" title="Export macro of mne_engine — graph execution, operation registry and stream nodes." alt="" coords="129,533,335,559"/>
+<area shape="poly" title=" " alt="" coords="2977,29,2287,31,1802,36,1291,47,805,65,587,78,395,92,234,110,112,130,67,142,34,154,14,166,8,179,8,400,12,426,22,448,38,467,58,484,107,510,159,527,157,532,105,515,55,488,34,471,18,451,7,427,3,401,3,177,10,162,32,149,65,136,111,125,233,105,394,87,587,72,805,60,1291,42,1802,31,2287,25,2977,24"/>
+<area shape="rect" href="a03143.html" title="Node, the one interface of everything that processes blocks in the engine, and its block views." alt="" coords="432,387,579,412"/>
+<area shape="poly" title=" " alt="" coords="2977,30,2427,40,2054,50,1664,64,1295,83,986,109,865,124,773,141,715,160,701,169,696,179,696,254,693,301,686,320,670,341,634,368,592,385,590,380,631,363,666,337,681,318,688,300,691,254,691,177,697,166,713,155,772,136,864,119,986,104,1295,78,1664,59,2053,44,2427,34,2977,25"/>
+<area shape="rect" title=" " alt="" coords="4307,93,4365,119"/>
+<area shape="poly" title=" " alt="" coords="3183,24,3387,26,3662,35,3974,56,4133,71,4288,91,4293,92,4293,97,4288,96,4132,76,3973,61,3661,41,3387,31,3183,29"/>
+<area shape="rect" href="a01922.html" title="Export macro of mne_core — the data model, independent of file formats." alt="" coords="2881,533,2991,559"/>
+<area shape="poly" title=" " alt="" coords="3166,111,3361,130,3591,160,3697,179,3784,200,3844,224,3860,237,3867,251,3867,328,3859,360,3838,389,3804,415,3761,437,3709,457,3649,474,3515,502,3371,521,3229,534,3005,546,3004,541,3229,529,3370,516,3514,497,3648,469,3707,452,3759,432,3802,410,3834,385,3854,358,3861,327,3861,252,3856,240,3841,228,3783,205,3696,184,3590,165,3360,136,3165,117"/>
+<area shape="poly" title=" " alt="" coords="2995,116,2106,178,2105,172,2994,111"/>
+<area shape="poly" title=" " alt="" coords="3165,107,3430,118,3596,129,3763,143,3919,162,4048,185,4098,199,4137,214,4162,231,4171,251,4171,401,4165,431,4151,458,4129,480,4103,498,4043,524,3986,540,3984,535,4041,519,4100,493,4126,476,4147,455,4160,430,4165,400,4165,252,4158,235,4134,219,4097,204,4047,190,3918,167,3763,148,3595,134,3430,124,3165,112"/>
+<area shape="rect" title=" " alt="" coords="1657,533,1724,559"/>
+<area shape="poly" title=" " alt="" coords="2994,109,2680,112,2470,118,2247,129,2025,145,1819,169,1727,184,1644,201,1574,220,1517,242,1480,261,1450,281,1440,293,1434,306,1433,320,1438,338,1458,371,1482,402,1510,431,1540,456,1600,497,1653,525,1651,530,1598,501,1536,460,1506,435,1478,406,1453,374,1434,340,1428,321,1429,304,1435,290,1446,277,1477,256,1515,238,1572,215,1643,196,1726,178,1818,163,2024,140,2247,123,2470,113,2679,107,2994,104"/>
+<area shape="poly" title=" " alt="" coords="3166,110,3385,126,3649,154,3771,173,3872,195,3912,207,3941,221,3961,235,3968,251,3968,327,3966,354,3958,379,3947,401,3932,421,3894,456,3847,484,3795,505,3741,522,3646,541,3645,535,3740,516,3793,500,3844,479,3891,452,3928,418,3943,398,3953,377,3960,353,3963,327,3963,252,3957,238,3939,225,3910,212,3871,200,3770,178,3648,160,3384,131,3165,115"/>
+<area shape="rect" title=" " alt="" coords="2159,533,2236,559"/>
+<area shape="poly" title=" " alt="" coords="3083,119,3083,251,3083,327,3077,370,3063,402,3039,426,3009,444,2974,457,2934,467,2846,488,2793,499,2724,509,2556,525,2250,545,2250,540,2555,520,2723,503,2793,494,2845,483,2933,462,2972,452,3007,439,3036,422,3058,399,3072,368,3077,327,3077,251,3077,119"/>
+<area shape="rect" href="a01994.html" title="SSP projection item: a named projection vector set with active/desired flags, parsed from FIFFB_PROJ_..." alt="" coords="2224,313,2323,339"/>
+<area shape="poly" title=" " alt="" coords="3038,121,2329,312,2328,307,3037,116"/>
+<area shape="poly" title=" " alt="" coords="2092,178,2391,180,2614,186,2852,196,3080,214,3274,239,3351,256,3409,275,3447,298,3458,311,3461,324,3461,401,3458,418,3447,435,3430,449,3409,463,3353,485,3285,504,3211,518,3136,529,3005,543,3004,538,3135,524,3210,513,3284,499,3351,480,3406,458,3427,445,3443,431,3453,416,3456,400,3456,325,3453,313,3444,302,3407,280,3349,261,3273,245,3079,219,2851,202,2614,191,2391,185,2092,183"/>
+<area shape="rect" href="a02831.html" title="Text and path helpers in standard C++ for the QString calls the libraries use most." alt="" coords="921,460,1095,485"/>
+<area shape="poly" title=" " alt="" coords="2033,184,1832,188,1686,195,1527,206,1366,223,1217,246,1092,276,1043,295,1004,316,977,336,957,357,949,381,954,411,967,432,983,449,979,453,963,435,950,413,944,381,953,354,973,332,1001,311,1040,290,1090,271,1216,241,1365,217,1526,201,1686,190,1832,183,2033,178"/>
+<area shape="rect" title=" " alt="" coords="751,533,817,559"/>
+<area shape="poly" title=" " alt="" coords="2033,184,1856,187,1591,197,1319,214,1205,227,1121,243,1074,255,1038,268,1006,287,967,315,912,367,864,425,826,480,799,523,795,520,822,477,860,422,908,364,964,311,1003,282,1036,264,1072,250,1119,237,1204,222,1318,209,1591,191,1856,182,2033,178"/>
+<area shape="poly" title=" " alt="" coords="2092,179,2686,195,3064,213,3223,224,3343,237,3461,249,3569,251,3669,252,3761,257,3804,263,3845,273,3885,288,3923,308,3959,334,3993,368,4026,409,4057,459,4062,472,4060,485,4044,506,4016,523,3985,535,3984,530,4014,518,4040,502,4055,483,4056,473,4052,461,4021,412,3989,371,3955,339,3920,313,3883,293,3844,279,3803,269,3761,262,3669,257,3569,257,3461,254,3342,243,3223,230,3064,218,2685,201,2092,184"/>
+<area shape="rect" href="a01970.html" title="Minimal measurement&#45;info subset (channel list, sampling rate, basic transforms) shared by FIFF reader..." alt="" coords="2014,240,2111,265"/>
+<area shape="poly" title=" " alt="" coords="2065,192,2065,226,2060,226,2060,192"/>
+<area shape="rect" href="a02015.html" title="The identifier of a measurement or a file in the measurement info, as info[&quot;meas_id&quot;] in MNE&#45;Python." alt="" coords="1449,313,1527,339"/>
+<area shape="poly" title=" " alt="" coords="2033,184,1928,186,1785,195,1645,213,1588,226,1548,242,1532,254,1519,270,1500,302,1496,299,1515,267,1529,251,1545,238,1587,221,1644,207,1785,190,1928,181,2033,178"/>
+<area shape="poly" title=" " alt="" coords="2033,184,1924,189,1773,199,1623,216,1562,228,1517,242,1490,257,1472,271,1438,315,1400,361,1366,402,1356,422,1352,441,1356,462,1370,484,1388,497,1415,509,1489,526,1571,536,1643,540,1643,546,1571,541,1488,531,1413,514,1385,502,1366,487,1351,464,1347,441,1351,420,1362,399,1395,358,1434,312,1468,268,1487,252,1515,238,1560,223,1622,211,1772,193,1924,183,2033,179"/>
+<area shape="rect" href="a01928.html" title="FIFF channel descriptor record (FIFF_CH_INFO): per&#45;channel logical/scanner numbers,..." alt="" coords="2875,387,2992,412"/>
+<area shape="poly" title=" " alt="" coords="2093,185,2875,381,2874,386,2091,191"/>
+<area shape="poly" title=" " alt="" coords="2046,194,2023,214,2004,241,2001,252,2004,265,2023,332,2045,383,2076,429,2121,484,2143,505,2168,524,2164,528,2140,510,2117,487,2072,432,2041,385,2018,334,1999,266,1996,252,1999,239,2019,211,2043,190"/>
+<area shape="rect" href="a01955.html" title="CTF / 4D Neuroimaging software gradient&#45;compensation matrix block (FIFFB_MNE_CTF_COMP_DATA)." alt="" coords="2422,313,2549,339"/>
+<area shape="poly" title=" " alt="" coords="2093,188,2440,306,2438,311,2091,193"/>
+<area shape="rect" href="a01976.html" title="4x4 affine FIFF coordinate transform (FIFF_COORD_TRANS) annotated with source/destination coordinate&#45;..." alt="" coords="1576,387,1675,412"/>
+<area shape="poly" title=" " alt="" coords="2033,185,1961,194,1863,215,1810,232,1758,254,1709,281,1665,315,1644,343,1633,374,1628,372,1640,341,1661,311,1706,277,1756,249,1808,227,1861,210,1960,189,2033,180"/>
+<area shape="poly" title=" " alt="" coords="2081,190,2246,303,2243,307,2078,194"/>
+<area shape="rect" href="a02000.html" title="Container for the FIFF_DIG_POINT records of a measurement (a parsed FIFFB_ISOTRAK block)." alt="" coords="1099,313,1221,339"/>
+<area shape="poly" title=" " alt="" coords="2033,184,1789,198,1619,216,1446,243,1314,276,1205,311,1203,306,1312,271,1445,237,1618,210,1789,193,2033,179"/>
+<area shape="rect" href="a02825.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="949,533,1061,559"/>
+<area shape="poly" title=" " alt="" coords="1010,486,1009,520,1004,520,1005,486"/>
+<area shape="poly" title=" " alt="" coords="973,488,831,533,829,528,971,483"/>
+<area shape="rect" title=" " alt="" coords="850,533,921,559"/>
+<area shape="poly" title=" " alt="" coords="990,488,918,529,916,524,987,483"/>
+<area shape="rect" title=" " alt="" coords="1085,533,1176,559"/>
+<area shape="poly" title=" " alt="" coords="1029,483,1100,524,1098,529,1026,488"/>
+<area shape="poly" title=" " alt="" coords="1096,472,1538,475,2246,484,3102,502,3984,531,4113,538,4113,544,3984,536,3102,507,2246,489,1538,480,1096,477"/>
+<area shape="rect" title=" " alt="" coords="360,533,413,559"/>
+<area shape="poly" title=" " alt="" coords="921,481,700,498,566,514,428,536,427,531,565,508,700,492,920,475"/>
+<area shape="rect" title=" " alt="" coords="1253,533,1312,559"/>
+<area shape="poly" title=" " alt="" coords="1053,483,1240,531,1239,536,1051,488"/>
+<area shape="rect" title=" " alt="" coords="629,533,726,559"/>
+<area shape="poly" title=" " alt="" coords="955,488,740,534,739,529,954,483"/>
+<area shape="poly" title=" " alt="" coords="1096,473,2119,492,2870,510,3644,531,3895,540,3895,545,3644,536,2870,515,2119,498,1096,478"/>
+<area shape="poly" title=" " alt="" coords="2070,264,2109,349,2141,410,2171,430,2199,442,2225,448,2252,449,2310,449,2343,451,2381,457,2429,471,2478,483,2690,516,2868,536,2867,541,2690,521,2477,488,2428,476,2379,463,2342,456,2309,454,2252,455,2225,453,2197,447,2168,435,2137,414,2104,351,2065,267"/>
+<area shape="poly" title=" " alt="" coords="2014,257,1821,259,1552,266,1282,284,1170,298,1087,316,1046,327,1014,338,988,356,964,388,960,403,964,419,986,449,982,452,959,421,955,403,959,386,984,352,1012,334,1045,322,1086,311,1170,293,1281,279,1552,261,1821,253,2014,251"/>
+<area shape="poly" title=" " alt="" coords="2014,260,1856,277,1759,293,1663,316,1615,332,1578,347,1496,389,1427,421,1399,438,1364,462,1330,493,1302,524,1298,521,1326,489,1361,458,1396,433,1425,417,1493,384,1576,342,1613,327,1662,311,1758,288,1856,271,2013,254"/>
+<area shape="poly" title=" " alt="" coords="2112,252,2520,264,2819,276,3141,296,3454,322,3598,339,3728,357,3841,378,3932,402,3999,428,4022,443,4037,458,4042,470,4042,481,4031,500,4010,517,3985,530,3983,525,4007,512,4027,497,4037,479,4037,471,4032,462,4018,447,3996,433,3931,407,3840,384,3727,363,3597,344,3453,327,3140,301,2819,282,2520,269,2112,258"/>
+<area shape="poly" title=" " alt="" coords="2014,263,1541,321,1541,316,2013,257"/>
+<area shape="poly" title=" " alt="" coords="2028,268,1979,286,1920,312,1858,347,1800,389,1769,421,1742,458,1704,523,1700,520,1738,455,1765,418,1797,385,1855,342,1918,308,1977,281,2026,263"/>
+<area shape="poly" title=" " alt="" coords="2112,260,2215,282,2335,311,2373,324,2411,336,2535,358,2632,366,2731,372,2856,384,2861,385,2860,390,2856,389,2730,377,2632,372,2534,363,2410,341,2372,329,2334,316,2214,287,2111,266"/>
+<area shape="poly" title=" " alt="" coords="2066,265,2073,329,2083,371,2097,411,2115,443,2136,473,2178,522,2174,525,2132,477,2110,446,2092,413,2078,372,2068,330,2061,266"/>
+<area shape="rect" href="a01880.html" title="Single digitization point (FIFF_DIG_POINT) with kind (cardinal/HPI/EEG/extra), identifier and 3D coor..." alt="" coords="1811,387,1906,412"/>
+<area shape="poly" title=" " alt="" coords="2048,268,1888,381,1885,376,2045,263"/>
+<area shape="poly" title=" " alt="" coords="2112,260,2409,309,2408,314,2111,265"/>
+<area shape="poly" title=" " alt="" coords="2014,260,1844,280,1759,296,1725,305,1700,316,1682,328,1666,344,1641,376,1637,373,1662,340,1678,324,1697,311,1723,300,1758,291,1843,275,2014,255"/>
+<area shape="poly" title=" " alt="" coords="2097,263,2227,306,2226,311,2096,268"/>
+<area shape="rect" title=" " alt="" coords="2151,387,2201,412"/>
+<area shape="poly" title=" " alt="" coords="2081,264,2108,284,2134,312,2154,342,2169,372,2164,375,2149,345,2130,315,2104,288,2078,268"/>
+<area shape="poly" title=" " alt="" coords="1500,337,1566,410,1672,522,1668,525,1562,414,1496,341"/>
+<area shape="poly" title=" " alt="" coords="2993,408,3075,428,3109,442,3131,458,3140,477,3137,493,3126,506,3107,517,3059,532,3005,541,3004,536,3058,527,3105,512,3122,502,3132,491,3135,477,3127,462,3107,447,3073,433,2991,413"/>
+<area shape="poly" title=" " alt="" coords="2875,408,1326,544,1326,538,2874,403"/>
+<area shape="poly" title=" " alt="" coords="2992,405,3387,457,3895,535,3894,540,3386,463,2992,411"/>
+<area shape="poly" title=" " alt="" coords="2911,415,2823,452,2767,472,2709,488,2620,502,2501,514,2218,531,1937,541,1738,546,1738,541,1936,536,2217,526,2501,508,2619,497,2707,483,2765,467,2821,447,2909,410"/>
+<area shape="rect" href="a01991.html" title="Coil&#45;frame position record embedded inside FIFF_CH_INFO: coil location and 3x3 EX/EY/EZ orientation t..." alt="" coords="2973,460,3117,485"/>
+<area shape="poly" title=" " alt="" coords="2953,410,3017,450,3014,455,2950,414"/>
+<area shape="poly" title=" " alt="" coords="2993,407,3326,457,3445,492,3544,526,3542,531,3444,497,3325,463,2992,412"/>
+<area shape="poly" title=" " alt="" coords="2922,414,2873,452,2839,472,2804,488,2756,500,2692,511,2536,528,2250,545,2250,540,2536,523,2691,506,2754,495,2802,483,2837,467,2870,447,2919,410"/>
+<area shape="poly" title=" " alt="" coords="3029,488,2967,528,2964,523,3026,483"/>
+<area shape="poly" title=" " alt="" coords="2973,480,1738,545,1738,540,2973,475"/>
+<area shape="poly" title=" " alt="" coords="3118,481,3526,534,3525,540,3117,486"/>
+<area shape="poly" title=" " alt="" coords="2973,483,2250,543,2249,538,2973,477"/>
+<area shape="poly" title=" " alt="" coords="1907,408,2092,444,2331,483,2630,517,2868,537,2868,542,2630,522,2330,488,2091,449,1906,413"/>
+<area shape="poly" title=" " alt="" coords="1811,407,1109,466,1109,460,1811,402"/>
+<area shape="poly" title=" " alt="" coords="1847,414,1716,526,1713,522,1843,410"/>
+<area shape="poly" title=" " alt="" coords="1867,411,1890,447,1907,467,1927,483,1981,509,2039,526,2096,536,2145,541,2144,546,2095,542,2038,532,1979,514,1924,488,1903,471,1885,450,1862,413"/>
+<area shape="poly" title=" " alt="" coords="2549,326,2699,335,2791,343,2885,355,2974,372,3054,395,3116,423,3138,440,3154,459,3162,480,3157,498,3143,512,3121,523,3065,538,3005,545,3004,539,3064,532,3119,518,3140,508,3153,495,3157,480,3150,461,3135,444,3113,428,3052,400,2973,378,2884,361,2790,348,2699,340,2549,332"/>
+<area shape="poly" title=" " alt="" coords="2422,335,2335,341,2118,354,1949,360,1780,370,1564,389,1299,425,1084,460,1083,455,1299,419,1564,384,1780,364,1949,355,2118,348,2334,336,2422,330"/>
+<area shape="poly" title=" " alt="" coords="2549,325,2799,327,3150,335,3502,353,3648,366,3758,384,3858,402,3879,409,3898,420,3917,436,3936,459,3943,473,3947,489,3947,519,3942,519,3942,490,3938,475,3931,461,3913,440,3895,424,3876,414,3857,407,3757,389,3647,372,3501,358,3149,340,2799,332,2549,330"/>
+<area shape="poly" title=" " alt="" coords="2454,341,2246,415,2140,453,2033,488,1871,521,1738,542,1737,536,1870,516,2031,483,2138,448,2244,409,2452,336"/>
+<area shape="poly" title=" " alt="" coords="2549,335,2862,384,2861,389,2549,340"/>
+<area shape="poly" title=" " alt="" coords="2549,325,2833,330,3218,340,3564,357,3679,369,3714,376,3732,385,3749,409,3754,434,3748,460,3733,487,3715,506,3693,521,3645,539,3644,534,3691,516,3712,502,3728,484,3743,458,3749,434,3744,411,3729,389,3713,381,3678,375,3563,362,3217,345,2833,335,2549,331"/>
+<area shape="poly" title=" " alt="" coords="2472,341,2225,527,2222,523,2469,337"/>
+<area shape="rect" href="a02009.html" title="Matrix paired with row and column name lists, the on&#45;disk form of FIFFB_PROJ_ITEM / FIFFB_MNE_NAMED_M..." alt="" coords="2429,387,2558,412"/>
+<area shape="poly" title=" " alt="" coords="2489,339,2493,373,2488,373,2484,339"/>
+<area shape="poly" title=" " alt="" coords="2540,409,2709,457,2896,526,2894,531,2707,463,2538,415"/>
+<area shape="poly" title=" " alt="" coords="2429,406,1109,469,1109,464,2428,401"/>
+<area shape="poly" title=" " alt="" coords="2449,415,2301,450,2115,488,1905,521,1738,542,1738,537,1904,515,2114,483,2300,444,2447,409"/>
+<area shape="poly" title=" " alt="" coords="2558,400,2720,406,2927,416,3129,433,3212,444,3276,457,3301,470,3326,483,3431,513,3527,533,3525,538,3430,518,3324,488,3299,474,3274,463,3211,450,3128,439,2927,422,2719,411,2558,405"/>
+<area shape="poly" title=" " alt="" coords="2471,415,2234,530,2232,525,2468,410"/>
+<area shape="rect" href="a01895.html" title="The measurement vocabulary of the data model: channel kinds, coil types, units, coordinate frames,..." alt="" coords="2489,460,2586,485"/>
+<area shape="poly" title=" " alt="" coords="2503,411,2525,447,2521,450,2498,414"/>
+<area shape="rect" title=" " alt="" coords="2611,460,2696,485"/>
+<area shape="poly" title=" " alt="" coords="2520,410,2616,452,2614,457,2518,414"/>
+<area shape="poly" title=" " alt="" coords="1675,407,1890,443,2170,483,2368,503,2564,519,2868,538,2867,544,2564,524,2368,508,2169,488,1889,449,1675,412"/>
+<area shape="poly" title=" " alt="" coords="1576,409,1109,462,1109,457,1576,404"/>
+<area shape="poly" title=" " alt="" coords="1614,414,1569,450,1508,488,1461,507,1412,522,1326,541,1325,535,1410,517,1459,502,1505,483,1566,446,1611,410"/>
+<area shape="poly" title=" " alt="" coords="1576,403,1457,405,1291,412,1100,430,1003,444,909,463,855,477,802,495,715,530,713,525,800,490,853,472,907,457,1002,439,1100,425,1290,407,1457,399,1576,398"/>
+<area shape="poly" title=" " alt="" coords="1633,411,1682,520,1677,522,1628,414"/>
+<area shape="poly" title=" " alt="" coords="1675,402,1799,409,2008,417,2186,418,2488,413,2633,413,2789,418,2966,432,3174,457,3225,469,3275,483,3526,532,3525,537,3274,488,3224,474,3173,463,2965,437,2789,423,2633,418,2488,418,2186,423,2008,422,1799,415,1675,407"/>
+<area shape="poly" title=" " alt="" coords="1642,410,1699,447,1735,467,1774,483,1875,510,1977,527,2071,537,2145,541,2145,546,2070,542,1976,533,1874,515,1772,488,1733,471,1696,451,1639,414"/>
+<area shape="poly" title=" " alt="" coords="2323,335,2330,336,2451,357,2504,367,2571,384,2668,417,2762,458,2902,524,2900,529,2760,462,2667,422,2570,389,2503,372,2450,362,2329,341,2322,340"/>
+<area shape="poly" title=" " alt="" coords="2224,330,2078,333,1866,342,1619,360,1368,389,1283,404,1199,423,1061,459,1059,454,1198,418,1282,399,1368,384,1619,355,1866,337,2078,328,2224,325"/>
+<area shape="poly" title=" " alt="" coords="2224,331,2079,337,1888,348,1700,365,1623,376,1565,389,1489,419,1417,457,1355,496,1310,527,1307,523,1352,491,1414,452,1486,414,1563,384,1622,371,1699,360,1888,342,2079,332,2224,326"/>
+<area shape="poly" title=" " alt="" coords="2323,329,2411,336,2696,348,2918,350,3140,357,3271,367,3424,384,3606,408,3684,426,3782,458,3854,490,3912,524,3910,528,3851,495,3780,462,3683,431,3605,413,3424,389,3270,372,3140,362,2918,355,2696,353,2411,341,2323,335"/>
+<area shape="poly" title=" " alt="" coords="2271,341,2250,377,2234,397,2215,414,2187,427,2140,442,2006,476,1738,537,1737,532,2005,471,2138,436,2185,422,2212,410,2230,393,2246,374,2266,338"/>
+<area shape="poly" title=" " alt="" coords="2323,329,2411,336,2646,345,3037,362,3240,377,3420,397,3496,409,3557,423,3603,440,3631,458,3638,475,3635,493,3624,511,3611,526,3607,522,3620,507,3630,491,3633,476,3627,462,3601,444,3556,428,3495,414,3420,402,3240,382,3037,368,2646,350,2411,341,2323,334"/>
+<area shape="poly" title=" " alt="" coords="2275,339,2270,373,2260,413,2236,473,2212,523,2207,520,2232,471,2255,411,2264,372,2269,339"/>
+<area shape="poly" title=" " alt="" coords="2309,336,2446,380,2444,385,2308,341"/>
+<area shape="poly" title=" " alt="" coords="2259,341,2205,380,2202,376,2256,337"/>
+<area shape="poly" title=" " alt="" coords="1221,327,1521,345,1718,361,1918,384,2063,408,2175,432,2287,457,2432,483,2672,514,2868,536,2867,541,2671,520,2432,488,2286,462,2174,437,2062,413,1917,389,1718,367,1521,350,1221,332"/>
+<area shape="poly" title=" " alt="" coords="1099,331,1066,337,1031,347,999,364,974,388,969,402,971,418,989,448,985,451,966,419,964,402,970,385,996,360,1029,342,1064,332,1098,326"/>
+<area shape="poly" title=" " alt="" coords="1100,338,1031,355,995,370,963,389,934,417,914,453,900,489,892,520,887,519,895,487,909,450,930,414,960,385,993,365,1029,350,1098,332"/>
+<area shape="poly" title=" " alt="" coords="1099,333,867,347,559,373,409,391,279,411,183,435,152,448,134,462,117,480,99,493,66,505,43,504,36,500,36,494,58,487,111,487,205,499,347,531,348,531,346,536,346,536,204,505,111,492,59,492,40,497,40,498,44,499,65,500,97,488,114,476,130,458,149,444,181,430,278,406,408,385,558,368,867,342,1099,328"/>
+<area shape="poly" title=" " alt="" coords="1165,338,1181,403,1197,445,1218,484,1236,505,1256,523,1252,527,1232,509,1214,487,1192,447,1176,405,1159,340"/>
+<area shape="poly" title=" " alt="" coords="1221,327,1436,336,1682,342,1890,344,2243,343,2413,345,2596,351,2803,363,3048,384,3173,399,3269,415,3488,457,3896,533,3895,539,3488,463,3268,420,3172,404,3048,389,2803,368,2596,356,2413,350,2243,349,1890,350,1682,348,1436,341,1221,333"/>
+<area shape="poly" title=" " alt="" coords="1194,336,1411,405,1560,447,1714,483,1834,504,1954,520,2145,538,2144,544,1953,525,1833,509,1713,488,1559,452,1409,410,1192,341"/>
+<area shape="poly" title=" " alt="" coords="1221,331,1798,389,1798,395,1221,336"/>
+<area shape="rect" title=" " alt="" coords="985,387,1095,412"/>
+<area shape="poly" title=" " alt="" coords="1142,341,1073,382,1070,377,1139,336"/>
+<area shape="poly" title=" " alt="" coords="424,337,217,357,132,372,105,380,90,389,74,412,69,436,75,459,90,484,109,497,137,507,210,519,288,524,347,531,348,531,346,536,346,536,287,529,210,524,136,513,106,502,86,487,70,461,64,436,69,410,86,385,102,375,131,367,216,352,423,332"/>
+<area shape="poly" title=" " alt="" coords="656,327,2001,356,2693,373,3005,384,3027,397,3049,410,3098,424,3141,432,3216,437,3292,440,3336,446,3387,457,3478,490,3552,524,3550,529,3476,495,3386,463,3335,451,3292,445,3216,442,3141,437,3097,429,3047,414,3025,401,3003,389,2693,378,2001,362,656,332"/>
+<area shape="rect" href="a02885.html" title="MNE_NONBLOCKING marks a function that runs on a real&#45;time thread; the effect&#45;analysis policy." alt="" coords="144,460,301,485"/>
+<area shape="poly" title=" " alt="" coords="516,341,261,457,259,452,513,336"/>
+<area shape="rect" href="a02117.html" title="Export macro of mne_dsp — Digital signal processing (filtering, spectrograms, real&#45;time averaging,..." alt="" coords="603,387,707,412"/>
+<area shape="poly" title=" " alt="" coords="560,336,626,377,623,382,557,341"/>
+<area shape="poly" title=" " alt="" coords="707,408,938,455,937,460,706,414"/>
+<area shape="poly" title=" " alt="" coords="529,410,751,525,749,529,526,415"/>
+<area shape="poly" title=" " alt="" coords="480,414,447,434,417,462,401,491,393,520,388,519,396,489,413,458,444,429,477,410"/>
+<area shape="poly" title=" " alt="" coords="541,410,661,445,814,483,1240,537,1239,542,813,488,660,451,540,415"/>
+<area shape="poly" title=" " alt="" coords="521,410,655,522,651,526,518,414"/>
+<area shape="poly" title=" " alt="" coords="579,408,591,409,983,433,1315,442,1607,442,1880,436,2152,430,2445,429,2777,436,3170,457,3276,468,3382,483,3895,537,3895,543,3381,488,3275,474,3169,463,2777,442,2445,434,2152,436,1880,441,1607,447,1315,447,983,438,590,415,579,414"/>
+<area shape="poly" title=" " alt="" coords="559,409,908,483,1123,508,1334,525,1644,541,1644,546,1334,530,1123,513,908,488,558,415"/>
+<area shape="poly" title=" " alt="" coords="579,408,591,409,769,414,1068,415,1864,413,2281,415,2658,421,2954,434,3059,445,3130,457,3153,470,3174,483,3268,509,3364,526,3453,536,3526,540,3525,546,3453,541,3364,531,3267,514,3172,488,3150,474,3128,463,3059,450,2954,440,2657,426,2281,420,1864,418,1068,421,769,420,591,415,579,414"/>
+<area shape="poly" title=" " alt="" coords="579,408,591,409,736,423,849,429,963,438,1107,457,1162,470,1216,483,1351,500,1489,513,1757,531,1987,539,2145,542,2145,547,1987,545,1757,536,1489,519,1351,505,1216,488,1161,476,1106,463,962,443,849,435,736,428,590,415,579,413"/>
+<area shape="poly" title=" " alt="" coords="461,415,282,459,281,454,459,409"/>
+<area shape="poly" title=" " alt="" coords="485,415,267,529,264,525,482,410"/>
+<area shape="rect" href="a03140.html" title="EngineError and BlockResult: why a graph, a node or a command failed, as a value." alt="" coords="427,460,541,485"/>
+<area shape="poly" title=" " alt="" coords="504,413,494,448,489,446,499,412"/>
+<area shape="poly" title=" " alt="" coords="542,476,820,497,1188,531,1240,537,1239,542,1188,536,820,503,541,481"/>
+<area shape="poly" title=" " alt="" coords="516,483,634,526,632,531,514,488"/>
+<area shape="poly" title=" " alt="" coords="542,475,1643,539,1643,545,541,480"/>
+<area shape="poly" title=" " alt="" coords="444,488,287,532,285,527,443,483"/>
+<area shape="rect" title=" " alt="" coords="437,533,520,559"/>
+<area shape="poly" title=" " alt="" coords="486,486,483,520,478,520,480,485"/>
+<area shape="rect" title=" " alt="" coords="545,533,605,559"/>
+<area shape="poly" title=" " alt="" coords="500,483,551,522,547,527,497,487"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><img src="a03049.png" border="0" usemap="#asrc_2libs_2mne_2engine_2nodes_2display__correction_8hdep" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2engine_2nodes_2display__correction_8hdep" id="asrc_2libs_2mne_2engine_2nodes_2display__correction_8hdep">
-<area shape="rect" title="DisplayCorrection applies the SSP projector and the CTF compensator to data shown in a viewer." alt="" coords="241,5,441,45"/>
-<area shape="rect" href="a03119.html" title="Access header of mne_engine: includes its complete public API." alt="" coords="5,203,155,243"/>
-<area shape="poly" title=" " alt="" coords="228,36,195,44,163,56,133,73,107,95,91,120,83,150,81,203,75,203,78,149,87,118,103,92,130,69,161,52,194,39,227,31"/>
-<area shape="rect" href="a03056.html" title="Implementation of DisplayCorrection." alt="" coords="118,101,333,141"/>
-<area shape="poly" title=" " alt="" coords="309,56,250,103,247,99,306,52"/>
-<area shape="rect" href="a03041.html" title="RawDisplayBuffer prepares streamed raw data for display: SSP, compensator, SPHARA,..." alt="" coords="357,101,560,141"/>
-<area shape="poly" title=" " alt="" coords="377,52,437,99,433,103,374,56"/>
-<area shape="rect" href="a01661.html" title="QAbstractTableModel wrapping an EvokedSet so views can render per&#45;condition averages without copying ..." alt="" coords="621,93,819,148"/>
-<area shape="poly" title=" " alt="" coords="432,46,622,93,621,98,430,51"/>
-<area shape="poly" title=" " alt="" coords="368,147,167,199,142,206,141,201,166,193,367,141"/>
-<area shape="rect" href="a03098.html" title="Implementation of RawDisplayBuffer." alt="" coords="179,203,397,243"/>
-<area shape="poly" title=" " alt="" coords="416,150,321,206,319,201,414,145"/>
-<area shape="rect" href="a01241.html" title="SweepTraceSource, the streamed raw data of a real&#45;time sweep view as a TraceSource." alt="" coords="421,203,597,243"/>
-<area shape="poly" title=" " alt="" coords="477,152,502,202,497,204,472,154"/>
-<area shape="rect" href="a01016.html" title="RawStreamBrowser, the real&#45;time raw&#45;data sweep view in a TraceBrowserClient." alt="" coords="299,299,472,339"/>
-<area shape="poly" title=" " alt="" coords="475,254,412,301,409,296,472,249"/>
-<area shape="rect" href="a01340.html" title="Access header of mne_viz: figures, views, panels, GPU frames, forms, view models and reports without ..." alt="" coords="430,394,589,419"/>
-<area shape="poly" title=" " alt="" coords="512,257,512,394,507,394,507,257"/>
-<area shape="rect" href="a01259.html" title="Definition of SweepTraceSource." alt="" coords="547,299,733,339"/>
-<area shape="poly" title=" " alt="" coords="549,249,615,296,612,301,546,254"/>
-<area shape="rect" href="a01028.html" title="Definition of RawStreamBrowser." alt="" coords="218,387,406,427"/>
-<area shape="poly" title=" " alt="" coords="362,351,330,388,326,385,358,347"/>
-<area shape="poly" title=" " alt="" coords="426,345,494,392,491,396,423,349"/>
-<area shape="rect" href="a01640.html" title="Implementation of the EvokedSetModel EvokedSet table model." alt="" coords="621,196,819,251"/>
-<area shape="poly" title=" " alt="" coords="723,162,723,196,717,196,717,162"/>
-<area shape="rect" href="a01586.html" title="Access header of mne_viz_qt, the Qt backend of mne_viz, in a single include." alt="" coords="843,203,1032,243"/>
-<area shape="poly" title=" " alt="" coords="790,151,898,201,895,206,788,156"/>
+<div class="center"><img src="a03049.png" border="0" usemap="#asrc_2libs_2mne_2engine_2nodes_2covariance__stream_8hdep" loading="lazy" alt=""/></div>
+<map name="asrc_2libs_2mne_2engine_2nodes_2covariance__stream_8hdep" id="asrc_2libs_2mne_2engine_2nodes_2covariance__stream_8hdep">
+<area shape="rect" title="Streaming noise covariance estimation from streaming MEG / EEG data blocks." alt="" coords="151,5,356,45"/>
+<area shape="rect" href="a03122.html" title="Access header of mne_engine: includes its complete public API." alt="" coords="5,93,155,133"/>
+<area shape="poly" title=" " alt="" coords="204,54,119,96,117,91,202,49"/>
+<area shape="rect" href="a03155.html" title="NodeRegistry definitions and the built&#45;in node types." alt="" coords="179,93,328,133"/>
+<area shape="poly" title=" " alt="" coords="256,59,256,93,251,93,251,59"/>
+<area shape="rect" href="a03035.html" title="Definition of the CovarianceStream Class." alt="" coords="353,93,573,133"/>
+<area shape="poly" title=" " alt="" coords="313,48,418,91,416,96,311,53"/>
 </map>
 </div>
 </div>
@@ -320,23 +468,23 @@ This graph shows which files directly or indirectly include this file:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:mne_3A_3ADisplayCorrection" id="r_mne_3A_3ADisplayCorrection"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="a05525.html">mne::DisplayCorrection</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds and applies the SSP projector and the CTF compensator of a viewer.  <a href="a05525.html#details">More...</a><br /></td></tr>
+<tr class="memitem:mne_3A_3ACovarianceStream" id="r_mne_3A_3ACovarianceStream"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="a05524.html">mne::CovarianceStream</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estimates the noise covariance of the MEG and EEG channels from streaming data.  <a href="a05524.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
-<tr class="memitem:mne" id="r_mne"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="a03422.html">mne</a></td></tr>
-<tr class="memdesc:a03422"><td class="mdescLeft">&#160;</td><td class="mdescRight">MNE-CPP: reading, processing, source estimation and acquisition of MEG/EEG data in standard C++. <br /></td></tr>
+<tr class="memitem:mne" id="r_mne"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="a03425.html">mne</a></td></tr>
+<tr class="memdesc:a03425"><td class="mdescLeft">&#160;</td><td class="mdescRight">MNE-CPP: reading, processing, source estimation and acquisition of MEG/EEG data in standard C++. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>DisplayCorrection applies the SSP projector and the CTF compensator to data shown in a viewer. </p>
-<p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2026 MNE-CPP Authors</p>
-<dl class="section author"><dt>Author</dt><dd>Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a> </dd></dl>
-<dl class="section since"><dt>Since</dt><dd>3.0.0 </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>November 2026 </dd></dl>
-<p>A viewer shows raw or evoked data with the active SSP projectors and the selected CTF compensation grade applied. DisplayCorrection builds both operators from the measurement info, keeps them as sparse matrices and applies them to a block of channels by samples. Projector columns of bad channels are zeroed, so a bad channel never leaks into the projected data. It has no GUI dependency; the Qt models of the viewers use it. </p>
+<div class="textblock"><p>Streaming noise covariance estimation from streaming MEG / EEG data blocks. </p>
+<p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2012-2026 MNE-CPP Authors</p>
+<dl class="section author"><dt>Author</dt><dd>Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a>; Matti Hamalainen <a href="#" onclick="location.href='mai'+'lto:'+'msh'+'@n'+'mr.'+'mg'+'h.h'+'ar'+'var'+'d.'+'edu'; return false;">msh@n<span class="obfuscator">.nosp@m.</span>mr.m<span class="obfuscator">.nosp@m.</span>gh.ha<span class="obfuscator">.nosp@m.</span>rvar<span class="obfuscator">.nosp@m.</span>d.edu</a>; Lorenz Esch <a href="#" onclick="location.href='mai'+'lto:'+'lor'+'en'+'z.e'+'sc'+'h@t'+'u-'+'ilm'+'en'+'au.'+'de'; return false;">loren<span class="obfuscator">.nosp@m.</span>z.es<span class="obfuscator">.nosp@m.</span>ch@tu<span class="obfuscator">.nosp@m.</span>-ilm<span class="obfuscator">.nosp@m.</span>enau.<span class="obfuscator">.nosp@m.</span>de</a>; Juan GPC <a href="#" onclick="location.href='mai'+'lto:'+'jga'+'rc'+'iap'+'ri'+'eto'+'@m'+'gh.'+'ha'+'rva'+'rd'+'.ed'+'u'; return false;">jgarc<span class="obfuscator">.nosp@m.</span>iapr<span class="obfuscator">.nosp@m.</span>ieto@<span class="obfuscator">.nosp@m.</span>mgh.<span class="obfuscator">.nosp@m.</span>harva<span class="obfuscator">.nosp@m.</span>rd.e<span class="obfuscator">.nosp@m.</span>du</a>; Gabriel Motta <a href="#" onclick="location.href='mai'+'lto:'+'gab'+'ri'+'elb'+'en'+'mot'+'ta'+'@gm'+'ai'+'l.c'+'om'; return false;">gabri<span class="obfuscator">.nosp@m.</span>elbe<span class="obfuscator">.nosp@m.</span>nmott<span class="obfuscator">.nosp@m.</span>a@gm<span class="obfuscator">.nosp@m.</span>ail.c<span class="obfuscator">.nosp@m.</span>om</a>; Christof Pieloth <a href="#" onclick="location.href='mai'+'lto:'+'pie'+'lo'+'th@'+'la'+'bp.'+'ht'+'wk-'+'le'+'ipz'+'ig'+'.de'; return false;">pielo<span class="obfuscator">.nosp@m.</span>th@l<span class="obfuscator">.nosp@m.</span>abp.h<span class="obfuscator">.nosp@m.</span>twk-<span class="obfuscator">.nosp@m.</span>leipz<span class="obfuscator">.nosp@m.</span>ig.d<span class="obfuscator">.nosp@m.</span>e</a>; Felix Arndt <a href="#" onclick="location.href='mai'+'lto:'+'Fel'+'ix'+'.Ar'+'nd'+'t@t'+'u-'+'ilm'+'en'+'au.'+'de'; return false;">Felix<span class="obfuscator">.nosp@m.</span>.Arn<span class="obfuscator">.nosp@m.</span>dt@tu<span class="obfuscator">.nosp@m.</span>-ilm<span class="obfuscator">.nosp@m.</span>enau.<span class="obfuscator">.nosp@m.</span>de</a> </dd></dl>
+<dl class="section since"><dt>Since</dt><dd>0.1.0 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>July, 2012 </dd></dl>
+<p>CovarianceStream estimates the channel–channel noise covariance used by linear inverse operators (MNE, dSPM, sLORETA, beamformers) from data that arrives block by block. With a half-life, older samples count exponentially less, so the estimate follows the current noise; without one, every sample counts the same. Each block costs one rank update of the running statistics, and the memory does not grow with the number of samples. It is synchronous: call it from whichever thread receives the data. </p>
 
-<p class="definition">Definition in file <a class="el" href="a03047_source.html">display_correction.h</a>.</p>
+<p class="definition">Definition in file <a class="el" href="a03047_source.html">covariance_stream.h</a>.</p>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
