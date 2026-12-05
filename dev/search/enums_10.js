@@ -1,26 +1,8 @@
 var searchData=
 [
-  ['sampleformat_0',['SampleFormat',['../a03272.html#a16a24ae4f716fc29edc0a3fd31a70362',1,'mne']]],
-  ['samplelayout_1',['SampleLayout',['../a03272.html#a1e858996ebbad4a6cc90bb43ae2a60b7',1,'mne']]],
-  ['samplerounding_2',['SampleRounding',['../a03272.html#ab4e5d0ac56f4cce7a3ba0058035d725a',1,'mne']]],
-  ['samplescaling_3',['SampleScaling',['../a03272.html#aed814c4ffebafc418bc32dbb48f62f81',1,'mne']]],
-  ['scale_4',['Scale',['../a07060.html#a5c2340fd7251406c1f2b8e7d867120ce',1,'mne::viz::SpectrumTable']]],
-  ['scenelayerkind_5',['SceneLayerKind',['../a03444.html#ae06cfd8962aea20b03b825b39fc6fe57',1,'mne::viz']]],
-  ['selectionmode_6',['SelectionMode',['../a07044.html#a9cec03d4064b3fc84b90e61f331ac562',1,'mne::viz::ItemList::SelectionMode'],['../a07048.html#ae44ecb935e20888ff1a97e6eb5b23d8a',1,'mne::viz::ItemTree::SelectionMode']]],
-  ['shadermode_7',['ShaderMode',['../a03444.html#a8935ec80ba85abea04a952030584fdaf',1,'mne::viz']]],
-  ['sliceorientation_8',['SliceOrientation',['../a03272.html#a811b01fcddbc7779574329328b16f2a9',1,'mne']]],
-  ['sourceorientation_9',['SourceOrientation',['../a03272.html#a54a4942d6b8d3abb005710e6017e8669',1,'mne']]],
-  ['sourcespacetype_10',['SourceSpaceType',['../a03272.html#a539a40452674bfd51a218b7e65ef5c89',1,'mne']]],
-  ['sourcetokenid_11',['SourceTokenId',['../a03272.html#a7dc6eef3e47a972f1a9adbb567966644',1,'mne']]],
-  ['splinethreshold_12',['SplineThreshold',['../a03444.html#ac4a9f52273be13b30058c03dc4259b79',1,'mne::viz']]],
-  ['splitterhit_13',['SplitterHit',['../a03444.html#a0792cfcd38f6be7695a0c8e59231b560',1,'mne::viz']]],
-  ['status_14',['Status',['../a07196.html#a8cfc18067545e2d2886dd999bcfb790c',1,'mne::viz::ForwardPanel']]],
-  ['stimartifactmode_15',['StimArtifactMode',['../a03272.html#aad95ff5e0b960e8804fc3a826b9b5752',1,'mne']]],
-  ['streamchannelkind_16',['StreamChannelKind',['../a03272.html#a97a20b766a7b3e38379cc19ed026d3d9',1,'mne']]],
-  ['streamdirection_17',['StreamDirection',['../a03272.html#ab88fc1d2de948fcdd6b3147fbcb555a3',1,'mne']]],
-  ['streamerrorcode_18',['StreamErrorCode',['../a03272.html#a1fa27ce8ca152f14372a4daa3e447593',1,'mne']]],
-  ['streamunit_19',['StreamUnit',['../a03272.html#a117cb4117df55bb8bb471bdd3afe0a35',1,'mne']]],
-  ['style_20',['Style',['../a06744.html#a5bb2c7b170a812c29bc71f8e6e4f5526',1,'mne::viz::Brush::Style'],['../a06808.html#a7e0224d5b47a3b6e5edbdb1918f8ad39',1,'mne::viz::SettingField::Style']]],
-  ['stylemode_21',['StyleMode',['../a06252.html#a0b10a94345005054b6fd8f31fdc79ffe',1,'mne::viz::qt::AbstractView']]],
-  ['surfacerole_22',['SurfaceRole',['../a06064.html#a9947217531fd43b02c8b3e28a4765327',1,'mne::viz::qt::SurfaceTreeItem']]]
+  ['readmode_0',['ReadMode',['../a04601.html#a579aa53137aebce116dee45a3d68d97d',1,'mne::StreamReader']]],
+  ['reportimageformat_1',['ReportImageFormat',['../a03609.html#af78e6d4cae9e593f6f6a341e4b47e725',1,'mne::viz']]],
+  ['resumemode_2',['ResumeMode',['../a03422.html#aa4ed5d7162e0702e261c6412abf2e5b0',1,'mne']]],
+  ['ringmemorykind_3',['RingMemoryKind',['../a03422.html#a406540e1c5603b77be0cdd992daf1ac0',1,'mne']]],
+  ['rulersnap_4',['RulerSnap',['../a07969.html#a424734884528c34212cc220ad3818488',1,'mne::viz::TraceView']]]
 ];

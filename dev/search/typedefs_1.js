@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['baseline_0',['Baseline',['../a04876.html#a096ec13457184ba6e0832823e533eeab',1,'mne::Evoked']]],
-  ['bidstsvrow_1',['BIDSTSVRow',['../a03272.html#a031cd8fe792fc6e8e4ee0fd8ab33e724',1,'mne']]],
-  ['boundsfn_2',['BoundsFn',['../a06464.html#a59f5a0eb425bc3ed933ed1421af56e64',1,'mne::viz::SceneState']]]
+  ['baseline_0',['Baseline',['../a05093.html#a096ec13457184ba6e0832823e533eeab',1,'mne::Evoked']]],
+  ['bidstsvrow_1',['BIDSTSVRow',['../a03422.html#a031cd8fe792fc6e8e4ee0fd8ab33e724',1,'mne']]],
+  ['blockresult_2',['BlockResult',['../a03422.html#a36c29c85ff1524ecdf68729a40754c5b',1,'mne']]],
+  ['boundsfn_3',['BoundsFn',['../a06993.html#a59f5a0eb425bc3ed933ed1421af56e64',1,'mne::viz::SceneState']]]
 ];

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['hit_0',['Hit',['../a07376.html#aa61e55f8f71793d39c31aac12fca2170',1,'mne::viz::TraceScrollBar']]]
+  ['hit_0',['Hit',['../a07905.html#aa61e55f8f71793d39c31aac12fca2170',1,'mne::viz::TraceScrollBar']]]
 ];
