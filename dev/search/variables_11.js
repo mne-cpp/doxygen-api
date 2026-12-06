@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['r_0',['R',['../a01898.html#a2e226cc9fbbb9684a3fb74c39c04f846',1,'transform.cpp']]],
+  ['r_0',['R',['../a00998.html#a2e226cc9fbbb9684a3fb74c39c04f846',1,'transform.cpp']]],
   ['r_1',['r',['../a04816.html#a4c859c29eff7af575e28e2d829f99802',1,'mne::RGB::r'],['../a05068.html#a6ed2ac105cf632bca2dd429accdf6360',1,'mne::DigPoint::r'],['../a07264.html#a4836ea7b33fcca9257f045e9a8c6423b',1,'mne::viz::Color::r']]],
   ['r0_2',['r0',['../a05048.html#aad2509bdc22fafd376b4a1caba015d1c',1,'mne::ChannelPosition::r0'],['../a05780.html#a3e723adfb06b115d88dcff7ec2763666',1,'mne::EEGSphereModel::r0'],['../a05796.html#a6114cb5dcef84b1711af20649f8f75d5',1,'mne::ForwardSolverSettings::r0'],['../a05800.html#abe3330e0816ed45a86d5a9392bfcbdea',1,'mne::SensorCoil::r0'],['../a05936.html#af853db77000b8121a1f4bbf04c0c28ce',1,'mne::bdipEcdRec::r0'],['../a05956.html#a97920e84fe4b0cd7a6eeb47931be4685',1,'mne::DipoleFitData::r0'],['../a05964.html#a7444a4c961ca02f175a9335076c7a796',1,'mne::DipoleFitSettings::r0']]],
   ['r1_3',['r1',['../a05872.html#a6666475de31e36cda5ddc6ce0b24d63e',1,'mne::MeshTriangle']]],

@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/engine/nodes/raw_display_buffer.cpp Source File</title>
+    <title>MNE-CPP: src/libs/mne/dsp/filter/filter_kernel.h Source File</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -243,391 +243,222 @@ $(function() {
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_87a455bccb09a92130c26a11a880c98a.html">libs</a></li><li class="navelem"><a href="dir_de8d7b2be0853d2f0086a3319b31e7e9.html">mne</a></li><li class="navelem"><a href="dir_c29e1134cc1b6facbd819c0ae32d19e8.html">engine</a></li><li class="navelem"><a href="dir_5691b2c547d858627fb11889c076c69d.html">nodes</a></li>  </ul>
+<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_87a455bccb09a92130c26a11a880c98a.html">libs</a></li><li class="navelem"><a href="dir_de8d7b2be0853d2f0086a3319b31e7e9.html">mne</a></li><li class="navelem"><a href="dir_b79f7367980074b5febc9da517d2cbd5.html">dsp</a></li><li class="navelem"><a href="dir_b7547552d4d6e63ff739dff9d25ea194.html">filter</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
-  <div class="headertitle"><div class="title">raw_display_buffer.cpp</div></div>
+  <div class="headertitle"><div class="title">filter_kernel.h</div></div>
 </div><!--header-->
 <div class="contents">
 <a href="a03101.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">// INCLUDES</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="a03044.html">raw_display_buffer.h</a>&quot;</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;<a class="code" href="a02303.html">mne/dsp/sphara.h</a>&gt;</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;<a class="code" href="a02798.html">mne/base/log.h</a>&gt;</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;<a class="code" href="a02876.html">mne/base/thread_pool.h</a>&gt;</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#include &lt;<a class="code" href="a02330.html">mne/io/fiff/fiff_constants.h</a>&gt;</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#include &lt;<a class="code" href="a02006.html">mne/core/info.h</a>&gt;</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;<a class="code" href="a03374.html">mne/math/matrix_io.h</a>&gt;</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">// STL INCLUDES</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">// USED NAMESPACES</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keyword">using namespace </span><a class="code hl_namespace" href="a03425.html">mne</a>;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">using namespace </span>Eigen;</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">// DEFINE STATIC FUNCTIONS</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">namespace</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>{</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>VectorXi rows_where(<span class="keyword">const</span> std::vector&lt;ChannelInfo&gt;&amp; chs, <span class="keywordtype">bool</span> (*pick)(<span class="keyword">const</span> ChannelInfo&amp;))</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>{</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    std::vector&lt;int&gt; rows;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    rows.reserve(chs.size());</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> r = 0; r &lt; std::ssize(chs); ++r) {</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        <span class="keywordflow">if</span> (pick(chs[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(r)])) {</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            rows.push_back(r);</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        }</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    }</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">return</span> Map&lt;const VectorXi&gt;(rows.data(), <span class="keyword">static_cast&lt;</span>Index<span class="keyword">&gt;</span>(rows.size()));</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>}</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">#ifndef DSP_FILTER_KERNEL_H</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="preprocessor">#define DSP_FILTER_KERNEL_H</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment">// INCLUDES</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="preprocessor">#include &lt;<a class="code" href="a03032.html">mne/dsp/dsp_global.h</a>&gt;</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">// EIGEN INCLUDES</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="comment">//=============================================================================================================</span></div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="comment">// Calls fn(column, offset, length) for each piece of [start, start + length) wrapped into [0, size).</span></div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> Fn&gt;</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keywordtype">void</span> for_wrapped(<span class="keywordtype">int</span> start, <span class="keywordtype">int</span> length, <span class="keywordtype">int</span> size, Fn fn)</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>{</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordflow">if</span> (size &lt;= 0) {</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    }</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    start = ((start % size) + size) % size;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> done = 0; done &lt; length;) {</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keyword">const</span> <span class="keywordtype">int</span> piece = std::min(length - done, size - start);</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        fn(start, done, piece);</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        done += piece;</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        start = 0;</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    }</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>}</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>} <span class="comment">// namespace</span></div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span><span class="comment">// DEFINE MEMBER METHODS</span></div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
-<div class="foldopen" id="foldopen00080" data-start="{" data-end="}">
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="a05596.html#a19e2d1b2758b93afec793a2465bfd673">   80</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a05596.html#a19e2d1b2758b93afec793a2465bfd673">RawDisplayBuffer::set_info</a>(std::shared_ptr&lt;const Info&gt; info)</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>{</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    m_info = std::move(info);</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> channels = m_info ? <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(m_info-&gt;chs.size()) : 0;</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    m_correction.reset(channels);</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    m_sphara = SparseMatrix&lt;double&gt;(channels, channels);</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    m_sphara.setIdentity();</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    m_overlap = MatrixXd::Zero(channels, m_maxFilterLength);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="preprocessor">#include &lt;Eigen/Core&gt;</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="comment">// STL INCLUDES</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="preprocessor">#include &lt;string_view&gt;</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="comment">// DEFINE NAMESPACE mne</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="keyword">namespace </span><a class="code hl_namespace" href="a03425.html">mne</a></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>{</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="comment">//=============================================================================================================</span></div>
+<div class="foldopen" id="foldopen00081" data-start="{" data-end="};">
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="a05196.html">   81</a></span><span class="keyword">class </span><a class="code hl_define" href="a03032.html#abb361459cf37ec31dad972356041a014">DSPSHARED_EXPORT</a> <a class="code hl_function" href="a05196.html#a4f6e04517dca5906bd419967eb0e32fb">FilterParameter</a></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>{</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="a05196.html#a4f6e04517dca5906bd419967eb0e32fb">FilterParameter</a>();</div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keywordflow">if</span> (!m_info) {</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        m_filteredRows.clear();</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    }</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <a class="code hl_function" href="a05596.html#ac10dc6425401076f52c2965ff6058923">update_compensator</a>(0);</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <a class="code hl_function" href="a05596.html#a02fef50737231c0f4fc67845fd5b6e58">set_filter_channel_type</a>(m_filterChannelType);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="a05196.html#a4f6e04517dca5906bd419967eb0e32fb">FilterParameter</a>(std::string sName);</div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    m_indicesVVGrad = rows_where(m_info-&gt;chs, [](<span class="keyword">const</span> <a class="code hl_class" href="a05044.html">ChannelInfo</a>&amp; ch) { return ch.chpos.coil_type == FIFFV_COIL_VV_PLANAR_T1; });</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    m_indicesVVMag = rows_where(m_info-&gt;chs, [](<span class="keyword">const</span> <a class="code hl_class" href="a05044.html">ChannelInfo</a>&amp; ch) { return ch.chpos.coil_type == FIFFV_COIL_VV_MAG_T3; });</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    m_indicesBabyMEGInner = rows_where(m_info-&gt;chs, [](<span class="keyword">const</span> <a class="code hl_class" href="a05044.html">ChannelInfo</a>&amp; ch) { return ch.chpos.coil_type == FIFFV_COIL_BABY_MAG; });</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    m_indicesEEG = rows_where(m_info-&gt;chs, [](<span class="keyword">const</span> <a class="code hl_class" href="a05044.html">ChannelInfo</a>&amp; ch) { return ch.kind == FIFFV_EEG_CH; });</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>}</div>
-</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
-<div class="foldopen" id="foldopen00106" data-start="{" data-end="}">
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="a05596.html#a6ae2b08ea14ac75e1d9927160fa98d51">  106</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a05596.html#a6ae2b08ea14ac75e1d9927160fa98d51">RawDisplayBuffer::update_projection</a>()</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>{</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keywordflow">if</span> (m_info) {</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        m_correction.update_projection(*m_info);</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    }</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>}</div>
-</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="a05196.html#a4f6e04517dca5906bd419967eb0e32fb">FilterParameter</a>(std::string sName, std::string sDescription);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keyword">const</span> std::string&amp; <a class="code hl_function" href="a05196.html#a4f075f7ddf200d6dee8a32a8f8c395b4">name</a>() <span class="keyword">const</span>;</div>
 <div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
 <div class="foldopen" id="foldopen00115" data-start="{" data-end="}">
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="a05596.html#ac10dc6425401076f52c2965ff6058923">  115</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a05596.html#ac10dc6425401076f52c2965ff6058923">RawDisplayBuffer::update_compensator</a>(<span class="keywordtype">int</span> to)</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>{</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keywordflow">if</span> (m_info) {</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        m_correction.update_compensator(*m_info, to);</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    }</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>}</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="a05196.html#a2ab4b3bf43925dc6a6b6637825a2fb28">  115</a></span>    <span class="keyword">friend</span> <span class="keywordtype">bool</span> <a class="code hl_friend" href="a05196.html#a2ab4b3bf43925dc6a6b6637825a2fb28">operator==</a>(<span class="keyword">const</span> <a class="code hl_function" href="a05196.html#a4f6e04517dca5906bd419967eb0e32fb">FilterParameter</a>&amp; in1, <span class="keyword">const</span> <a class="code hl_function" href="a05196.html#a4f6e04517dca5906bd419967eb0e32fb">FilterParameter</a>&amp; in2)</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    {</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <span class="keywordflow">return</span> in1.<a class="code hl_function" href="a05196.html#a4f075f7ddf200d6dee8a32a8f8c395b4">name</a>() == in2.<a class="code hl_function" href="a05196.html#a4f075f7ddf200d6dee8a32a8f8c395b4">name</a>();</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    }</div>
 </div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
-<div class="foldopen" id="foldopen00124" data-start="{" data-end="}">
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="a05596.html#a70128c3f107c995e6809419f61fea072">  124</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a05596.html#a70128c3f107c995e6809419f61fea072">RawDisplayBuffer::load_sphara_bases</a>(<span class="keyword">const</span> std::string&amp; directory)</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>{</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <a class="code hl_function" href="a03425.html#a347e4a43cae5eb3e6906ef9a4fa0e570">read_matrix</a>(m_spharaVVGrad, directory + <span class="stringliteral">&quot;/Vectorview_SPHARA_InvEuclidean_Grad.txt&quot;</span>);</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <a class="code hl_function" href="a03425.html#a347e4a43cae5eb3e6906ef9a4fa0e570">read_matrix</a>(m_spharaVVMag, directory + <span class="stringliteral">&quot;/Vectorview_SPHARA_InvEuclidean_Mag.txt&quot;</span>);</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <a class="code hl_function" href="a03425.html#a347e4a43cae5eb3e6906ef9a4fa0e570">read_matrix</a>(m_spharaBabyMEGInner, directory + <span class="stringliteral">&quot;/BabyMEG_SPHARA_InvEuclidean_Inner.txt&quot;</span>);</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <a class="code hl_function" href="a03425.html#a347e4a43cae5eb3e6906ef9a4fa0e570">read_matrix</a>(m_spharaEEG, directory + <span class="stringliteral">&quot;/Current_SPHARA_EEG.txt&quot;</span>);</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <a class="code hl_function" href="a04796.html#aaa003eb5f606a912a59341dc484380e9">Log::debug</a>(<span class="stringliteral">&quot;RawDisplayBuffer::load_sphara_bases - VectorView mag {}x{}, grad {}x{}, BabyMEG inner {}x{}, EEG {}x{}&quot;</span>,</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>               m_spharaVVMag.rows(), m_spharaVVMag.cols(), m_spharaVVGrad.rows(), m_spharaVVGrad.cols(),</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>               m_spharaBabyMEGInner.rows(), m_spharaBabyMEGInner.cols(), m_spharaEEG.rows(), m_spharaEEG.cols());</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>}</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="a05196.html#ab1dc1afe5a41209272c377bff36068f7">  121</a></span>    std::string <a class="code hl_variable" href="a05196.html#ab1dc1afe5a41209272c377bff36068f7">m_sName</a>;        </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="a05196.html#ac3b40c584be4ea97e0c3c64b8227eaef">  122</a></span>    std::string <a class="code hl_variable" href="a05196.html#ac3b40c584be4ea97e0c3c64b8227eaef">m_sDescription</a>; </div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>};</div>
 </div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
-<div class="foldopen" id="foldopen00138" data-start="{" data-end="}">
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="a05596.html#aeb465b9f75dd2f4f62f77d852f645d23">  138</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a05596.html#aeb465b9f75dd2f4f62f77d852f645d23">RawDisplayBuffer::update_sphara_options</a>(<span class="keyword">const</span> std::string&amp; system, <span class="keywordtype">int</span> first, <span class="keywordtype">int</span> second)</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>{</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keywordflow">if</span> (!m_info) {</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    }</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <span class="keyword">const</span> <span class="keyword">auto</span> channels = <span class="keyword">static_cast&lt;</span>Index<span class="keyword">&gt;</span>(m_info-&gt;chs.size());</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    MatrixXd multFirst = MatrixXd::Identity(channels, channels);</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    MatrixXd multSecond = MatrixXd::Identity(channels, channels);</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keywordflow">if</span> (system == <span class="stringliteral">&quot;VectorView&quot;</span> &amp;&amp; m_spharaVVGrad.size() != 0 &amp;&amp; m_spharaVVMag.size() != 0) {</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        multFirst = <a class="code hl_function" href="a03425.html#a2fa700fc5a04880c3f21bde238bfed2b">make_sphara_projector</a>(m_spharaVVGrad, m_indicesVVGrad, m_info-&gt;nchan, first, 1);</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        multSecond = <a class="code hl_function" href="a03425.html#a2fa700fc5a04880c3f21bde238bfed2b">make_sphara_projector</a>(m_spharaVVMag, m_indicesVVMag, m_info-&gt;nchan, second, 0);</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    }</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keywordflow">if</span> (system == <span class="stringliteral">&quot;BabyMEG&quot;</span> &amp;&amp; m_spharaBabyMEGInner.size() != 0) {</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        multFirst = <a class="code hl_function" href="a03425.html#a2fa700fc5a04880c3f21bde238bfed2b">make_sphara_projector</a>(m_spharaBabyMEGInner, m_indicesBabyMEGInner, m_info-&gt;nchan, first, 0);</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    }</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordflow">if</span> (system == <span class="stringliteral">&quot;EEG&quot;</span> &amp;&amp; m_spharaEEG.size() != 0) {</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        multFirst = <a class="code hl_function" href="a03425.html#a2fa700fc5a04880c3f21bde238bfed2b">make_sphara_projector</a>(m_spharaEEG, m_indicesEEG, m_info-&gt;nchan, first, 0);</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    }</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="keyword">const</span> SparseMatrix&lt;double&gt; sparseFirst = multFirst.sparseView();</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keyword">const</span> SparseMatrix&lt;double&gt; sparseSecond = multSecond.sparseView();</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    m_sphara = sparseFirst * sparseSecond;</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>}</div>
-</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span> </div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span> </div>
-<div class="foldopen" id="foldopen00168" data-start="{" data-end="}">
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="a05596.html#a93a75c1774dad835d2188d37f21c4189">  168</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="a05596.html#a93a75c1774dad835d2188d37f21c4189">RawDisplayBuffer::applies_sphara</a>(Index rows)<span class="keyword"> const</span></div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="keywordflow">return</span> m_spharaActive &amp;&amp; m_sphara.cols() &gt; 0 &amp;&amp; rows == m_sphara.cols();</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>}</div>
-</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span> </div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
-<div class="foldopen" id="foldopen00175" data-start="{" data-end="}">
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno"><a class="line" href="a05596.html#a6d06a189e5d048145a0a656cd58bb260">  175</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a05596.html#a6d06a189e5d048145a0a656cd58bb260">RawDisplayBuffer::set_filters</a>(std::vector&lt;FilterKernel&gt; kernels)</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>{</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    m_kernels = std::move(kernels);</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    m_maxFilterLength = 1;</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <a class="code hl_class" href="a05200.html">FilterKernel</a>&amp; kernel : m_kernels) {</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        m_maxFilterLength = std::max(m_maxFilterLength, kernel.filter_order());</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    }</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    m_overlap = MatrixXd::Zero(m_overlap.rows(), m_maxFilterLength);</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    m_drawFilterFront = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>}</div>
-</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span> </div>
-<div class="foldopen" id="foldopen00190" data-start="{" data-end="}">
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno"><a class="line" href="a05596.html#a02fef50737231c0f4fc67845fd5b6e58">  190</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a05596.html#a02fef50737231c0f4fc67845fd5b6e58">RawDisplayBuffer::set_filter_channel_type</a>(<span class="keyword">const</span> std::string&amp; type)</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>{</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    m_filterChannelType = type;</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    m_filteredRows.assign(m_info ? m_info-&gt;chs.size() : 0, <span class="keyword">false</span>);</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <span class="keywordflow">if</span> (!m_info) {</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    }</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span> </div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    <span class="keywordflow">for</span> (std::size_t r = 0; r &lt; m_info-&gt;chs.size(); ++r) {</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        <span class="keyword">const</span> <a class="code hl_class" href="a05044.html">ChannelInfo</a>&amp; ch = m_info-&gt;chs[r];</div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> filterable = ch.<a class="code hl_variable" href="a05044.html#a2b57d5c4252e06babd36eb4a1ae61cb3">kind</a> == <a class="code hl_define" href="a01895.html#a82bbc561af8dabd8aeaa1c389be791fd">FIFFV_MEG_CH</a> || ch.<a class="code hl_variable" href="a05044.html#a2b57d5c4252e06babd36eb4a1ae61cb3">kind</a> == <a class="code hl_define" href="a01895.html#a2ef31ccf077b04b15aaa090b0ed1b9bd">FIFFV_EEG_CH</a> || ch.<a class="code hl_variable" href="a05044.html#a2b57d5c4252e06babd36eb4a1ae61cb3">kind</a> == <a class="code hl_variable" href="a01895.html#af5c32c2ac1a0c11263b020fe23a52d93">FIFFV_EOG_CH</a> ||</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>            ch.<a class="code hl_variable" href="a05044.html#a2b57d5c4252e06babd36eb4a1ae61cb3">kind</a> == <a class="code hl_variable" href="a01895.html#a216fcdbf8b108b035e0d25ebd11260ef">FIFFV_ECG_CH</a> || ch.<a class="code hl_variable" href="a05044.html#a2b57d5c4252e06babd36eb4a1ae61cb3">kind</a> == <a class="code hl_variable" href="a01895.html#ab636e8bd1095abc090da382031bfbea1">FIFFV_EMG_CH</a>;</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        m_filteredRows[r] = filterable &amp;&amp; (type == <span class="stringliteral">&quot;All&quot;</span> || ch.<a class="code hl_variable" href="a05044.html#ad7182a2a8a3fa9450474a5cc2259b22a">ch_name</a>.find(type) != std::string::npos);</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    }</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>}</div>
-</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="comment">//=============================================================================================================</span></div>
+<div class="foldopen" id="foldopen00133" data-start="{" data-end="};">
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="a05200.html">  133</a></span><span class="keyword">class </span><a class="code hl_define" href="a03032.html#abb361459cf37ec31dad972356041a014">DSPSHARED_EXPORT</a> <a class="code hl_function" href="a05200.html#aad5168fc706f626ad4376d38691bddd6">FilterKernel</a></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>{</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <a class="code hl_function" href="a05200.html#aad5168fc706f626ad4376d38691bddd6">FilterKernel</a>();</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> </div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <a class="code hl_function" href="a05200.html#aad5168fc706f626ad4376d38691bddd6">FilterKernel</a>(<span class="keyword">const</span> std::string&amp; sFilterName,</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>                 <span class="keywordtype">int</span> iFilterType,</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>                 <span class="keywordtype">int</span> iOrder,</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>                 <span class="keywordtype">double</span> dCenterfreq,</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>                 <span class="keywordtype">double</span> dBandwidth,</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>                 <span class="keywordtype">double</span> dParkswidth,</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>                 <span class="keywordtype">double</span> dSFreq,</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>                 <span class="keywordtype">int</span> iDesignMethod);</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05200.html#a734c67f18ef43f2e14dbdd2f076b806c">prepare_filter</a>(<span class="keywordtype">int</span> iDataSize);</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span> </div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    Eigen::RowVectorXd <a class="code hl_function" href="a05200.html#a1d6679bdf670ee23c8814aadc85bc397">apply_conv_filter</a>(<span class="keyword">const</span> Eigen::RowVectorXd&amp; vecData,</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>                                         <span class="keywordtype">bool</span> bKeepOverhead = <span class="keyword">false</span>) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span> </div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05200.html#a99b381e12681e0f1d5effe37832ff7af">apply_fft_filter</a>(Eigen::RowVectorXd&amp; vecData,</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>                          <span class="keywordtype">bool</span> bKeepOverhead = <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span> </div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <span class="keyword">const</span> std::string&amp; <a class="code hl_function" href="a05200.html#a0ae143cebb57db5a8b8e9cd7a06b2f75">name</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05200.html#ae08e3fe5919ba1a8cccfc90e34524895">set_name</a>(std::string sFilterName);</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span> </div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="a05200.html#a339c3e3725fa21610713eb825145d7f8">sampling_frequency</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05200.html#a6630ad18e60e51c94e01a2365f2f5ef0">set_sampling_frequency</a>(<span class="keywordtype">double</span> dSFreq);</div>
 <div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span> </div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span> </div>
-<div class="foldopen" id="foldopen00208" data-start="{" data-end="}">
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno"><a class="line" href="a05596.html#afd14a64eb8ffef05b660b954a422be2e">  208</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a05596.html#afd14a64eb8ffef05b660b954a422be2e">RawDisplayBuffer::clear_filter_state</a>()</div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>{</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    m_overlap.setZero();</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>}</div>
-</div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span> </div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="a05200.html#a02a48d71ffdf3ff65a674cebfd837991">filter_order</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05200.html#aba947c1354d6118f75a3f5d8aec0fda0">set_filter_order</a>(<span class="keywordtype">int</span> iOrder);</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="a05200.html#ad2ab8712818e709aacc8b164a1096780">center_frequency</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05200.html#aef5c9b90244f9f2dfe3dd8a56c5c3629">set_center_frequency</a>(<span class="keywordtype">double</span> dCenterFreq);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> </div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="a05200.html#a16f161779e29487c104393889ff8b1e0">bandwidth</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05200.html#a196439cf6f0634a9a1e222990625394a">set_bandwidth</a>(<span class="keywordtype">double</span> dBandwidth);</div>
 <div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span> </div>
-<div class="foldopen" id="foldopen00215" data-start="{" data-end="}">
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno"><a class="line" href="a05596.html#af249003597caf066aac698dd4671d05d">  215</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a05596.html#af249003597caf066aac698dd4671d05d">RawDisplayBuffer::set_trigger_detection</a>(<span class="keywordtype">bool</span> active, <span class="keywordtype">int</span> channel, <span class="keywordtype">double</span> threshold)</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>{</div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    m_triggerActive = active;</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    m_triggerChannel = channel;</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    m_triggerThreshold = threshold;</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>}</div>
-</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="a05200.html#a4d8ac50845b0314af95e938ad528e7d3">parks_width</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05200.html#a1527cc15f25e188fac1502677412b355">set_parks_width</a>(<span class="keywordtype">double</span> dParksWidth);</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="a05200.html#a474a8287fd4ebce6f6b419acfad3fe26">highpass_freq</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05200.html#a97c5599577e7c5e581e21556b04dee8d">set_highpass_freq</a>(<span class="keywordtype">double</span> dHighpassFreq);</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span> </div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <span class="keywordtype">double</span> <a class="code hl_function" href="a05200.html#af25c9b8f8dd7e5d23125940a504db9f4">lowpass_freq</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05200.html#ac515b5b0f2e42bf376972d7f765910ea">set_lowpass_freq</a>(<span class="keywordtype">double</span> dLowpassFreq);</div>
 <div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span> </div>
-<div class="foldopen" id="foldopen00224" data-start="{" data-end="}">
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno"><a class="line" href="a05596.html#a3f6ffa00f09d7bda3e5cdf05e12fc36a">  224</a></span><a class="code hl_struct" href="a05600.html">RawDisplayBuffer::Corrected</a> <a class="code hl_function" href="a05596.html#a3f6ffa00f09d7bda3e5cdf05e12fc36a">RawDisplayBuffer::correct</a>(<span class="keyword">const</span> MatrixXd&amp; block)<span class="keyword"> const</span></div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    <a class="code hl_struct" href="a05600.html">Corrected</a> result;</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    result.<a class="code hl_variable" href="a05600.html#afa6e3da762349b224ec35ceb1da08fe2">data</a> = m_correction.apply(block);</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    <span class="keywordflow">if</span> (m_triggerActive) {</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        result.<a class="code hl_variable" href="a05600.html#a38cb7907b97b22cc0780911583cc5699">triggers</a> = <a class="code hl_function" href="a03425.html#a9b33c4537fdf4bc0578317f7aec8f8ac">detect_trigger_flanks_max</a>(block, m_triggerChannel, 0, m_triggerThreshold, <span class="keyword">true</span>, 500);</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    }</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>}</div>
-</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span> </div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keyword">const</span> Eigen::RowVectorXd&amp; <a class="code hl_function" href="a05200.html#a77d87567b9dfd09f43395cf799624c19">coefficients</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05200.html#a81d81b18e7c42c5ef02ae2f3687b5aab">set_coefficients</a>(<span class="keyword">const</span> Eigen::RowVectorXd&amp; vecCoeff);</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span> </div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    <span class="keyword">const</span> Eigen::RowVectorXcd&amp; <a class="code hl_function" href="a05200.html#a6c390e17895b827a9ac54488f533f548">fft_coefficients</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05200.html#a8bed19db162d721e4fe2afda4304f5f7">set_fft_coefficients</a>(<span class="keyword">const</span> Eigen::RowVectorXcd&amp; vecFftCoeff);</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span> </div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    <span class="keyword">const</span> <a class="code hl_class" href="a05196.html">FilterParameter</a>&amp; <a class="code hl_function" href="a05200.html#a0ded1e6efa7d5f25fd3a5be29fbb073a">design_method</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05200.html#ac046554a8093cccc130af72cc11e5172">set_design_method</a>(<span class="keywordtype">int</span> iDesignMethod);</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span> </div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    <span class="keyword">const</span> <a class="code hl_class" href="a05196.html">FilterParameter</a>&amp; <a class="code hl_function" href="a05200.html#a368f4b4169c7deb3197c4941b4160dfa">filter_type</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05200.html#ae4e490c6d0195c596e26aeacabc049b8">set_filter_type</a>(<span class="keywordtype">int</span> iFilterType);</div>
 <div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span> </div>
-<div class="foldopen" id="foldopen00236" data-start="{" data-end="}">
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno"><a class="line" href="a05596.html#aa2d91d02c4306d65d556f0da006d1b65">  236</a></span>std::optional&lt;RawDisplayBuffer::Filtered&gt; <a class="code hl_function" href="a05596.html#aa2d91d02c4306d65d556f0da006d1b65">RawDisplayBuffer::filter</a>(<span class="keyword">const</span> MatrixXd&amp; corrected)</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>{</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="keywordflow">if</span> (corrected.cols() &lt; m_maxFilterLength) {</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>        <span class="keywordflow">return</span> std::nullopt;</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    }</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span> </div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>    <a class="code hl_struct" href="a05604.html">Filtered</a> result;</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    result.<a class="code hl_variable" href="a05604.html#aab4cf35415c6d055b72c804e3e7a9ffb">data</a> = corrected;</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    result.<a class="code hl_variable" href="a05604.html#a93316ed977925724f236616956a5447e">zero_columns</a> = m_drawFilterFront ? 0 : m_maxFilterLength;</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> r = 0; r &lt; corrected.rows(); ++r) {</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> filtered = r &lt; std::ssize(m_filteredRows) &amp;&amp; m_filteredRows[static_cast&lt;std::size_t&gt;(r)];</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        (filtered ? result.<a class="code hl_variable" href="a05604.html#ac9f4fa106d7166976c421573bd7366d7">filtered_rows</a> : result.<a class="code hl_variable" href="a05604.html#a8d9baa85e2e0a5edd8dce257c5fb445d">passthrough_rows</a>).push_back(r);</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    }</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span> </div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    <span class="comment">// Every row filters with its own copy of the kernels, since the FFT filter is not const.</span></div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    std::vector&lt;RowVectorXd&gt; rows(result.<a class="code hl_variable" href="a05604.html#ac9f4fa106d7166976c421573bd7366d7">filtered_rows</a>.size());</div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    <a class="code hl_function" href="a04856.html#a97f852a1666fc068d02b31330d881672">ThreadPool::global</a>().<a class="code hl_function" href="a04856.html#a4a02d37120dc8addd1fce74cd684e936">parallel_for</a>(0, rows.size(), [&amp;](std::size_t i) {</div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>        rows[i] = corrected.row(result.filtered_rows[i]);</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>        std::vector&lt;FilterKernel&gt; kernels = m_kernels;</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>        for (FilterKernel&amp; kernel : kernels) {</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>            <span class="comment">// FFT convolution with the overhead kept, so the overlap carries into the next block.</span></div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>            kernel.apply_fft_filter(rows[i], true);</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        }</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    });</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span> </div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    <span class="keyword">const</span> Index cols = corrected.cols();</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <span class="keywordflow">if</span> (m_overlap.rows() &lt; corrected.rows()) {</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        m_overlap.conservativeResize(corrected.rows(), m_maxFilterLength);</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    }</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    std::string <a class="code hl_function" href="a05200.html#ade65a41dd6a31e1b0bfa1932b4292f37">short_description</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span> </div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code hl_function" href="a05200.html#ae099516e1de2d0a8a23f7feaec541a8e">design_method_index</a>(std::string_view sName);</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span> </div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    <span class="keyword">static</span> <span class="keywordtype">int</span> <a class="code hl_function" href="a05200.html#abd58d33e5bd621b8c562df9bed1e712c">filter_type_index</a>(std::string_view sName);</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span> </div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno"><a class="line" href="a05200.html#a74f05a787b8c38837e6721df29ca4bf5">  254</a></span>    <span class="keyword">static</span> <span class="keyword">const</span> std::vector&lt;FilterParameter&gt; <a class="code hl_variable" href="a05200.html#a74f05a787b8c38837e6721df29ca4bf5">design_methods</a>; </div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno"><a class="line" href="a05200.html#aa676a01ef1acf25aa5fa20c3b279f692">  255</a></span>    <span class="keyword">static</span> <span class="keyword">const</span> std::vector&lt;FilterParameter&gt; <a class="code hl_variable" href="a05200.html#aa676a01ef1acf25aa5fa20c3b279f692">filter_types</a>;   </div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span> </div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    <span class="keywordtype">bool</span> fft_transform_coeffs(<span class="keywordtype">int</span> iFftLength);</div>
 <div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span> </div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; rows.size(); ++i) {</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        <span class="keyword">const</span> <span class="keywordtype">int</span> row = result.filtered_rows[i];</div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        RowVectorXd&amp; data = rows[i];</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        <span class="keywordflow">if</span> (m_drawFilterFront) {</div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>            data.head(m_maxFilterLength) += m_overlap.row(row);</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>            data.head(m_maxFilterLength).setZero();</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        }</div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span> </div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        result.data.row(row) = data.head(cols);</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>        m_overlap.row(row) = data.tail(m_maxFilterLength);</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    }</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span> </div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    m_drawFilterFront = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>}</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    <span class="keywordtype">void</span> design_filter();</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span> </div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    <span class="keywordtype">double</span> m_sFreq;         </div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    <span class="keywordtype">double</span> m_dCenterFreq;   </div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    <span class="keywordtype">double</span> m_dBandwidth;    </div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    <span class="keywordtype">double</span> m_dParksWidth;   </div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    <span class="keywordtype">double</span> m_dLowpassFreq;  </div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    <span class="keywordtype">double</span> m_dHighpassFreq; </div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span> </div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <span class="keywordtype">int</span> m_iFilterOrder;  </div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    <span class="keywordtype">int</span> m_iDesignMethod; </div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    <span class="keywordtype">int</span> m_iFilterType;   </div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span> </div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    std::string m_sFilterName; </div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span> </div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    Eigen::RowVectorXd m_vecCoeff;     </div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    Eigen::RowVectorXcd m_vecFftCoeff; </div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>};</div>
 </div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span> </div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span> </div>
-<div class="foldopen" id="foldopen00286" data-start="{" data-end="}">
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno"><a class="line" href="a05596.html#a8557f866c290e48b4be1561c67eceab1">  286</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a05596.html#a8557f866c290e48b4be1561c67eceab1">RawDisplayBuffer::write_filtered</a>(<span class="keyword">const</span> <a class="code hl_struct" href="a05604.html">Filtered</a>&amp; filtered, Ref&lt;RingMatrix&gt; ring, <span class="keywordtype">int</span> block_start)<span class="keyword"> const</span></div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> width = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(ring.cols());</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> cols = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(filtered.<a class="code hl_variable" href="a05604.html#aab4cf35415c6d055b72c804e3e7a9ffb">data</a>.cols());</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span> </div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>} <span class="comment">// NAMESPACE mne_dsp</span></div>
 <div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span> </div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>    <span class="comment">// Filter output sample k of this block belongs filter_delay() samples before the block start.</span></div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    for_wrapped(block_start - <a class="code hl_function" href="a05596.html#a76c81cc4f6fbd4ec850f01de01a88b56">filter_delay</a>(), cols, width, [&amp;](<span class="keywordtype">int</span> column, <span class="keywordtype">int</span> offset, <span class="keywordtype">int</span> length) {</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> row : filtered.<a class="code hl_variable" href="a05604.html#ac9f4fa106d7166976c421573bd7366d7">filtered_rows</a>) {</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>            ring.row(row).segment(column, length) = filtered.<a class="code hl_variable" href="a05604.html#aab4cf35415c6d055b72c804e3e7a9ffb">data</a>.row(row).segment(offset, length);</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>        }</div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    });</div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span> </div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    <span class="comment">// Channels that are not filtered show the unfiltered block at its own position.</span></div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    for_wrapped(block_start, cols, width, [&amp;](<span class="keywordtype">int</span> column, <span class="keywordtype">int</span> offset, <span class="keywordtype">int</span> length) {</div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> row : filtered.<a class="code hl_variable" href="a05604.html#a8d9baa85e2e0a5edd8dce257c5fb445d">passthrough_rows</a>) {</div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>            ring.row(row).segment(column, length) = filtered.<a class="code hl_variable" href="a05604.html#aab4cf35415c6d055b72c804e3e7a9ffb">data</a>.row(row).segment(offset, length);</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>        }</div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    });</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>}</div>
-</div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span> </div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span> </div>
-<div class="foldopen" id="foldopen00308" data-start="{" data-end="}">
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno"><a class="line" href="a05596.html#a21e5f257dc3a3b24a0c84eb29a2d3142">  308</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a05596.html#a21e5f257dc3a3b24a0c84eb29a2d3142">RawDisplayBuffer::apply_sphara</a>(Ref&lt;RingMatrix&gt; ring, <span class="keywordtype">int</span> start, <span class="keywordtype">int</span> length)<span class="keyword"> const</span></div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    for_wrapped(start, length, <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(ring.cols()), [&amp;](<span class="keywordtype">int</span> column, <span class="keywordtype">int</span>, <span class="keywordtype">int</span> count) {</div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>        ring.middleCols(column, count) = m_sphara * ring.middleCols(column, count);</div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    });</div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>}</div>
-</div>
-<div class="ttc" id="aa01895_html_a216fcdbf8b108b035e0d25ebd11260ef"><div class="ttname"><a href="a01895.html#a216fcdbf8b108b035e0d25ebd11260ef">FIFFV_ECG_CH</a></div><div class="ttdeci">constexpr auto FIFFV_ECG_CH</div><div class="ttdef"><b>Definition</b> <a href="a01895_source.html#l00241">constants.h:241</a></div></div>
-<div class="ttc" id="aa01895_html_a2ef31ccf077b04b15aaa090b0ed1b9bd"><div class="ttname"><a href="a01895.html#a2ef31ccf077b04b15aaa090b0ed1b9bd">FIFFV_EEG_CH</a></div><div class="ttdeci">#define FIFFV_EEG_CH</div><div class="ttdef"><b>Definition</b> <a href="a01895_source.html#l00236">constants.h:236</a></div></div>
-<div class="ttc" id="aa01895_html_a82bbc561af8dabd8aeaa1c389be791fd"><div class="ttname"><a href="a01895.html#a82bbc561af8dabd8aeaa1c389be791fd">FIFFV_MEG_CH</a></div><div class="ttdeci">#define FIFFV_MEG_CH</div><div class="ttdef"><b>Definition</b> <a href="a01895_source.html#l00233">constants.h:233</a></div></div>
-<div class="ttc" id="aa01895_html_ab636e8bd1095abc090da382031bfbea1"><div class="ttname"><a href="a01895.html#ab636e8bd1095abc090da382031bfbea1">FIFFV_EMG_CH</a></div><div class="ttdeci">constexpr auto FIFFV_EMG_CH</div><div class="ttdef"><b>Definition</b> <a href="a01895_source.html#l00240">constants.h:240</a></div></div>
-<div class="ttc" id="aa01895_html_af5c32c2ac1a0c11263b020fe23a52d93"><div class="ttname"><a href="a01895.html#af5c32c2ac1a0c11263b020fe23a52d93">FIFFV_EOG_CH</a></div><div class="ttdeci">constexpr auto FIFFV_EOG_CH</div><div class="ttdef"><b>Definition</b> <a href="a01895_source.html#l00239">constants.h:239</a></div></div>
-<div class="ttc" id="aa02006_html"><div class="ttname"><a href="a02006.html">info.h</a></div><div class="ttdoc">Full FIFF measurement metadata: everything from FIFFB_MEAS / FIFFB_MEAS_INFO needed to interpret a re...</div></div>
-<div class="ttc" id="aa02303_html"><div class="ttname"><a href="a02303.html">sphara.h</a></div><div class="ttdoc">SPatial HARmonic Analysis (SPHARA) spatial-filter projector assembly.</div></div>
-<div class="ttc" id="aa02330_html"><div class="ttname"><a href="a02330.html">fiff_constants.h</a></div><div class="ttdoc">FIFF tag kinds, block kinds, type codes and enumerated values, including the MNE extensions.</div></div>
-<div class="ttc" id="aa02798_html"><div class="ttname"><a href="a02798.html">log.h</a></div><div class="ttdoc">Logging: a std::format facade with a replaceable sink, the console and file writer,...</div></div>
-<div class="ttc" id="aa02876_html"><div class="ttname"><a href="a02876.html">thread_pool.h</a></div><div class="ttdoc">Persistent worker pool with futures and real-time capable parallel loops, in standard C++.</div></div>
-<div class="ttc" id="aa03044_html"><div class="ttname"><a href="a03044.html">raw_display_buffer.h</a></div><div class="ttdoc">RawDisplayBuffer prepares streamed raw data for display: SSP, compensator, SPHARA,...</div></div>
-<div class="ttc" id="aa03374_html"><div class="ttname"><a href="a03374.html">matrix_io.h</a></div><div class="ttdoc">Dense Eigen matrices to and from whitespace-separated text.</div></div>
-<div class="ttc" id="aa03425_html"><div class="ttname"><a href="a03425.html">mne</a></div><div class="ttdoc">MNE-CPP: reading, processing, source estimation and acquisition of MEG/EEG data in standard C++.</div><div class="ttdef"><b>Definition</b> <a href="a00062_source.html#l00047">acq_global.h:48</a></div></div>
-<div class="ttc" id="aa03425_html_a2fa700fc5a04880c3f21bde238bfed2b"><div class="ttname"><a href="a03425.html#a2fa700fc5a04880c3f21bde238bfed2b">mne::make_sphara_projector</a></div><div class="ttdeci">DSPSHARED_EXPORT Eigen::MatrixXd make_sphara_projector(const Eigen::MatrixXd &amp;matBaseFct, const Eigen::VectorXi &amp;vecIndices, int iOperatorDim, int iNBaseFct, int iSkip=0)</div></div>
-<div class="ttc" id="aa03425_html_a347e4a43cae5eb3e6906ef9a4fa0e570"><div class="ttname"><a href="a03425.html#a347e4a43cae5eb3e6906ef9a4fa0e570">mne::read_matrix</a></div><div class="ttdeci">bool read_matrix(Eigen::Matrix&lt; Scalar, Rows, Cols, Options, MaxRows, MaxCols &gt; &amp;out, const std::filesystem::path &amp;path)</div><div class="ttdef"><b>Definition</b> <a href="a03374_source.html#l00188">matrix_io.h:188</a></div></div>
-<div class="ttc" id="aa03425_html_a9b33c4537fdf4bc0578317f7aec8f8ac"><div class="ttname"><a href="a03425.html#a9b33c4537fdf4bc0578317f7aec8f8ac">mne::detect_trigger_flanks_max</a></div><div class="ttdeci">DSPSHARED_EXPORT std::vector&lt; TriggerEdge &gt; detect_trigger_flanks_max(const Eigen::MatrixXd &amp;data, int channel, int offset, double threshold, bool removeOffset, int burstLength=100)</div></div>
-<div class="ttc" id="aa04796_html_aaa003eb5f606a912a59341dc484380e9"><div class="ttname"><a href="a04796.html#aaa003eb5f606a912a59341dc484380e9">mne::Log::debug</a></div><div class="ttdeci">static void debug(std::format_string&lt; Args... &gt; format, Args &amp;&amp;... args)</div><div class="ttdef"><b>Definition</b> <a href="a02798_source.html#l00094">log.h:94</a></div></div>
-<div class="ttc" id="aa04856_html_a4a02d37120dc8addd1fce74cd684e936"><div class="ttname"><a href="a04856.html#a4a02d37120dc8addd1fce74cd684e936">mne::ThreadPool::parallel_for</a></div><div class="ttdeci">void parallel_for(std::size_t begin, std::size_t end, F &amp;&amp;body, Schedule schedule=Schedule::Guided)</div><div class="ttdef"><b>Definition</b> <a href="a02876_source.html#l00190">thread_pool.h:190</a></div></div>
-<div class="ttc" id="aa04856_html_a97f852a1666fc068d02b31330d881672"><div class="ttname"><a href="a04856.html#a97f852a1666fc068d02b31330d881672">mne::ThreadPool::global</a></div><div class="ttdeci">static ThreadPool &amp; global()</div><div class="ttdef"><b>Definition</b> <a href="a02852_source.html#l00560">thread_pool.cpp:560</a></div></div>
-<div class="ttc" id="aa05044_html"><div class="ttname"><a href="a05044.html">mne::ChannelInfo</a></div><div class="ttdoc">Per-channel FIFF descriptor: identifiers, kind, calibration, coil type, channel-frame coil position a...</div><div class="ttdef"><b>Definition</b> <a href="a01928_source.html#l00078">channel_info.h:79</a></div></div>
-<div class="ttc" id="aa05044_html_a2b57d5c4252e06babd36eb4a1ae61cb3"><div class="ttname"><a href="a05044.html#a2b57d5c4252e06babd36eb4a1ae61cb3">mne::ChannelInfo::kind</a></div><div class="ttdeci">std::int32_t kind</div><div class="ttdef"><b>Definition</b> <a href="a01928_source.html#l00150">channel_info.h:150</a></div></div>
-<div class="ttc" id="aa05044_html_ad7182a2a8a3fa9450474a5cc2259b22a"><div class="ttname"><a href="a05044.html#ad7182a2a8a3fa9450474a5cc2259b22a">mne::ChannelInfo::ch_name</a></div><div class="ttdeci">std::string ch_name</div><div class="ttdef"><b>Definition</b> <a href="a01928_source.html#l00156">channel_info.h:156</a></div></div>
-<div class="ttc" id="aa05200_html"><div class="ttname"><a href="a05200.html">mne::FilterKernel</a></div><div class="ttdoc">The FilterKernel class provides methods to create/design a FIR filter kernel.</div><div class="ttdef"><b>Definition</b> <a href="a02171_source.html#l00133">filter_kernel.h:134</a></div></div>
-<div class="ttc" id="aa05596_html_a02fef50737231c0f4fc67845fd5b6e58"><div class="ttname"><a href="a05596.html#a02fef50737231c0f4fc67845fd5b6e58">mne::RawDisplayBuffer::set_filter_channel_type</a></div><div class="ttdeci">void set_filter_channel_type(const std::string &amp;type)</div><div class="ttdef"><b>Definition</b> <a href="#l00190">raw_display_buffer.cpp:190</a></div></div>
-<div class="ttc" id="aa05596_html_a19e2d1b2758b93afec793a2465bfd673"><div class="ttname"><a href="a05596.html#a19e2d1b2758b93afec793a2465bfd673">mne::RawDisplayBuffer::set_info</a></div><div class="ttdeci">void set_info(std::shared_ptr&lt; const Info &gt; info)</div><div class="ttdef"><b>Definition</b> <a href="#l00080">raw_display_buffer.cpp:80</a></div></div>
-<div class="ttc" id="aa05596_html_a21e5f257dc3a3b24a0c84eb29a2d3142"><div class="ttname"><a href="a05596.html#a21e5f257dc3a3b24a0c84eb29a2d3142">mne::RawDisplayBuffer::apply_sphara</a></div><div class="ttdeci">void apply_sphara(Eigen::Ref&lt; RingMatrix &gt; ring, int start, int length) const</div><div class="ttdef"><b>Definition</b> <a href="#l00308">raw_display_buffer.cpp:308</a></div></div>
-<div class="ttc" id="aa05596_html_a3f6ffa00f09d7bda3e5cdf05e12fc36a"><div class="ttname"><a href="a05596.html#a3f6ffa00f09d7bda3e5cdf05e12fc36a">mne::RawDisplayBuffer::correct</a></div><div class="ttdeci">Corrected correct(const Eigen::MatrixXd &amp;block) const</div><div class="ttdef"><b>Definition</b> <a href="#l00224">raw_display_buffer.cpp:224</a></div></div>
-<div class="ttc" id="aa05596_html_a6ae2b08ea14ac75e1d9927160fa98d51"><div class="ttname"><a href="a05596.html#a6ae2b08ea14ac75e1d9927160fa98d51">mne::RawDisplayBuffer::update_projection</a></div><div class="ttdeci">void update_projection()</div><div class="ttdef"><b>Definition</b> <a href="#l00106">raw_display_buffer.cpp:106</a></div></div>
-<div class="ttc" id="aa05596_html_a6d06a189e5d048145a0a656cd58bb260"><div class="ttname"><a href="a05596.html#a6d06a189e5d048145a0a656cd58bb260">mne::RawDisplayBuffer::set_filters</a></div><div class="ttdeci">void set_filters(std::vector&lt; FilterKernel &gt; kernels)</div><div class="ttdef"><b>Definition</b> <a href="#l00175">raw_display_buffer.cpp:175</a></div></div>
-<div class="ttc" id="aa05596_html_a70128c3f107c995e6809419f61fea072"><div class="ttname"><a href="a05596.html#a70128c3f107c995e6809419f61fea072">mne::RawDisplayBuffer::load_sphara_bases</a></div><div class="ttdeci">void load_sphara_bases(const std::string &amp;directory)</div><div class="ttdef"><b>Definition</b> <a href="#l00124">raw_display_buffer.cpp:124</a></div></div>
-<div class="ttc" id="aa05596_html_a76c81cc4f6fbd4ec850f01de01a88b56"><div class="ttname"><a href="a05596.html#a76c81cc4f6fbd4ec850f01de01a88b56">mne::RawDisplayBuffer::filter_delay</a></div><div class="ttdeci">int filter_delay() const</div><div class="ttdef"><b>Definition</b> <a href="a03044_source.html#l00254">raw_display_buffer.h:254</a></div></div>
-<div class="ttc" id="aa05596_html_a8557f866c290e48b4be1561c67eceab1"><div class="ttname"><a href="a05596.html#a8557f866c290e48b4be1561c67eceab1">mne::RawDisplayBuffer::write_filtered</a></div><div class="ttdeci">void write_filtered(const Filtered &amp;filtered, Eigen::Ref&lt; RingMatrix &gt; ring, int block_start) const</div><div class="ttdef"><b>Definition</b> <a href="#l00286">raw_display_buffer.cpp:286</a></div></div>
-<div class="ttc" id="aa05596_html_a93a75c1774dad835d2188d37f21c4189"><div class="ttname"><a href="a05596.html#a93a75c1774dad835d2188d37f21c4189">mne::RawDisplayBuffer::applies_sphara</a></div><div class="ttdeci">bool applies_sphara(Eigen::Index rows) const</div><div class="ttdef"><b>Definition</b> <a href="#l00168">raw_display_buffer.cpp:168</a></div></div>
-<div class="ttc" id="aa05596_html_aa2d91d02c4306d65d556f0da006d1b65"><div class="ttname"><a href="a05596.html#aa2d91d02c4306d65d556f0da006d1b65">mne::RawDisplayBuffer::filter</a></div><div class="ttdeci">std::optional&lt; Filtered &gt; filter(const Eigen::MatrixXd &amp;corrected)</div><div class="ttdef"><b>Definition</b> <a href="#l00236">raw_display_buffer.cpp:236</a></div></div>
-<div class="ttc" id="aa05596_html_ac10dc6425401076f52c2965ff6058923"><div class="ttname"><a href="a05596.html#ac10dc6425401076f52c2965ff6058923">mne::RawDisplayBuffer::update_compensator</a></div><div class="ttdeci">void update_compensator(int to)</div><div class="ttdef"><b>Definition</b> <a href="#l00115">raw_display_buffer.cpp:115</a></div></div>
-<div class="ttc" id="aa05596_html_aeb465b9f75dd2f4f62f77d852f645d23"><div class="ttname"><a href="a05596.html#aeb465b9f75dd2f4f62f77d852f645d23">mne::RawDisplayBuffer::update_sphara_options</a></div><div class="ttdeci">void update_sphara_options(const std::string &amp;system, int first, int second)</div><div class="ttdef"><b>Definition</b> <a href="#l00138">raw_display_buffer.cpp:138</a></div></div>
-<div class="ttc" id="aa05596_html_af249003597caf066aac698dd4671d05d"><div class="ttname"><a href="a05596.html#af249003597caf066aac698dd4671d05d">mne::RawDisplayBuffer::set_trigger_detection</a></div><div class="ttdeci">void set_trigger_detection(bool active, int channel, double threshold)</div><div class="ttdef"><b>Definition</b> <a href="#l00215">raw_display_buffer.cpp:215</a></div></div>
-<div class="ttc" id="aa05596_html_afd14a64eb8ffef05b660b954a422be2e"><div class="ttname"><a href="a05596.html#afd14a64eb8ffef05b660b954a422be2e">mne::RawDisplayBuffer::clear_filter_state</a></div><div class="ttdeci">void clear_filter_state()</div><div class="ttdef"><b>Definition</b> <a href="#l00208">raw_display_buffer.cpp:208</a></div></div>
-<div class="ttc" id="aa05600_html"><div class="ttname"><a href="a05600.html">mne::RawDisplayBuffer::Corrected</a></div><div class="ttdoc">One block after SSP and compensator, with the trigger flanks found in it.</div><div class="ttdef"><b>Definition</b> <a href="a03044_source.html#l00072">raw_display_buffer.h:73</a></div></div>
-<div class="ttc" id="aa05600_html_a38cb7907b97b22cc0780911583cc5699"><div class="ttname"><a href="a05600.html#a38cb7907b97b22cc0780911583cc5699">mne::RawDisplayBuffer::Corrected::triggers</a></div><div class="ttdeci">std::vector&lt; TriggerEdge &gt; triggers</div><div class="ttdef"><b>Definition</b> <a href="a03044_source.html#l00075">raw_display_buffer.h:75</a></div></div>
-<div class="ttc" id="aa05600_html_afa6e3da762349b224ec35ceb1da08fe2"><div class="ttname"><a href="a05600.html#afa6e3da762349b224ec35ceb1da08fe2">mne::RawDisplayBuffer::Corrected::data</a></div><div class="ttdeci">Eigen::MatrixXd data</div><div class="ttdef"><b>Definition</b> <a href="a03044_source.html#l00074">raw_display_buffer.h:74</a></div></div>
-<div class="ttc" id="aa05604_html"><div class="ttname"><a href="a05604.html">mne::RawDisplayBuffer::Filtered</a></div><div class="ttdoc">One block after filtering.</div><div class="ttdef"><b>Definition</b> <a href="a03044_source.html#l00086">raw_display_buffer.h:87</a></div></div>
-<div class="ttc" id="aa05604_html_a8d9baa85e2e0a5edd8dce257c5fb445d"><div class="ttname"><a href="a05604.html#a8d9baa85e2e0a5edd8dce257c5fb445d">mne::RawDisplayBuffer::Filtered::passthrough_rows</a></div><div class="ttdeci">std::vector&lt; int &gt; passthrough_rows</div><div class="ttdef"><b>Definition</b> <a href="a03044_source.html#l00090">raw_display_buffer.h:90</a></div></div>
-<div class="ttc" id="aa05604_html_a93316ed977925724f236616956a5447e"><div class="ttname"><a href="a05604.html#a93316ed977925724f236616956a5447e">mne::RawDisplayBuffer::Filtered::zero_columns</a></div><div class="ttdeci">int zero_columns</div><div class="ttdef"><b>Definition</b> <a href="a03044_source.html#l00091">raw_display_buffer.h:91</a></div></div>
-<div class="ttc" id="aa05604_html_aab4cf35415c6d055b72c804e3e7a9ffb"><div class="ttname"><a href="a05604.html#aab4cf35415c6d055b72c804e3e7a9ffb">mne::RawDisplayBuffer::Filtered::data</a></div><div class="ttdeci">Eigen::MatrixXd data</div><div class="ttdef"><b>Definition</b> <a href="a03044_source.html#l00088">raw_display_buffer.h:88</a></div></div>
-<div class="ttc" id="aa05604_html_ac9f4fa106d7166976c421573bd7366d7"><div class="ttname"><a href="a05604.html#ac9f4fa106d7166976c421573bd7366d7">mne::RawDisplayBuffer::Filtered::filtered_rows</a></div><div class="ttdeci">std::vector&lt; int &gt; filtered_rows</div><div class="ttdef"><b>Definition</b> <a href="a03044_source.html#l00089">raw_display_buffer.h:89</a></div></div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span><span class="preprocessor">#endif </span><span class="comment">// DSP_FILTER_KERNEL_H</span></div>
+<div class="ttc" id="aa03032_html"><div class="ttname"><a href="a03032.html">dsp_global.h</a></div><div class="ttdoc">Export macro of mne_dsp — Digital signal processing (filtering, spectrograms, real-time averaging,...</div></div>
+<div class="ttc" id="aa03032_html_abb361459cf37ec31dad972356041a014"><div class="ttname"><a href="a03032.html#abb361459cf37ec31dad972356041a014">DSPSHARED_EXPORT</a></div><div class="ttdeci">#define DSPSHARED_EXPORT</div><div class="ttdef"><b>Definition</b> <a href="a03032_source.html#l00032">dsp_global.h:32</a></div></div>
+<div class="ttc" id="aa03425_html"><div class="ttname"><a href="a03425.html">mne</a></div><div class="ttdoc">MNE-CPP: reading, processing, source estimation and acquisition of MEG/EEG data in standard C++.</div><div class="ttdef"><b>Definition</b> <a href="a00341_source.html#l00047">acq_global.h:48</a></div></div>
+<div class="ttc" id="aa05196_html"><div class="ttname"><a href="a05196.html">mne::FilterParameter</a></div><div class="ttdoc">Named filter-design parameter descriptor holding a human-readable name and description (e....</div><div class="ttdef"><b>Definition</b> <a href="#l00081">filter_kernel.h:82</a></div></div>
+<div class="ttc" id="aa05196_html_a2ab4b3bf43925dc6a6b6637825a2fb28"><div class="ttname"><a href="a05196.html#a2ab4b3bf43925dc6a6b6637825a2fb28">mne::FilterParameter::operator==</a></div><div class="ttdeci">friend bool operator==(const FilterParameter &amp;in1, const FilterParameter &amp;in2)</div><div class="ttdef"><b>Definition</b> <a href="#l00115">filter_kernel.h:115</a></div></div>
+<div class="ttc" id="aa05196_html_a4f075f7ddf200d6dee8a32a8f8c395b4"><div class="ttname"><a href="a05196.html#a4f075f7ddf200d6dee8a32a8f8c395b4">mne::FilterParameter::name</a></div><div class="ttdeci">const std::string &amp; name() const</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00567">filter_kernel.cpp:567</a></div></div>
+<div class="ttc" id="aa05196_html_a4f6e04517dca5906bd419967eb0e32fb"><div class="ttname"><a href="a05196.html#a4f6e04517dca5906bd419967eb0e32fb">mne::FilterParameter::FilterParameter</a></div><div class="ttdeci">FilterParameter()</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00544">filter_kernel.cpp:544</a></div></div>
+<div class="ttc" id="aa05196_html_ab1dc1afe5a41209272c377bff36068f7"><div class="ttname"><a href="a05196.html#ab1dc1afe5a41209272c377bff36068f7">mne::FilterParameter::m_sName</a></div><div class="ttdeci">std::string m_sName</div><div class="ttdef"><b>Definition</b> <a href="#l00121">filter_kernel.h:121</a></div></div>
+<div class="ttc" id="aa05196_html_ac3b40c584be4ea97e0c3c64b8227eaef"><div class="ttname"><a href="a05196.html#ac3b40c584be4ea97e0c3c64b8227eaef">mne::FilterParameter::m_sDescription</a></div><div class="ttdeci">std::string m_sDescription</div><div class="ttdef"><b>Definition</b> <a href="#l00122">filter_kernel.h:122</a></div></div>
+<div class="ttc" id="aa05200_html_a02a48d71ffdf3ff65a674cebfd837991"><div class="ttname"><a href="a05200.html#a02a48d71ffdf3ff65a674cebfd837991">mne::FilterKernel::filter_order</a></div><div class="ttdeci">int filter_order() const</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00238">filter_kernel.cpp:238</a></div></div>
+<div class="ttc" id="aa05200_html_a0ae143cebb57db5a8b8e9cd7a06b2f75"><div class="ttname"><a href="a05200.html#a0ae143cebb57db5a8b8e9cd7a06b2f75">mne::FilterKernel::name</a></div><div class="ttdeci">const std::string &amp; name() const</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00210">filter_kernel.cpp:210</a></div></div>
+<div class="ttc" id="aa05200_html_a0ded1e6efa7d5f25fd3a5be29fbb073a"><div class="ttname"><a href="a05200.html#a0ded1e6efa7d5f25fd3a5be29fbb073a">mne::FilterKernel::design_method</a></div><div class="ttdeci">const FilterParameter &amp; design_method() const</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00510">filter_kernel.cpp:510</a></div></div>
+<div class="ttc" id="aa05200_html_a1527cc15f25e188fac1502677412b355"><div class="ttname"><a href="a05200.html#a1527cc15f25e188fac1502677412b355">mne::FilterKernel::set_parks_width</a></div><div class="ttdeci">void set_parks_width(double dParksWidth)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00287">filter_kernel.cpp:287</a></div></div>
+<div class="ttc" id="aa05200_html_a16f161779e29487c104393889ff8b1e0"><div class="ttname"><a href="a05200.html#a16f161779e29487c104393889ff8b1e0">mne::FilterKernel::bandwidth</a></div><div class="ttdeci">double bandwidth() const</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00266">filter_kernel.cpp:266</a></div></div>
+<div class="ttc" id="aa05200_html_a196439cf6f0634a9a1e222990625394a"><div class="ttname"><a href="a05200.html#a196439cf6f0634a9a1e222990625394a">mne::FilterKernel::set_bandwidth</a></div><div class="ttdeci">void set_bandwidth(double dBandwidth)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00273">filter_kernel.cpp:273</a></div></div>
+<div class="ttc" id="aa05200_html_a1d6679bdf670ee23c8814aadc85bc397"><div class="ttname"><a href="a05200.html#a1d6679bdf670ee23c8814aadc85bc397">mne::FilterKernel::apply_conv_filter</a></div><div class="ttdeci">Eigen::RowVectorXd apply_conv_filter(const Eigen::RowVectorXd &amp;vecData, bool bKeepOverhead=false) const</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00141">filter_kernel.cpp:141</a></div></div>
+<div class="ttc" id="aa05200_html_a339c3e3725fa21610713eb825145d7f8"><div class="ttname"><a href="a05200.html#a339c3e3725fa21610713eb825145d7f8">mne::FilterKernel::sampling_frequency</a></div><div class="ttdeci">double sampling_frequency() const</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00224">filter_kernel.cpp:224</a></div></div>
+<div class="ttc" id="aa05200_html_a368f4b4169c7deb3197c4941b4160dfa"><div class="ttname"><a href="a05200.html#a368f4b4169c7deb3197c4941b4160dfa">mne::FilterKernel::filter_type</a></div><div class="ttdeci">const FilterParameter &amp; filter_type() const</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00520">filter_kernel.cpp:520</a></div></div>
+<div class="ttc" id="aa05200_html_a474a8287fd4ebce6f6b419acfad3fe26"><div class="ttname"><a href="a05200.html#a474a8287fd4ebce6f6b419acfad3fe26">mne::FilterKernel::highpass_freq</a></div><div class="ttdeci">double highpass_freq() const</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00294">filter_kernel.cpp:294</a></div></div>
+<div class="ttc" id="aa05200_html_a4d8ac50845b0314af95e938ad528e7d3"><div class="ttname"><a href="a05200.html#a4d8ac50845b0314af95e938ad528e7d3">mne::FilterKernel::parks_width</a></div><div class="ttdeci">double parks_width() const</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00280">filter_kernel.cpp:280</a></div></div>
+<div class="ttc" id="aa05200_html_a6630ad18e60e51c94e01a2365f2f5ef0"><div class="ttname"><a href="a05200.html#a6630ad18e60e51c94e01a2365f2f5ef0">mne::FilterKernel::set_sampling_frequency</a></div><div class="ttdeci">void set_sampling_frequency(double dSFreq)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00231">filter_kernel.cpp:231</a></div></div>
+<div class="ttc" id="aa05200_html_a6c390e17895b827a9ac54488f533f548"><div class="ttname"><a href="a05200.html#a6c390e17895b827a9ac54488f533f548">mne::FilterKernel::fft_coefficients</a></div><div class="ttdeci">const Eigen::RowVectorXcd &amp; fft_coefficients() const</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00336">filter_kernel.cpp:336</a></div></div>
+<div class="ttc" id="aa05200_html_a734c67f18ef43f2e14dbdd2f076b806c"><div class="ttname"><a href="a05200.html#a734c67f18ef43f2e14dbdd2f076b806c">mne::FilterKernel::prepare_filter</a></div><div class="ttdeci">void prepare_filter(int iDataSize)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00125">filter_kernel.cpp:125</a></div></div>
+<div class="ttc" id="aa05200_html_a74f05a787b8c38837e6721df29ca4bf5"><div class="ttname"><a href="a05200.html#a74f05a787b8c38837e6721df29ca4bf5">mne::FilterKernel::design_methods</a></div><div class="ttdeci">static const std::vector&lt; FilterParameter &gt; design_methods</div><div class="ttdef"><b>Definition</b> <a href="#l00254">filter_kernel.h:254</a></div></div>
+<div class="ttc" id="aa05200_html_a77d87567b9dfd09f43395cf799624c19"><div class="ttname"><a href="a05200.html#a77d87567b9dfd09f43395cf799624c19">mne::FilterKernel::coefficients</a></div><div class="ttdeci">const Eigen::RowVectorXd &amp; coefficients() const</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00322">filter_kernel.cpp:322</a></div></div>
+<div class="ttc" id="aa05200_html_a81d81b18e7c42c5ef02ae2f3687b5aab"><div class="ttname"><a href="a05200.html#a81d81b18e7c42c5ef02ae2f3687b5aab">mne::FilterKernel::set_coefficients</a></div><div class="ttdeci">void set_coefficients(const Eigen::RowVectorXd &amp;vecCoeff)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00329">filter_kernel.cpp:329</a></div></div>
+<div class="ttc" id="aa05200_html_a8bed19db162d721e4fe2afda4304f5f7"><div class="ttname"><a href="a05200.html#a8bed19db162d721e4fe2afda4304f5f7">mne::FilterKernel::set_fft_coefficients</a></div><div class="ttdeci">void set_fft_coefficients(const Eigen::RowVectorXcd &amp;vecFftCoeff)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00343">filter_kernel.cpp:343</a></div></div>
+<div class="ttc" id="aa05200_html_a97c5599577e7c5e581e21556b04dee8d"><div class="ttname"><a href="a05200.html#a97c5599577e7c5e581e21556b04dee8d">mne::FilterKernel::set_highpass_freq</a></div><div class="ttdeci">void set_highpass_freq(double dHighpassFreq)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00301">filter_kernel.cpp:301</a></div></div>
+<div class="ttc" id="aa05200_html_a99b381e12681e0f1d5effe37832ff7af"><div class="ttname"><a href="a05200.html#a99b381e12681e0f1d5effe37832ff7af">mne::FilterKernel::apply_fft_filter</a></div><div class="ttdeci">void apply_fft_filter(Eigen::RowVectorXd &amp;vecData, bool bKeepOverhead=false)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00165">filter_kernel.cpp:165</a></div></div>
+<div class="ttc" id="aa05200_html_aa676a01ef1acf25aa5fa20c3b279f692"><div class="ttname"><a href="a05200.html#aa676a01ef1acf25aa5fa20c3b279f692">mne::FilterKernel::filter_types</a></div><div class="ttdeci">static const std::vector&lt; FilterParameter &gt; filter_types</div><div class="ttdef"><b>Definition</b> <a href="#l00255">filter_kernel.h:255</a></div></div>
+<div class="ttc" id="aa05200_html_aad5168fc706f626ad4376d38691bddd6"><div class="ttname"><a href="a05200.html#aad5168fc706f626ad4376d38691bddd6">mne::FilterKernel::FilterKernel</a></div><div class="ttdeci">FilterKernel()</div><div class="ttdoc">FilterKernel creates a default FilterKernel object.</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00082">filter_kernel.cpp:82</a></div></div>
+<div class="ttc" id="aa05200_html_aba947c1354d6118f75a3f5d8aec0fda0"><div class="ttname"><a href="a05200.html#aba947c1354d6118f75a3f5d8aec0fda0">mne::FilterKernel::set_filter_order</a></div><div class="ttdeci">void set_filter_order(int iOrder)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00245">filter_kernel.cpp:245</a></div></div>
+<div class="ttc" id="aa05200_html_abd58d33e5bd621b8c562df9bed1e712c"><div class="ttname"><a href="a05200.html#abd58d33e5bd621b8c562df9bed1e712c">mne::FilterKernel::filter_type_index</a></div><div class="ttdeci">static int filter_type_index(std::string_view sName)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00581">filter_kernel.cpp:581</a></div></div>
+<div class="ttc" id="aa05200_html_ac046554a8093cccc130af72cc11e5172"><div class="ttname"><a href="a05200.html#ac046554a8093cccc130af72cc11e5172">mne::FilterKernel::set_design_method</a></div><div class="ttdeci">void set_design_method(int iDesignMethod)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00530">filter_kernel.cpp:530</a></div></div>
+<div class="ttc" id="aa05200_html_ac515b5b0f2e42bf376972d7f765910ea"><div class="ttname"><a href="a05200.html#ac515b5b0f2e42bf376972d7f765910ea">mne::FilterKernel::set_lowpass_freq</a></div><div class="ttdeci">void set_lowpass_freq(double dLowpassFreq)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00315">filter_kernel.cpp:315</a></div></div>
+<div class="ttc" id="aa05200_html_ad2ab8712818e709aacc8b164a1096780"><div class="ttname"><a href="a05200.html#ad2ab8712818e709aacc8b164a1096780">mne::FilterKernel::center_frequency</a></div><div class="ttdeci">double center_frequency() const</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00252">filter_kernel.cpp:252</a></div></div>
+<div class="ttc" id="aa05200_html_ade65a41dd6a31e1b0bfa1932b4292f37"><div class="ttname"><a href="a05200.html#ade65a41dd6a31e1b0bfa1932b4292f37">mne::FilterKernel::short_description</a></div><div class="ttdeci">std::string short_description() const</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00502">filter_kernel.cpp:502</a></div></div>
+<div class="ttc" id="aa05200_html_ae08e3fe5919ba1a8cccfc90e34524895"><div class="ttname"><a href="a05200.html#ae08e3fe5919ba1a8cccfc90e34524895">mne::FilterKernel::set_name</a></div><div class="ttdeci">void set_name(std::string sFilterName)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00217">filter_kernel.cpp:217</a></div></div>
+<div class="ttc" id="aa05200_html_ae099516e1de2d0a8a23f7feaec541a8e"><div class="ttname"><a href="a05200.html#ae099516e1de2d0a8a23f7feaec541a8e">mne::FilterKernel::design_method_index</a></div><div class="ttdeci">static int design_method_index(std::string_view sName)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00574">filter_kernel.cpp:574</a></div></div>
+<div class="ttc" id="aa05200_html_ae4e490c6d0195c596e26aeacabc049b8"><div class="ttname"><a href="a05200.html#ae4e490c6d0195c596e26aeacabc049b8">mne::FilterKernel::set_filter_type</a></div><div class="ttdeci">void set_filter_type(int iFilterType)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00537">filter_kernel.cpp:537</a></div></div>
+<div class="ttc" id="aa05200_html_aef5c9b90244f9f2dfe3dd8a56c5c3629"><div class="ttname"><a href="a05200.html#aef5c9b90244f9f2dfe3dd8a56c5c3629">mne::FilterKernel::set_center_frequency</a></div><div class="ttdeci">void set_center_frequency(double dCenterFreq)</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00259">filter_kernel.cpp:259</a></div></div>
+<div class="ttc" id="aa05200_html_af25c9b8f8dd7e5d23125940a504db9f4"><div class="ttname"><a href="a05200.html#af25c9b8f8dd7e5d23125940a504db9f4">mne::FilterKernel::lowpass_freq</a></div><div class="ttdeci">double lowpass_freq() const</div><div class="ttdef"><b>Definition</b> <a href="a03092_source.html#l00308">filter_kernel.cpp:308</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['s_0',['S',['../a01898.html#abf0ab34206186176842dbc1e16b000fe',1,'transform.cpp']]],
+  ['s_0',['S',['../a00998.html#abf0ab34206186176842dbc1e16b000fe',1,'transform.cpp']]],
   ['safety_1',['safety',['../a05408.html#a73ae11d20d879678040beec939bdd5d5',1,'mne::CompileOptions::safety'],['../a06376.html#ac049c085f924f3c8188c59bc895c85a7',1,'mne::EngineSetup::safety']]],
   ['sample_2',['sample',['../a03848.html#aea3c27532fa6262db4c390b30835d1ab',1,'mne::DeviceControlEvent::sample'],['../a04436.html#aeee6e3900d5028ae8f1158e6f8e71e52',1,'mne::StreamEvent::sample'],['../a05332.html#a7fbd7c21eaa7696e46087e0534404f87',1,'mne::TriggerEdge::sample'],['../a06156.html#a5f529751090073d5bc5f7c63b9d8b75a',1,'mne::BIDSEvent::sample'],['../a06820.html#afe9ee50cb8698a89a4f2abb34cbc02d3',1,'mne::viz::qt::TimeRulerEventMark::sample'],['../a06824.html#a79813eec60cf97a4eacf6bb4be1731be',1,'mne::viz::qt::TimeRulerReferenceMark::sample'],['../a07536.html#a45d33c3ef50b47fa3069f65ac363f605',1,'mne::viz::TraceBrowserClient::ReferenceMark::sample'],['../a07540.html#a367d7174e7350ef1f543d29d989ad4a1',1,'mne::viz::TraceBrowserClient::RulerMenu::sample'],['../a07912.html#aa37e8ae130297a052c2423ccbf10468e',1,'mne::viz::TraceRulerTick::sample'],['../a07948.html#a4263febed680038b1da37eac790b3ee2',1,'mne::viz::TraceMarkers::Event::sample']]],
   ['sample_5fclicked_3',['sample_clicked',['../a07544.html#a7a0d24bc9fc326d49c1bb021e17efa09',1,'mne::viz::TraceBrowserClient::Callbacks::sample_clicked'],['../a08000.html#a6a14bb68b5f87a21a5a8511efced7c5a',1,'mne::viz::TraceView::Effects::sample_clicked']]],
@@ -105,7 +105,7 @@ var searchData=
   ['slicetoras_102',['sliceToRas',['../a06472.html#a613c6aea703a258b9fce7bd036c38a15',1,'mne::MRISliceImage']]],
   ['slotcount_103',['slotCount',['../a04848.html#aa6f9c14f54d7149cd3ba0ecdee0eb8ca',1,'ThreadPool::State']]],
   ['slots_104',['slots',['../a03820.html#a088207d2c0d90fbb2b7ecf01473ebc4f',1,'mne::detail::SampleStreamCore::slots'],['../a04848.html#a46f57e55f34206ed64723c46c1908b56',1,'mne::ThreadPool::State::slots']]],
-  ['small_105',['SMALL',['../a02192.html#a7bea7f15e7767bc3906ec39c768590d3',1,'parks_mcclellan.cpp']]],
+  ['small_105',['SMALL',['../a03056.html#a7bea7f15e7767bc3906ec39c768590d3',1,'parks_mcclellan.cpp']]],
   ['small_5ffont_5fsize_106',['small_font_size',['../a07308.html#adee9e0fdf611039b9d25da6e12833872',1,'mne::viz::Theme']]],
   ['smooth_107',['smooth',['../a07140.html#a8ec53ea1db8bb06ea90df19e0c625d88',1,'mne::viz::ImageShape']]],
   ['snap_108',['snap',['../a07992.html#ac48b6cda159df98ba63eaacc74aa0cfa',1,'mne::viz::TraceView::Ruler']]],

@@ -7,7 +7,7 @@ var searchData=
   ['ids_4',['ids',['../a05396.html#a451e2a69318f5b829d7cfac65bf3a8fb',1,'mne::NodeGraph']]],
   ['ieegimplantation_5',['IEEGImplantation',['../a04908.html#ae7237574331b20f5927a9f5ab9230949',1,'mne::IEEGImplantation::IEEGImplantation()=default'],['../a04908.html#aa98466c58c1b4561084917156c83a9ab',1,'mne::IEEGImplantation::IEEGImplantation(const std::vector&lt; IEEGContact &gt; &amp;contacts, const std::string &amp;coordinateSystem={})']]],
   ['iequals_6',['iequals',['../a03425.html#aa1c6cfb31db99ae305b4da7b29c7ab97',1,'mne']]],
-  ['if_7',['if',['../a01898.html#a124e6bc6b014a20703353ec5460df510',1,'transform.cpp']]],
+  ['if_7',['if',['../a00998.html#a124e6bc6b014a20703353ec5460df510',1,'transform.cpp']]],
   ['iirstreamfilter_8',['IIRStreamFilter',['../a05228.html#ad4059fc93fdddc36239c0c54e8c191fe',1,'mne::IIRStreamFilter']]],
   ['ilinefreq_9',['iLineFreq',['../a06008.html#ab5a9f9de7d418629f033a1493a96f0f5',1,'mne::HPIModelParameters']]],
   ['imagcoherence_10',['ImagCoherence',['../a04980.html#a18fdc708c586d6d446c3f19cea2ab320',1,'mne::ImagCoherence']]],

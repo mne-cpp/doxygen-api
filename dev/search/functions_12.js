@@ -851,7 +851,7 @@ var searchData=
   ['surfaceprojector_848',['SurfaceProjector',['../a05892.html#ad7e0267b38013a2cc90046b57a164248',1,'mne::SurfaceProjector::SurfaceProjector()'],['../a05892.html#a2e6c2db60a9091c919447b4a42c86a51',1,'mne::SurfaceProjector::SurfaceProjector(const mne::BEMSurface &amp;p_MNEBemSurf)']]],
   ['surfaces_849',['surfaces',['../a05744.html#a88c47f76a06effb947b72141a8e5b15e',1,'mne::BEMSurfaceSet::surfaces()'],['../a06868.html#ac1fe795def4d4d0fa73d30114549bd9e',1,'mne::viz::BrainSnapshot::surfaces()'],['../a06868.html#a3d98febc60ea1f0f4eae8e620a373ffe',1,'mne::viz::BrainSnapshot::surfaces() const']]],
   ['surfacetreeitem_850',['SurfaceTreeItem',['../a06596.html#a5108605b04887c9f841131ca9909797d',1,'mne::viz::qt::SurfaceTreeItem']]],
-  ['svd_851',['svd',['../a01898.html#ac619cdb3c182400d3565b7c0177e402c',1,'transform.cpp']]],
+  ['svd_851',['svd',['../a00998.html#ac619cdb3c182400d3565b7c0177e402c',1,'transform.cpp']]],
   ['svgpaintengine_852',['SvgPaintEngine',['../a06760.html#a4d9279c32f1b72e0b922f4db6aefcd14',1,'mne::viz::qt::SvgPaintEngine']]],
   ['svgwriter_853',['SVGWriter',['../a06764.html#a3c59cbb570cc2bb092e352afcacf7586',1,'mne::viz::qt::SVGWriter::SVGWriter()'],['../a06764.html#a987466673122e0718d971124dc738d71',1,'mne::viz::qt::SVGWriter::SVGWriter(const SVGWriter &amp;)=delete']]],
   ['swap_854',['swap',['../a05348.html#ad6dc5450418029a8a369091d9fa7d499',1,'mne::BlockExecutor']]],

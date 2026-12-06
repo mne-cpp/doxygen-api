@@ -87,7 +87,7 @@ var searchData=
   ['dimy_84',['dimY',['../a06484.html#a3c141b2496c702ac58e40f2d4d6e3f04',1,'mne::MRIVolume']]],
   ['dimz_85',['dimZ',['../a06484.html#a607dab468ebb25f149e9789f1d965532',1,'mne::MRIVolume']]],
   ['dipfiterror_86',['dipfitError',['../a05992.html#a3e2f1fbe0095e1665fc61b5631dcd8b3',1,'mne::HPIDipoleFitter']]],
-  ['dipole_5fforward_87',['dipole_forward',['../a02720.html#a5e14ab766565bd0ca96460a4a3adb7d9',1,'dipole_fit_data.cpp']]],
+  ['dipole_5fforward_87',['dipole_forward',['../a01262.html#a5e14ab766565bd0ca96460a4a3adb7d9',1,'dipole_fit_data.cpp']]],
   ['dipole_5fforward_5fone_88',['dipole_forward_one',['../a05956.html#a859be7058de38cdb64961da5d7101773',1,'mne::DipoleFitData']]],
   ['dipolefit_89',['DipoleFit',['../a05944.html#a538d8d19bc37a0fba700f6152800586d',1,'mne::DipoleFit']]],
   ['dipolefitdata_90',['DipoleFitData',['../a05956.html#abf210a25d0dda6778c9e143e0d37f72e',1,'mne::DipoleFitData']]],

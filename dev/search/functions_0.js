@@ -177,7 +177,7 @@ var searchData=
   ['applyzerophasematrix_174',['applyZeroPhaseMatrix',['../a05208.html#ae9da13111b9f133afc117e985f05cd78',1,'mne::FIRFilter::applyZeroPhaseMatrix()'],['../a05224.html#a04ef31379d0b97014a07fa34fa62256b',1,'mne::IIRFilter::applyZeroPhaseMatrix()']]],
   ['approximatetextmetrics_175',['ApproximateTextMetrics',['../a07304.html#afcfead919a30d0fe6e65fbe76f138d78',1,'mne::viz::ApproximateTextMetrics']]],
   ['array_176',['array',['../a04740.html#aa7369a80618c45bb9c5627c416eb6439',1,'mne::JSONDocument::array()'],['../a04756.html#a8227af62f1801e715269b3d1e964bfc1',1,'mne::JsonAccess::array()']]],
-  ['arsinh_177',['arsinh',['../a00599.html#ac848b31f516664e52f79fc77160777b0',1,'conductor_model.cpp']]],
+  ['arsinh_177',['arsinh',['../a02690.html#ac848b31f516664e52f79fc77160777b0',1,'conductor_model.cpp']]],
   ['artifactcomponents_178',['artifactComponents',['../a06332.html#aeed11af0cc75683cbdd08db9b5b0871e',1,'mne::ICALabel']]],
   ['artifactpanel_179',['ArtifactPanel',['../a07608.html#ab1bd69c4bd3e7af968bea9cefb21e597',1,'mne::viz::ArtifactPanel']]],
   ['as_5ffloat_180',['as_float',['../a04176.html#a47fa271ce4870f3be8f87c85c2e9790f',1,'mne::detail::NeuromagTag']]],

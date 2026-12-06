@@ -48,7 +48,7 @@ var searchData=
   ['annotations_45',['annotations',['../a07376.html#a30b01bafe0d094f56c8b9e5add990245',1,'mne::viz::BrainSurfaceStreams']]],
   ['annotations_5fchanged_46',['annotations_changed',['../a08000.html#a0879f55721394259a1418ab3891a21b7',1,'mne::viz::TraceView::Effects']]],
   ['antialias_47',['antialias',['../a07148.html#a3a28bb37c00206df09bdfe18a1493ad0',1,'mne::viz::Command']]],
-  ['approx_5fring_5fbuf_5fsize_48',['APPROX_RING_BUF_SIZE',['../a02735.html#a839a8d74a82c1aa8f4d47f8a27acd8bb',1,'filtered_raw_reader.cpp']]],
+  ['approx_5fring_5fbuf_5fsize_48',['APPROX_RING_BUF_SIZE',['../a01292.html#a839a8d74a82c1aa8f4d47f8a27acd8bb',1,'filtered_raw_reader.cpp']]],
   ['area_49',['area',['../a05840.html#ab1677c03ba429acaeb3d3cbaae152a36',1,'mne::SourcePatch::area'],['../a05872.html#a0de254a0c09867fbab036f1a60fe4b1c',1,'mne::MeshTriangle::area']]],
   ['arguments_50',['arguments',['../a03844.html#af501de610a1105faaa9f5c5d53c2152f',1,'mne::DeviceControlInfo']]],
   ['ascent_51',['ascent',['../a07196.html#a44f3d6570c68b93618d4e06d2feedd37',1,'mne::viz::GlyphRun']]],

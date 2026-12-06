@@ -88,5 +88,5 @@ var searchData=
   ['item_85',['item',['../a06552.html#acfdecc02a8e186e9b67f3de2df296924',1,'mne::viz::qt::RayHit::item'],['../a07568.html#ae503881248ddfb9b7318379c139cce61',1,'mne::viz::BIDSTree::Placement::item'],['../a08198.html#ae503881248ddfb9b7318379c139cce61',1,'BIDSTree::Placement::item']]],
   ['iterations_86',['iterations',['../a06532.html#aea4a5f74523b0957c568cdab162c53ed',1,'mne::FactorAnalysisCovariance']]],
   ['itris_87',['itris',['../a05888.html#a3abd0f84f3d48c335ea1d3f60c5b84db',1,'mne::SurfaceOrVolume']]],
-  ['itrmax_88',['ITRMAX',['../a02192.html#af34898925bbac702dcb9e2bbe1a068ab',1,'parks_mcclellan.cpp']]]
+  ['itrmax_88',['ITRMAX',['../a03056.html#af34898925bbac702dcb9e2bbe1a068ab',1,'parks_mcclellan.cpp']]]
 ];

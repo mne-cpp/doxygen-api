@@ -106,9 +106,9 @@ var searchData=
   ['colstride_103',['colStride',['../a04504.html#abd89a5766177733df3530b02e64c62f4',1,'mne::StridedMatrixRef']]],
   ['column_5fcount_104',['column_count',['../a07572.html#a48ff643d9281ded22bc5c73a61af1e97',1,'mne::viz::ChannelTable']]],
   ['column_5fnorm_105',['column_norm',['../a05956.html#a4ac3a74f8d9abca5a2c0f38bdc807e02',1,'mne::DipoleFitData']]],
-  ['column_5fnorm_5fcomp_106',['COLUMN_NORM_COMP',['../a02753.html#ab57161525a59e616c344cc8753756f52',1,'dipole_fit_data.h']]],
-  ['column_5fnorm_5floc_107',['COLUMN_NORM_LOC',['../a02753.html#ad2cac135d19ab5c31b4441a8cf3376e8',1,'dipole_fit_data.h']]],
-  ['column_5fnorm_5fnone_108',['COLUMN_NORM_NONE',['../a02753.html#a1ebd56693c9e03110076ea3e674aee32',1,'dipole_fit_data.h']]],
+  ['column_5fnorm_5fcomp_106',['COLUMN_NORM_COMP',['../a01325.html#ab57161525a59e616c344cc8753756f52',1,'dipole_fit_data.h']]],
+  ['column_5fnorm_5floc_107',['COLUMN_NORM_LOC',['../a01325.html#ad2cac135d19ab5c31b4441a8cf3376e8',1,'dipole_fit_data.h']]],
+  ['column_5fnorm_5fnone_108',['COLUMN_NORM_NONE',['../a01325.html#a1ebd56693c9e03110076ea3e674aee32',1,'dipole_fit_data.h']]],
   ['columns_109',['columns',['../a07072.html#a57a523ac0a44e6493e7413b3528c953f',1,'mne::viz::AverageTile']]],
   ['command_110',['command',['../a04064.html#a17931a3d14556ad8dd256e6f62326f3a',1,'mne::detail::FieldTripBufferMessage::command'],['../a05424.html#a03fe1f64da47b59953948da031b18a35',1,'mne::CommandInvocation::command'],['../a05796.html#aca215d9e1b84b36eda47fb5d5c71ded6',1,'mne::ForwardSolverSettings::command']]],
   ['commands_111',['commands',['../a07152.html#af8b432935322642b5a3cd46e14449f33',1,'mne::viz::DisplayList']]],
@@ -175,5 +175,5 @@ var searchData=
   ['cursor_5fchanged_172',['cursor_changed',['../a07824.html#a739167a4f95de41030bc05e7593ceecf',1,'mne::viz::BrainViewInteraction::Effects::cursor_changed'],['../a08000.html#a4cd1689fe8f68c79b672c8d1d487b8a0',1,'mne::viz::TraceView::Effects::cursor_changed']]],
   ['cursor_5fdata_5fchanged_173',['cursor_data_changed',['../a07544.html#a14e3f318a03039f74c92e53d326358f3',1,'mne::viz::TraceBrowserClient::Callbacks::cursor_data_changed'],['../a08000.html#ab9920e5ffb2a4fc63da03236b9705354',1,'mne::viz::TraceView::Effects::cursor_data_changed']]],
   ['curv_174',['curv',['../a05888.html#a3b9ea6bcc40b7bd1523e0b7b664a5b87',1,'mne::SurfaceOrVolume']]],
-  ['curvature_5ffile_5fmagic_5fnumber_175',['CURVATURE_FILE_MAGIC_NUMBER',['../a00566.html#a2d0a58187814e2bcff513e8a01e2b4d0',1,'source_space.cpp']]]
+  ['curvature_5ffile_5fmagic_5fnumber_175',['CURVATURE_FILE_MAGIC_NUMBER',['../a02621.html#a2d0a58187814e2bcff513e8a01e2b4d0',1,'source_space.cpp']]]
 ];
