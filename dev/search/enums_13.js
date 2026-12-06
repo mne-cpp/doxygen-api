@@ -1,4 +1,20 @@
 var searchData=
 [
-  ['underrunfill_0',['UnderrunFill',['../a03425.html#a6c484ef6e911dd6c45695df26240dd98',1,'mne']]]
+  ['tensorelement_0',['TensorElement',['../a03647.html#ad814eac39d0f743eb7713876dc1d0e7e',1,'mne']]],
+  ['testtail_1',['TestTail',['../a03647.html#a5c4272bd99542caed054223589e5d6e9',1,'mne']]],
+  ['threadpriority_2',['ThreadPriority',['../a03647.html#a17d7f9e83008b93dab50bc912382a95d',1,'mne']]],
+  ['tissuetype_3',['TissueType',['../a07679.html#a34af2c9b8ea345869bc80771ec356dbc',1,'mne::viz::BrainSurface']]],
+  ['tmsichanneltype_4',['TMSiChannelType',['../a03651.html#a86554dac767c534dc497f91f6c18f934',1,'mne::detail']]],
+  ['tmsiunit_5',['TMSiUnit',['../a03651.html#aa8e11cb6b38fe5078e751af62e18fb28',1,'mne::detail']]],
+  ['toggle_6',['Toggle',['../a08319.html#a12516e5914fd7b558a50509b6e15f85e',1,'mne::viz::TraceBrowserClient']]],
+  ['tone_7',['Tone',['../a08115.html#af8eeefe1db8f50bf34f1b58a44798333',1,'mne::viz::SettingField']]],
+  ['topoextrapolation_8',['TopoExtrapolation',['../a03856.html#a55ecbb232e87e1142a7d73c5c830d2ab',1,'mne::viz']]],
+  ['topointerpolation_9',['TopoInterpolation',['../a03856.html#a3ad5880bc02e4299c86f9620444dd53a',1,'mne::viz']]],
+  ['tpasstype_10',['TPassType',['../a05595.html#a55771ac39315d25f772c9145cfde2ccb',1,'mne::CosineFilter::TPassType'],['../a05643.html#ab8f715a67206b5954bd539fc6adf6647',1,'mne::ParksMcClellan::TPassType']]],
+  ['tracebrowserpart_11',['TraceBrowserPart',['../a03856.html#acf77e7e3a0c72c5583d2e9c5f650599a',1,'mne::viz']]],
+  ['tracetimeformat_12',['TraceTimeFormat',['../a03856.html#aaff3f9a575ca1415009210c8c843d85f',1,'mne::viz']]],
+  ['tracetype_13',['TraceType',['../a08079.html#af48eaa6926394137de1486a1842ab2cc',1,'mne::viz::Theme']]],
+  ['transformmode_14',['TransformMode',['../a07043.html#ae99c981feea52e0e39e29ef3edfeee0e',1,'mne::CSP::TransformMode'],['../a07051.html#a41924f9f35f2c9ecfad625f58e3d6441',1,'mne::SPoC::TransformMode']]],
+  ['triggeredgedirection_15',['TriggerEdgeDirection',['../a03647.html#ac683a01abc15a2fe1a1662a6cf44ae01',1,'mne']]],
+  ['type_16',['Type',['../a05059.html#ad14bf9e514e8442e37381b1f08d48481',1,'mne::CBORValue::Type'],['../a05127.html#a23d35238a0fa6d5cc544eefe984beb2b',1,'mne::JSONValue::Type'],['../a08647.html#a6fcc5a1ee8532b91b053387dd840e9d5',1,'mne::viz::PointerEvent::Type']]]
 ];

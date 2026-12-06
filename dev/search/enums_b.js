@@ -1,8 +1,8 @@
 var searchData=
 [
-  ['level_0',['Level',['../a04796.html#a603a466753ec43535c05610a75199d32',1,'mne::Log::Level'],['../a08186.html#a603a466753ec43535c05610a75199d32',1,'Log::Level']]],
-  ['linecap_1',['LineCap',['../a03612.html#a30174489cf322930c35e985f9ec5dac0',1,'mne::viz']]],
-  ['linejoin_2',['LineJoin',['../a03612.html#a7a26c473b994ea579c1e390de60bb5cc',1,'mne::viz']]],
-  ['linestyle_3',['LineStyle',['../a03612.html#ab20608809be64d90b668f8a68fa32275',1,'mne::viz']]],
-  ['lslchannelformat_4',['LSLChannelFormat',['../a03425.html#ad2ff40066b83cb584be12a397cce010a',1,'mne']]]
+  ['level_0',['Level',['../a05199.html#a603a466753ec43535c05610a75199d32',1,'mne::Log::Level'],['../a09285.html#a603a466753ec43535c05610a75199d32',1,'Log::Level']]],
+  ['linecap_1',['LineCap',['../a03856.html#a30174489cf322930c35e985f9ec5dac0',1,'mne::viz']]],
+  ['linejoin_2',['LineJoin',['../a03856.html#a7a26c473b994ea579c1e390de60bb5cc',1,'mne::viz']]],
+  ['linestyle_3',['LineStyle',['../a03856.html#ab20608809be64d90b668f8a68fa32275',1,'mne::viz']]],
+  ['lslchannelformat_4',['LSLChannelFormat',['../a03647.html#ad2ff40066b83cb584be12a397cce010a',1,'mne']]]
 ];

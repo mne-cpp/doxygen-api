@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/acq/lsl/lsl_stream_inlet.cpp File Reference</title>
+    <title>MNE-CPP: src/libs/mne/acq/detail/control_queue.h File Reference</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -250,170 +250,55 @@ $(function() {
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_87a455bccb09a92130c26a11a880c98a.html">libs</a></li><li class="navelem"><a href="dir_de8d7b2be0853d2f0086a3319b31e7e9.html">mne</a></li><li class="navelem"><a href="dir_2f854a5406f32ee7c498289ae3ba87e9.html">acq</a></li><li class="navelem"><a href="dir_ff1913e0a815588b6f8e45a6400063d4.html">lsl</a></li>  </ul>
+<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_87a455bccb09a92130c26a11a880c98a.html">libs</a></li><li class="navelem"><a href="dir_de8d7b2be0853d2f0086a3319b31e7e9.html">mne</a></li><li class="navelem"><a href="dir_2f854a5406f32ee7c498289ae3ba87e9.html">acq</a></li><li class="navelem"><a href="dir_caed7044c42b761c28ac0a34a40ffd21.html">detail</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a>  </div>
-  <div class="headertitle"><div class="title">lsl_stream_inlet.cpp File Reference</div></div>
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#namespaces">Namespaces</a>  </div>
+  <div class="headertitle"><div class="title">control_queue.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Implements the receive path of liblsl's data protocol 1.10, its fullinfo request and its time-correction exchange.  
+<p>ControlQueue: the bounded lock-free queue that carries control events from backend threads.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="a00401_source.html">lsl_stream_inlet.h</a>&quot;</code><br />
-<code>#include &lt;<a class="el" href="a03137_source.html">mne/base/log.h</a>&gt;</code><br />
-<code>#include &quot;<a class="el" href="a00419_source.html">detail/lsl_protocol.h</a>&quot;</code><br />
-<code>#include &lt;<a class="el" href="a03128_source.html">mne/base/process.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="a03206_source.html">mne/base/string_utils.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="a00542_source.html">mne/network/tcp_socket.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="a00533_source.html">mne/network/udp_socket.h</a>&gt;</code><br />
-<code>#include &lt;algorithm&gt;</code><br />
-<code>#include &lt;array&gt;</code><br />
-<code>#include &lt;chrono&gt;</code><br />
-<code>#include &lt;cmath&gt;</code><br />
-<code>#include &lt;format&gt;</code><br />
-<code>#include &lt;span&gt;</code><br />
-<code>#include &lt;string&gt;</code><br />
-<code>#include &lt;string_view&gt;</code><br />
-<code>#include &lt;limits&gt;</code><br />
+<div class="textblock"><code>#include &lt;array&gt;</code><br />
+<code>#include &lt;atomic&gt;</code><br />
+<code>#include &lt;cstddef&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;type_traits&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Include dependency graph for lsl_stream_inlet.cpp:</div>
+Include dependency graph for control_queue.h:</div>
 <div class="dyncontent">
-<div class="center"><img src="a00411.png" border="0" usemap="#asrc_2libs_2mne_2acq_2lsl_2lsl__stream__inlet_8cpp" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2acq_2lsl_2lsl__stream__inlet_8cpp" id="asrc_2libs_2mne_2acq_2lsl_2lsl__stream__inlet_8cpp">
-<area shape="rect" title="Implements the receive path of liblsl&#39;s data protocol 1.10, its fullinfo request and its time&#45;correct..." alt="" coords="1526,5,1683,45"/>
-<area shape="rect" href="a00401.html" title="Declares LSLStreamInlet, the client side of an LSL connection that pulls multichannel sample chunks f..." alt="" coords="369,93,507,119"/>
-<area shape="poly" title=" " alt="" coords="1526,32,1099,54,815,72,526,96,521,96,521,91,526,91,814,67,1099,48,1526,27"/>
-<area shape="rect" title=" " alt="" coords="1209,240,1267,265"/>
-<area shape="poly" title=" " alt="" coords="1526,37,1457,50,1381,75,1344,92,1309,113,1277,138,1249,168,1242,181,1238,196,1237,226,1232,226,1233,195,1237,179,1245,165,1273,135,1306,109,1342,87,1379,70,1456,45,1525,32"/>
-<area shape="rect" title=" " alt="" coords="889,240,987,265"/>
-<area shape="poly" title=" " alt="" coords="1526,30,1348,38,1240,47,1129,60,1022,77,928,101,852,131,824,149,804,168,798,179,798,189,803,198,813,207,842,223,877,235,875,240,840,227,810,211,799,202,793,190,793,178,800,165,821,145,850,126,926,96,1021,72,1128,54,1239,41,1347,33,1526,25"/>
-<area shape="rect" title=" " alt="" coords="485,167,548,192"/>
-<area shape="poly" title=" " alt="" coords="1526,31,1294,36,997,48,728,67,632,80,599,88,578,96,562,108,549,123,529,155,524,152,544,119,558,104,575,91,598,83,631,75,727,62,997,42,1293,31,1526,25"/>
-<area shape="rect" href="a03137.html" title="Logging: a std::format facade with a replaceable sink, the console and file writer,..." alt="" coords="986,167,1109,192"/>
-<area shape="poly" title=" " alt="" coords="1526,32,1451,38,1363,49,1270,68,1179,96,1120,126,1073,160,1070,156,1117,122,1177,91,1268,63,1362,44,1451,32,1526,27"/>
-<area shape="rect" title=" " alt="" coords="714,240,781,265"/>
-<area shape="poly" title=" " alt="" coords="1526,31,1372,35,1183,46,1003,66,930,79,876,96,848,110,828,124,791,168,772,198,759,228,754,226,767,196,787,165,824,120,845,105,874,91,929,74,1002,61,1183,41,1371,30,1526,25"/>
-<area shape="rect" href="a00419.html" title="Wire format of the Lab Streaming Layer as liblsl 1.10+ speaks it (internal to the LSL part of mne_acq..." alt="" coords="1587,93,1737,119"/>
-<area shape="poly" title=" " alt="" coords="1621,44,1647,80,1643,84,1616,47"/>
-<area shape="rect" href="a00533.html" title="A UDP socket bound to a local port or a multicast group, for devices that send their data as datagram..." alt="" coords="1863,167,2061,192"/>
-<area shape="poly" title=" " alt="" coords="1665,43,1795,91,1868,125,1931,158,1928,162,1866,130,1793,96,1663,48"/>
-<area shape="rect" title=" " alt="" coords="1731,240,1798,265"/>
-<area shape="poly" title=" " alt="" coords="1684,43,1721,62,1738,76,1752,92,1768,125,1775,162,1775,197,1772,227,1767,226,1770,197,1769,162,1763,127,1748,95,1734,80,1718,67,1681,48"/>
-<area shape="rect" title=" " alt="" coords="1918,240,1971,265"/>
-<area shape="poly" title=" " alt="" coords="1684,28,1838,40,2021,65,2110,83,2188,105,2251,132,2275,148,2294,165,2299,179,2293,194,2269,211,2235,222,2193,229,2147,233,2055,236,1985,243,1985,243,1984,237,1984,237,2055,231,2146,227,2192,224,2233,217,2267,206,2289,190,2294,179,2289,168,2272,152,2249,137,2187,110,2108,88,2020,70,1837,46,1684,33"/>
-<area shape="rect" href="a03128.html" title="Runs external programs and describes the host, the standard C++ counterpart of QProcess,..." alt="" coords="1285,167,1437,192"/>
-<area shape="poly" title=" " alt="" coords="1576,48,1392,161,1390,157,1573,43"/>
-<area shape="rect" title=" " alt="" coords="2262,240,2318,265"/>
-<area shape="poly" title=" " alt="" coords="1684,28,1958,50,2098,68,2156,79,2199,91,2267,115,2292,134,2315,165,2320,182,2319,199,2308,229,2303,227,2314,198,2315,182,2310,168,2289,138,2265,120,2197,96,2154,84,2098,74,1958,56,1683,34"/>
-<area shape="rect" href="a03206.html" title="Text and path helpers in standard C++ for the QString calls the libraries use most." alt="" coords="1461,167,1636,192"/>
-<area shape="poly" title=" " alt="" coords="1598,47,1578,94,1558,154,1553,152,1573,92,1593,45"/>
-<area shape="rect" href="a00542.html" title="A blocking TCP client connection with timeouts, for devices and servers that send their data over TCP..." alt="" coords="2085,167,2279,192"/>
-<area shape="poly" title=" " alt="" coords="1677,43,2126,160,2124,166,1675,48"/>
-<area shape="rect" title=" " alt="" coords="2506,93,2591,119"/>
-<area shape="poly" title=" " alt="" coords="1684,27,2033,47,2259,66,2488,91,2493,91,2492,97,2487,96,2259,71,2032,52,1683,32"/>
-<area shape="rect" title=" " alt="" coords="2615,93,2674,119"/>
-<area shape="poly" title=" " alt="" coords="1684,24,1849,27,2075,36,2335,56,2470,72,2602,91,2601,96,2469,77,2335,62,2075,41,1849,32,1684,29"/>
-<area shape="rect" href="a00341.html" title="Export macro of mne_acq — Headless acquisition: sources, streams, zero&#45;copy readers and native sample..." alt="" coords="573,240,689,265"/>
-<area shape="poly" title=" " alt="" coords="442,118,453,154,462,173,476,190,495,205,516,218,561,235,559,240,514,222,492,210,472,194,458,176,448,155,437,120"/>
-<area shape="rect" href="a00434.html" title="StreamError: catalogued error codes of the acquisition API, and StreamExpected, a value&#45;or&#45;error resu..." alt="" coords="280,167,409,192"/>
-<area shape="poly" title=" " alt="" coords="425,121,372,160,369,156,421,117"/>
-<area shape="rect" title=" " alt="" coords="471,240,549,265"/>
-<area shape="poly" title=" " alt="" coords="369,119,323,130,284,146,271,155,263,165,263,177,269,190,338,208,458,237,457,242,337,214,266,194,257,178,258,164,267,151,282,141,322,125,368,114"/>
-<area shape="rect" title=" " alt="" coords="5,240,97,265"/>
-<area shape="poly" title=" " alt="" coords="401,121,256,169,90,237,88,232,254,164,399,116"/>
-<area shape="rect" href="a00407.html" title="Declares LSLStreamInfo, the LSL metadata descriptor that identifies and routes a stream on the networ..." alt="" coords="827,167,961,192"/>
-<area shape="poly" title=" " alt="" coords="508,116,813,163,813,168,507,121"/>
-<area shape="rect" title=" " alt="" coords="1011,240,1073,265"/>
-<area shape="poly" title=" " alt="" coords="489,116,997,237,996,242,487,121"/>
-<area shape="poly" title=" " alt="" coords="452,117,496,156,492,159,449,121"/>
-<area shape="rect" title=" " alt="" coords="1823,240,1893,265"/>
-<area shape="poly" title=" " alt="" coords="508,105,749,108,1080,117,1409,135,1546,148,1649,164,1699,178,1747,196,1826,231,1824,236,1745,200,1697,183,1648,169,1545,153,1409,140,1080,122,749,113,508,110"/>
-<area shape="poly" title=" " alt="" coords="391,189,572,234,571,239,390,195"/>
-<area shape="rect" href="a03134.html" title="MNE_NONBLOCKING marks a function that runs on a real&#45;time thread; the effect&#45;analysis policy." alt="" coords="290,240,447,265"/>
-<area shape="poly" title=" " alt="" coords="351,191,363,226,358,228,346,193"/>
-<area shape="rect" title=" " alt="" coords="122,240,191,265"/>
-<area shape="poly" title=" " alt="" coords="315,195,201,237,199,232,314,190"/>
-<area shape="rect" title=" " alt="" coords="1641,240,1707,265"/>
-<area shape="poly" title=" " alt="" coords="410,184,474,189,649,198,797,201,1050,199,1173,199,1304,204,1453,216,1628,238,1627,243,1452,221,1304,209,1172,204,1050,204,797,206,648,203,474,195,410,190"/>
-<area shape="poly" title=" " alt="" coords="372,190,472,232,469,237,370,194"/>
-<area shape="rect" title=" " alt="" coords="216,240,265,265"/>
-<area shape="poly" title=" " alt="" coords="329,194,271,234,268,230,326,190"/>
-<area shape="poly" title=" " alt="" coords="410,184,474,189,676,200,834,203,993,211,1086,221,1195,238,1195,243,1085,227,992,216,834,208,675,205,474,195,410,189"/>
-<area shape="poly" title=" " alt="" coords="410,184,614,204,876,237,875,242,613,209,409,189"/>
-<area shape="poly" title=" " alt="" coords="298,195,111,240,110,234,297,189"/>
-<area shape="rect" title=" " alt="" coords="805,240,865,265"/>
-<area shape="poly" title=" " alt="" coords="410,184,579,203,792,238,791,243,578,209,409,189"/>
-<area shape="poly" title=" " alt="" coords="852,195,688,239,686,234,851,189"/>
-<area shape="poly" title=" " alt="" coords="960,189,1196,237,1195,242,959,195"/>
-<area shape="poly" title=" " alt="" coords="904,191,926,227,921,230,899,194"/>
-<area shape="poly" title=" " alt="" coords="919,190,1007,232,1004,236,917,194"/>
-<area shape="poly" title=" " alt="" coords="986,193,974,195,771,216,680,226,563,243,562,238,679,221,770,211,974,189,985,188"/>
-<area shape="poly" title=" " alt="" coords="1079,190,1196,233,1194,238,1077,195"/>
-<area shape="poly" title=" " alt="" coords="1031,194,969,235,966,230,1028,190"/>
-<area shape="poly" title=" " alt="" coords="1014,195,879,240,877,234,1012,189"/>
-<area shape="poly" title=" " alt="" coords="1049,193,1047,227,1041,226,1044,192"/>
-<area shape="rect" href="a03170.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="1406,240,1518,265"/>
-<area shape="poly" title=" " alt="" coords="1109,189,1393,237,1392,242,1109,194"/>
-<area shape="rect" title=" " alt="" coords="1291,240,1382,265"/>
-<area shape="poly" title=" " alt="" coords="1094,189,1279,234,1277,240,1093,195"/>
-<area shape="poly" title=" " alt="" coords="999,195,795,243,794,243,793,238,793,237,998,189"/>
-<area shape="rect" title=" " alt="" coords="1097,240,1184,265"/>
-<area shape="poly" title=" " alt="" coords="1064,190,1116,229,1113,234,1061,194"/>
-<area shape="poly" title=" " alt="" coords="1587,111,1408,117,1181,127,961,144,871,156,803,169,763,183,725,200,662,235,659,230,722,195,761,178,801,164,870,150,961,139,1181,122,1408,111,1586,106"/>
-<area shape="poly" title=" " alt="" coords="1666,119,1675,226,1669,227,1660,119"/>
-<area shape="poly" title=" " alt="" coords="1587,113,1502,119,1411,129,1328,145,1297,156,1274,169,1263,181,1254,196,1244,228,1239,226,1249,194,1258,178,1271,165,1295,151,1327,140,1410,124,1502,113,1586,107"/>
-<area shape="poly" title=" " alt="" coords="1587,110,1390,111,1146,118,1030,126,930,136,856,151,832,159,817,169,811,178,811,187,815,196,824,204,851,220,884,233,882,238,849,225,821,209,811,199,806,188,806,177,813,165,829,154,855,145,930,131,1030,120,1146,113,1390,106,1587,104"/>
-<area shape="poly" title=" " alt="" coords="1587,115,1321,136,975,169,975,164,1321,130,1586,110"/>
-<area shape="poly" title=" " alt="" coords="1587,115,1429,133,1338,148,1248,169,1155,202,1078,236,1076,231,1153,197,1247,164,1337,143,1428,128,1586,110"/>
-<area shape="poly" title=" " alt="" coords="1679,117,1745,165,1833,229,1830,234,1742,169,1676,121"/>
-<area shape="poly" title=" " alt="" coords="1711,116,1901,161,1900,166,1710,121"/>
-<area shape="rect" title=" " alt="" coords="2155,240,2238,265"/>
-<area shape="poly" title=" " alt="" coords="1738,106,1886,111,2061,122,2212,139,2264,150,2293,165,2300,175,2300,186,2289,206,2267,223,2241,237,2238,232,2264,218,2285,202,2295,185,2295,177,2290,169,2263,155,2211,144,2060,127,1886,117,1737,112"/>
-<area shape="rect" title=" " alt="" coords="2343,240,2451,265"/>
-<area shape="poly" title=" " alt="" coords="1738,105,1876,109,2044,118,2202,135,2266,148,2314,164,2335,177,2354,193,2383,226,2379,230,2350,197,2332,181,2312,169,2265,153,2201,140,2043,123,1876,114,1738,110"/>
-<area shape="poly" title=" " alt="" coords="1916,195,1721,242,1720,237,1914,189"/>
-<area shape="poly" title=" " alt="" coords="1863,186,1603,202,1444,219,1281,243,1281,237,1443,214,1603,197,1863,181"/>
-<area shape="poly" title=" " alt="" coords="1947,194,1888,234,1885,230,1944,190"/>
-<area shape="rect" href="a00524.html" title="Export macro of mne_network — Byte transports to devices and servers in standard C++: TCP connections..." alt="" coords="1996,240,2131,265"/>
-<area shape="poly" title=" " alt="" coords="1980,190,2037,230,2034,234,1977,194"/>
-<area shape="poly" title=" " alt="" coords="1931,195,1811,238,1809,233,1929,190"/>
-<area shape="poly" title=" " alt="" coords="2000,189,2146,233,2145,239,1999,195"/>
-<area shape="poly" title=" " alt="" coords="1962,193,1953,228,1948,226,1957,192"/>
-<area shape="poly" title=" " alt="" coords="2034,189,2330,237,2329,243,2033,195"/>
-<area shape="poly" title=" " alt="" coords="1415,189,1628,237,1627,242,1414,195"/>
-<area shape="poly" title=" " alt="" coords="1342,194,1271,235,1268,231,1340,190"/>
-<area shape="poly" title=" " alt="" coords="1289,195,1001,243,1000,237,1289,189"/>
-<area shape="poly" title=" " alt="" coords="1285,189,1104,208,993,224,879,243,878,238,992,218,1103,203,1284,184"/>
-<area shape="poly" title=" " alt="" coords="1305,195,1088,242,1086,237,1304,189"/>
-<area shape="poly" title=" " alt="" coords="1378,190,1436,230,1433,234,1375,194"/>
-<area shape="poly" title=" " alt="" coords="1359,193,1347,228,1342,226,1354,191"/>
-<area shape="poly" title=" " alt="" coords="1326,195,1190,238,1188,233,1325,189"/>
-<area shape="poly" title=" " alt="" coords="1437,189,1565,209,1718,237,1717,242,1564,214,1437,194"/>
-<area shape="poly" title=" " alt="" coords="1437,188,1450,189,1577,201,1676,207,1777,217,1905,238,1904,243,1776,222,1676,213,1576,206,1450,195,1436,193"/>
-<area shape="poly" title=" " alt="" coords="1437,188,1450,189,1571,198,1673,202,1849,204,2025,210,2128,220,2249,238,2248,243,2127,225,2024,215,1849,209,1673,208,1570,204,1450,195,1437,193"/>
-<area shape="rect" title=" " alt="" coords="1542,240,1617,265"/>
-<area shape="poly" title=" " alt="" coords="1397,189,1532,233,1530,238,1395,195"/>
-<area shape="poly" title=" " alt="" coords="1494,195,1281,242,1280,237,1493,189"/>
-<area shape="poly" title=" " alt="" coords="1461,193,1449,195,1227,216,1001,243,1000,237,1226,211,1448,189,1461,188"/>
-<area shape="poly" title=" " alt="" coords="1461,193,1267,217,1087,243,1087,238,1266,211,1461,188"/>
-<area shape="poly" title=" " alt="" coords="1600,189,1810,237,1809,242,1599,195"/>
-<area shape="poly" title=" " alt="" coords="1536,194,1488,233,1485,229,1533,190"/>
-<area shape="poly" title=" " alt="" coords="1515,195,1385,238,1383,233,1514,189"/>
-<area shape="poly" title=" " alt="" coords="1584,189,1719,234,1717,239,1583,195"/>
-<area shape="poly" title=" " alt="" coords="1636,189,1759,209,1905,237,1904,243,1758,214,1635,195"/>
-<area shape="poly" title=" " alt="" coords="1556,191,1571,227,1567,229,1551,193"/>
-<area shape="poly" title=" " alt="" coords="2085,194,1895,218,1721,243,1721,237,1894,212,2085,189"/>
-<area shape="poly" title=" " alt="" coords="2085,194,2073,195,1852,206,1678,208,1503,215,1402,226,1282,243,1281,238,1401,220,1503,210,1677,203,1851,201,2072,189,2085,188"/>
-<area shape="poly" title=" " alt="" coords="2128,195,1907,243,1906,237,2127,189"/>
-<area shape="poly" title=" " alt="" coords="2164,194,2096,235,2093,230,2162,190"/>
-<area shape="poly" title=" " alt="" coords="2099,195,1964,215,1812,243,1811,243,1810,237,1811,237,1963,210,2098,189"/>
-<area shape="poly" title=" " alt="" coords="2187,192,2194,226,2189,227,2182,193"/>
-<area shape="poly" title=" " alt="" coords="2145,195,1985,242,1984,237,2143,189"/>
-<area shape="poly" title=" " alt="" coords="2217,189,2350,233,2348,238,2216,195"/>
+<div class="center"><img src="a00411.png" border="0" usemap="#asrc_2libs_2mne_2acq_2detail_2control__queue_8h" loading="lazy" alt=""/></div>
+<map name="asrc_2libs_2mne_2acq_2detail_2control__queue_8h" id="asrc_2libs_2mne_2acq_2detail_2control__queue_8h">
+<area shape="rect" title="ControlQueue: the bounded lock&#45;free queue that carries control events from backend threads." alt="" coords="127,5,297,45"/>
+<area shape="rect" title=" " alt="" coords="5,93,61,119"/>
+<area shape="poly" title=" " alt="" coords="170,48,73,90,71,85,168,43"/>
+<area shape="rect" title=" " alt="" coords="85,93,152,119"/>
+<area shape="poly" title=" " alt="" coords="191,48,145,86,142,82,188,44"/>
+<area shape="rect" title=" " alt="" coords="177,93,247,119"/>
+<area shape="poly" title=" " alt="" coords="215,46,215,79,209,79,209,46"/>
+<area shape="rect" title=" " alt="" coords="272,93,339,119"/>
+<area shape="poly" title=" " alt="" coords="236,44,282,82,279,86,233,48"/>
+<area shape="rect" title=" " alt="" coords="363,93,455,119"/>
+<area shape="poly" title=" " alt="" coords="260,43,368,86,366,91,258,48"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+This graph shows which files directly or indirectly include this file:</div>
+<div class="dyncontent">
+<div class="center"><img src="a00412.png" border="0" usemap="#asrc_2libs_2mne_2acq_2detail_2control__queue_8hdep" loading="lazy" alt=""/></div>
+<map name="asrc_2libs_2mne_2acq_2detail_2control__queue_8hdep" id="asrc_2libs_2mne_2acq_2detail_2control__queue_8hdep">
+<area shape="rect" title="ControlQueue: the bounded lock&#45;free queue that carries control events from backend threads." alt="" coords="129,5,298,45"/>
+<area shape="rect" href="a00422.html" title="Private state of DeviceBackend, shared with AcquisitionDevice." alt="" coords="124,93,303,133"/>
+<area shape="poly" title=" " alt="" coords="216,59,216,93,211,93,211,59"/>
+<area shape="rect" href="a00362.html" title="AcquisitionDevice definitions: the life cycle of an opened source around its backend." alt="" coords="5,181,208,221"/>
+<area shape="poly" title=" " alt="" coords="181,144,132,183,129,179,177,140"/>
+<area shape="rect" href="a00365.html" title="DeviceBackend definitions: stream creation while opening and fatal&#45;error reporting." alt="" coords="233,181,407,221"/>
+<area shape="poly" title=" " alt="" coords="249,140,298,179,295,183,246,144"/>
 </map>
 </div>
 </div>
@@ -421,17 +306,23 @@ Include dependency graph for lsl_stream_inlet.cpp:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:mne_3A_3AStreamInletPrivate" id="r_mne_3A_3AStreamInletPrivate"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="a04400.html">mne::StreamInletPrivate</a></td></tr>
+<tr class="memitem:mne_3A_3Adetail_3A_3AControlQueue_3C_20T_2C_20Capacity_20_3E" id="r_mne_3A_3Adetail_3A_3AControlQueue_3C_20T_2C_20Capacity_20_3E"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="a04023.html">mne::detail::ControlQueue&lt; T, Capacity &gt;</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:mne" id="r_mne"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="a03647.html">mne</a></td></tr>
+<tr class="memdesc:a03647"><td class="mdescLeft">&#160;</td><td class="mdescRight">MNE-CPP: reading, processing, source estimation and acquisition of MEG/EEG data in standard C++. <br /></td></tr>
+<tr class="memitem:mne_3A_3Adetail" id="r_mne_3A_3Adetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="a03651.html">mne::detail</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Implements the receive path of liblsl's data protocol 1.10, its fullinfo request and its time-correction exchange. </p>
+<div class="textblock"><p>ControlQueue: the bounded lock-free queue that carries control events from backend threads. </p>
 <p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2026 MNE-CPP Authors</p>
 <dl class="section author"><dt>Author</dt><dd>Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a> </dd></dl>
-<dl class="section since"><dt>Since</dt><dd>2.0.0 </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>March 2026 </dd></dl>
-<p>open_stream() sends the stream-feed request, checks the response headers and the two test-pattern samples, and keeps the bytes that follow. Pulls decode every complete sample in the buffer; a sample whose timestamp was not transmitted gets the previous one plus 1 / nominal rate, as liblsl does. </p>
+<dl class="section since"><dt>Since</dt><dd>3.0.0 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>November 2026 </dd></dl>
+<p>Any number of backend threads (the acquisition thread among them) push and the device's users pop, without locks or allocation (Dmitry Vyukov's bounded multi-producer multi-consumer queue). A full queue drops the new event and counts it, so a consumer that stops polling never stalls acquisition. </p>
 
-<p class="definition">Definition in file <a class="el" href="a00410_source.html">lsl_stream_inlet.cpp</a>.</p>
+<p class="definition">Definition in file <a class="el" href="a00410_source.html">control_queue.h</a>.</p>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

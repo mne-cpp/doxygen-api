@@ -1,12 +1,13 @@
 var searchData=
 [
-  ['easing_0',['Easing',['../a08008.html#a39b2668c57d35bf19bda9037d8877251',1,'mne::viz::ViewAnimator']]],
-  ['edgedirection_1',['EdgeDirection',['../a03425.html#a378868b034e6fc78dccfb792e8707f8b',1,'mne']]],
-  ['edgeset_2',['EdgeSet',['../a03425.html#aea71bc585c233441f659554c599734f6',1,'mne']]],
-  ['eegochanneltype_3',['EegoChannelType',['../a03429.html#a2cd19ec92361159b182b6f31b690aaad',1,'mne::detail']]],
-  ['engineerrorcode_4',['EngineErrorCode',['../a03425.html#aaa86e33d106720c834efcf3d97a6fa02',1,'mne']]],
-  ['errorcode_5',['ErrorCode',['../a03425.html#aa655a189d0c15115d4f48b3f664b864d',1,'mne::ErrorCode'],['../a01469.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h'],['../a00983.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h'],['../a01184.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h'],['../a03293.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h'],['../a03323.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h'],['../a03332.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h'],['../a03275.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h'],['../a03329.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h']]],
-  ['evokedsetitemrole_6',['EvokedSetItemRole',['../a03628.html#a096d3dac0e6fbc9a050fdb3d07f8fd30',1,'mne::viz::qt::EvokedSetModelRoles']]],
-  ['executioneventkind_7',['ExecutionEventKind',['../a03425.html#afd9e3f3c97d340f6d75cca4a0a0fe267',1,'mne']]],
-  ['executionmode_8',['ExecutionMode',['../a03425.html#a72906f741a2af919947c660bd2fce106',1,'mne']]]
+  ['easing_0',['Easing',['../a08799.html#a39b2668c57d35bf19bda9037d8877251',1,'mne::viz::ViewAnimator']]],
+  ['edgedirection_1',['EdgeDirection',['../a03647.html#a378868b034e6fc78dccfb792e8707f8b',1,'mne']]],
+  ['edgeset_2',['EdgeSet',['../a03647.html#aea71bc585c233441f659554c599734f6',1,'mne']]],
+  ['eegochanneltype_3',['EegoChannelType',['../a03651.html#a2cd19ec92361159b182b6f31b690aaad',1,'mne::detail']]],
+  ['elevation_4',['Elevation',['../a08079.html#a9b0016bce3c92c5c47993932fb4f219d',1,'mne::viz::Theme']]],
+  ['engineerrorcode_5',['EngineErrorCode',['../a03647.html#aaa86e33d106720c834efcf3d97a6fa02',1,'mne']]],
+  ['errorcode_6',['ErrorCode',['../a03647.html#aa655a189d0c15115d4f48b3f664b864d',1,'mne::ErrorCode'],['../a01601.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h'],['../a01112.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h'],['../a01316.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h'],['../a03509.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h'],['../a03539.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h'],['../a03548.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h'],['../a03491.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h'],['../a03545.html#aa655a189d0c15115d4f48b3f664b864d',1,'ErrorCode:&#160;error.h']]],
+  ['evokedsetitemrole_7',['EvokedSetItemRole',['../a03872.html#a096d3dac0e6fbc9a050fdb3d07f8fd30',1,'mne::viz::qt::EvokedSetModelRoles']]],
+  ['executioneventkind_8',['ExecutionEventKind',['../a03647.html#afd9e3f3c97d340f6d75cca4a0a0fe267',1,'mne']]],
+  ['executionmode_9',['ExecutionMode',['../a03647.html#a72906f741a2af919947c660bd2fce106',1,'mne']]]
 ];
