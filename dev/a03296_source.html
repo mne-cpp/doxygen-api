@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/dsp/filter/fir_stream_filter.h Source File</title>
+    <title>MNE-CPP: src/libs/mne/base/circular_buffer.h Source File</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -243,135 +243,156 @@ $(function() {
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_87a455bccb09a92130c26a11a880c98a.html">libs</a></li><li class="navelem"><a href="dir_de8d7b2be0853d2f0086a3319b31e7e9.html">mne</a></li><li class="navelem"><a href="dir_b79f7367980074b5febc9da517d2cbd5.html">dsp</a></li><li class="navelem"><a href="dir_b7547552d4d6e63ff739dff9d25ea194.html">filter</a></li>  </ul>
+<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_87a455bccb09a92130c26a11a880c98a.html">libs</a></li><li class="navelem"><a href="dir_de8d7b2be0853d2f0086a3319b31e7e9.html">mne</a></li><li class="navelem"><a href="dir_4039f95f1aad2278a1f5e4f9b3a5dde2.html">base</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
-  <div class="headertitle"><div class="title">fir_stream_filter.h</div></div>
+  <div class="headertitle"><div class="title">circular_buffer.h</div></div>
 </div><!--header-->
 <div class="contents">
 <a href="a03296.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#ifndef DSP_FIR_STREAM_FILTER_H</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#define DSP_FIR_STREAM_FILTER_H</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#ifndef BASE_CIRCULAR_BUFFER_H</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#define BASE_CIRCULAR_BUFFER_H</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">// STL INCLUDES</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">//=============================================================================================================</span></div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="comment">// INCLUDES</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#include &lt;<a class="code" href="a03341.html">mne/base/realtime.h</a>&gt;</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#include &lt;<a class="code" href="a03239.html">mne/dsp/dsp_global.h</a>&gt;</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">// EIGEN INCLUDES</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;chrono&gt;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &lt;condition_variable&gt;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#include &lt;mutex&gt;</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#include &lt;span&gt;</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#include &lt;type_traits&gt;</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#include &lt;Eigen/Core&gt;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">// DEFINE NAMESPACE mne</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">//=============================================================================================================</span></div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment">// STL INCLUDES</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment">// DEFINE NAMESPACE mne</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keyword">namespace </span><a class="code hl_namespace" href="a03647.html">mne</a></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>{</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno"><a class="line" href="a03647.html#aa14356f680194f9f5d61c7a1337cec9c">   69</a></span><a class="code hl_define" href="a03239.html#abb361459cf37ec31dad972356041a014">DSPSHARED_EXPORT</a> Eigen::RowVectorXd <a class="code hl_function" href="a03647.html#aa14356f680194f9f5d61c7a1337cec9c">minimum_phase_fir</a>(<span class="keyword">const</span> Eigen::RowVectorXd&amp; coefficients, Eigen::Index n_fft = 0);</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="a03647.html#adc2c3d4e54b9da577574a9951c1efb6e">   86</a></span><a class="code hl_define" href="a03239.html#abb361459cf37ec31dad972356041a014">DSPSHARED_EXPORT</a> Eigen::MatrixXd <a class="code hl_function" href="a03647.html#adc2c3d4e54b9da577574a9951c1efb6e">fir_filter_causal</a>(<span class="keyword">const</span> Eigen::MatrixXd&amp; data, <span class="keyword">const</span> Eigen::RowVectorXd&amp; coefficients);</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="comment">//=============================================================================================================</span></div>
-<div class="foldopen" id="foldopen00102" data-start="{" data-end="};">
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="a05623.html">  102</a></span><span class="keyword">class </span><a class="code hl_define" href="a03239.html#abb361459cf37ec31dad972356041a014">DSPSHARED_EXPORT</a> <a class="code hl_function" href="a05623.html#af8b12b341df5d89987f76b08e9dbdfde">FIRStreamFilter</a></div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>{</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="keyword">public</span>:</div>
-<div class="foldopen" id="foldopen00106" data-start="{" data-end="};">
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="a05623.html#a8be8331d36f7c61441a5466d349acd61">  106</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="a05623.html#a8be8331d36f7c61441a5466d349acd61">Method</a></div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    {</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="a05623.html#a8be8331d36f7c61441a5466d349acd61a06b9281e396db002010bde1de57262eb">  108</a></span>        Auto,      </div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="a05623.html#a8be8331d36f7c61441a5466d349acd61afd1dd0c603be8170f9eae0be9f2f6afb">  109</a></span>        Direct,    </div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="a05623.html#a8be8331d36f7c61441a5466d349acd61ac87331f603592454c1260ca31c9ca9da">  110</a></span>        OverlapAdd </div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    };</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keyword">namespace </span><a class="code hl_namespace" href="a03611.html">mne</a></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>{</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keyword">template</span>&lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="foldopen" id="foldopen00047" data-start="{" data-end="};">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="a05028.html">   47</a></span><span class="keyword">class </span><a class="code hl_function" href="a05028.html#a956813b556929f4c92e0ff32251bfd09">CircularBuffer</a></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>{</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="}">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="a05028.html#a956813b556929f4c92e0ff32251bfd09">   55</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="a05028.html#a956813b556929f4c92e0ff32251bfd09">CircularBuffer</a>(std::size_t <a class="code hl_function" href="a05028.html#aea0756903cee6fa19c30e00012e793a5">capacity</a>, std::chrono::milliseconds timeout = std::chrono::seconds(1))</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    : m_slots(<a class="code hl_function" href="a05028.html#aea0756903cee6fa19c30e00012e793a5">capacity</a>)</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    , m_timeout(timeout)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    }</div>
 </div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span></div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="a05623.html#aa5c5c3203fd7f3cec85fbfcd8ad84be4">  114</a></span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> Eigen::Index <a class="code hl_variable" href="a05623.html#aa5c5c3203fd7f3cec85fbfcd8ad84be4">kDirectTaps</a> = 64;</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span></div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="a05623.html#af8b12b341df5d89987f76b08e9dbdfde">  117</a></span>    <a class="code hl_function" href="a05623.html#af8b12b341df5d89987f76b08e9dbdfde">FIRStreamFilter</a>();</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="comment">//=========================================================================================================</span></div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="a05623.html#a20a5afcf009a8b886287018aa44efa85">  129</a></span>    <a class="code hl_function" href="a05623.html#a20a5afcf009a8b886287018aa44efa85">FIRStreamFilter</a>(<span class="keyword">const</span> Eigen::RowVectorXd&amp; <a class="code hl_function" href="a05623.html#a0936ffe8db89409f923c91465ec4b47c">coefficients</a>, <span class="keywordtype">int</span> <a class="code hl_function" href="a05623.html#adb5c9ef1a45737a70a7adf0a66f0b2a5">channels</a>, Eigen::Index <a class="code hl_function" href="a05623.html#abd24573274267fdf0054dcd6a063680a">max_samples</a>, <a class="code hl_enumeration" href="a05623.html#a8be8331d36f7c61441a5466d349acd61">Method</a> <a class="code hl_function" href="a05623.html#a401e4a957daeb937891c6ec10c31d0df">method</a> = <a class="code hl_enumvalue" href="a05623.html#a8be8331d36f7c61441a5466d349acd61a06b9281e396db002010bde1de57262eb">Method::Auto</a>);</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="a05623.html#a9396c0c18323d44b1f98c24f9cea440a">  131</a></span>    <a class="code hl_function" href="a05623.html#a9396c0c18323d44b1f98c24f9cea440a">~FIRStreamFilter</a>();</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="a05623.html#a2822ef7bcc66ee072b285d120b0e401c">  132</a></span>    <a class="code hl_function" href="a05623.html#a2822ef7bcc66ee072b285d120b0e401c">FIRStreamFilter</a>(<a class="code hl_function" href="a05623.html#af8b12b341df5d89987f76b08e9dbdfde">FIRStreamFilter</a>&amp;&amp; other) <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="a05623.html#ae01320269a9c6b096b4202ce90d024d1">  133</a></span>    <a class="code hl_function" href="a05623.html#af8b12b341df5d89987f76b08e9dbdfde">FIRStreamFilter</a>&amp; <a class="code hl_function" href="a05623.html#ae01320269a9c6b096b4202ce90d024d1">operator=</a>(<a class="code hl_function" href="a05623.html#af8b12b341df5d89987f76b08e9dbdfde">FIRStreamFilter</a>&amp;&amp; other) <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="a05623.html#a268710b4f9f46393d982b9616668e23b">  134</a></span>    <a class="code hl_function" href="a05623.html#a268710b4f9f46393d982b9616668e23b">FIRStreamFilter</a>(<span class="keyword">const</span> <a class="code hl_function" href="a05623.html#af8b12b341df5d89987f76b08e9dbdfde">FIRStreamFilter</a>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="a05623.html#a5135393895faf20f520e1afc053f1ded">  135</a></span>    <a class="code hl_function" href="a05623.html#af8b12b341df5d89987f76b08e9dbdfde">FIRStreamFilter</a>&amp; <a class="code hl_function" href="a05623.html#a5135393895faf20f520e1afc053f1ded">operator=</a>(<span class="keyword">const</span> <a class="code hl_function" href="a05623.html#af8b12b341df5d89987f76b08e9dbdfde">FIRStreamFilter</a>&amp;) = <span class="keyword">delete</span>;</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="comment">//=========================================================================================================</span></div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="a05623.html#afa0eac945eb6c540a7d03909474d33e3">process</a>(Eigen::Ref&lt;Eigen::MatrixXd&gt; block) <span class="keyword">noexcept</span> <a class="code hl_define" href="a03341.html#a3c0c4e59e2d54f8750e734cb10d1bd69">MNE_NONBLOCKING</a>;</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span></div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05623.html#a971e87263875fd1bf92b52d6e80445ff">reset</a>() noexcept <a class="code hl_define" href="a03341.html#a3c0c4e59e2d54f8750e734cb10d1bd69">MNE_NONBLOCKING</a>;</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span></div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    [[nodiscard]] <span class="keywordtype">int</span> <a class="code hl_function" href="a05623.html#adb5c9ef1a45737a70a7adf0a66f0b2a5">channels</a>() const noexcept;</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span></div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    [[nodiscard]] Eigen::Index <a class="code hl_function" href="a05623.html#abd24573274267fdf0054dcd6a063680a">max_samples</a>() const noexcept;</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span></div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    [[nodiscard]] <a class="code hl_enumeration" href="a05623.html#a8be8331d36f7c61441a5466d349acd61">Method</a> <a class="code hl_function" href="a05623.html#a401e4a957daeb937891c6ec10c31d0df">method</a>() const noexcept;</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span></div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    [[nodiscard]] const Eigen::RowVectorXd&amp; <a class="code hl_function" href="a05623.html#a0936ffe8db89409f923c91465ec4b47c">coefficients</a>() const noexcept;</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>private:</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    struct <a class="code hl_struct" href="a05619.html">Spectrum</a>;</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span></div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <span class="keywordtype">void</span> process_direct(Eigen::Ref&lt;Eigen::MatrixXd&gt; block) noexcept <a class="code hl_define" href="a03341.html#a3c0c4e59e2d54f8750e734cb10d1bd69">MNE_NONBLOCKING</a>;</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span></div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="keywordtype">void</span> process_overlap_add(Eigen::Ref&lt;Eigen::MatrixXd&gt; block) noexcept <a class="code hl_define" href="a03341.html#a3c0c4e59e2d54f8750e734cb10d1bd69">MNE_NONBLOCKING</a>;</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    Eigen::RowVectorXd m_coefficients;    </div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    Eigen::RowVectorXd m_reversed;        </div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    Eigen::MatrixXd m_history;            </div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    Eigen::RowVectorXd m_line;            </div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    Eigen::Index m_maxSamples = 0;        </div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <a class="code hl_enumeration" href="a05623.html#a8be8331d36f7c61441a5466d349acd61">Method</a> m_method = <a class="code hl_enumeration" href="a05623.html#a8be8331d36f7c61441a5466d349acd61">Method</a>::Direct;     </div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    std::unique_ptr&lt;<a class="code hl_struct" href="a05619.html">Spectrum</a>&gt; m_spectrum; </div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>};</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="a05028.html#a74ee19b2c873b8a54ed9512ec4296b29">   61</a></span>    <a class="code hl_function" href="a05028.html#a74ee19b2c873b8a54ed9512ec4296b29">CircularBuffer</a>(<span class="keyword">const</span> <a class="code hl_function" href="a05028.html#a956813b556929f4c92e0ff32251bfd09">CircularBuffer</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="a05028.html#a97d12aa42f721722c3927c29f9caff37">   62</a></span>    <a class="code hl_function" href="a05028.html#a956813b556929f4c92e0ff32251bfd09">CircularBuffer</a>&amp; <a class="code hl_function" href="a05028.html#a97d12aa42f721722c3927c29f9caff37">operator=</a>(<span class="keyword">const</span> <a class="code hl_function" href="a05028.html#a956813b556929f4c92e0ff32251bfd09">CircularBuffer</a>&amp;) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keyword">template</span>&lt;<span class="keyword">class</span> U&gt;</div>
+<div class="foldopen" id="foldopen00073" data-start="{" data-end="}">
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="a05028.html#a75857ffeb9eaaa9288a96388ab394c59">   73</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="a05028.html#a75857ffeb9eaaa9288a96388ab394c59">push</a>(U&amp;&amp; element)</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        <span class="keyword">requires</span> std::is_constructible_v&lt;T, U&amp;&amp;&gt;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    {</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        std::unique_lock lock(m_mutex);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordflow">if</span> (!m_notFull.wait_for(lock, m_timeout, [<span class="keyword">this</span>] { return m_size &lt; m_slots.size(); })) {</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        }</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        m_slots[(m_head + m_size) % m_slots.size()] = std::forward&lt;U&gt;(element);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        ++m_size;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        m_notEmpty.notify_one();</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    }</div>
 </div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span> </div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>} <span class="comment">// namespace mne</span></div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span> </div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span><span class="preprocessor">#endif </span><span class="comment">// DSP_FIR_STREAM_FILTER_H</span></div>
-<div class="ttc" id="aa03239_html"><div class="ttname"><a href="a03239.html">dsp_global.h</a></div><div class="ttdoc">Export macro of mne_dsp — Digital signal processing (filtering, spectrograms, real-time averaging,...</div></div>
-<div class="ttc" id="aa03239_html_abb361459cf37ec31dad972356041a014"><div class="ttname"><a href="a03239.html#abb361459cf37ec31dad972356041a014">DSPSHARED_EXPORT</a></div><div class="ttdeci">#define DSPSHARED_EXPORT</div><div class="ttdef"><b>Definition</b> <a href="a03239_source.html#l00032">dsp_global.h:32</a></div></div>
-<div class="ttc" id="aa03341_html"><div class="ttname"><a href="a03341.html">realtime.h</a></div><div class="ttdoc">MNE_NONBLOCKING marks a function that runs on a real-time thread; the effect-analysis policy.</div></div>
-<div class="ttc" id="aa03341_html_a3c0c4e59e2d54f8750e734cb10d1bd69"><div class="ttname"><a href="a03341.html#a3c0c4e59e2d54f8750e734cb10d1bd69">MNE_NONBLOCKING</a></div><div class="ttdeci">#define MNE_NONBLOCKING</div><div class="ttdef"><b>Definition</b> <a href="a03341_source.html#l00055">realtime.h:55</a></div></div>
-<div class="ttc" id="aa03647_html"><div class="ttname"><a href="a03647.html">mne</a></div><div class="ttdoc">MNE-CPP: reading, processing, source estimation and acquisition of MEG/EEG data in standard C++.</div><div class="ttdef"><b>Definition</b> <a href="a00380_source.html#l00047">acq_global.h:48</a></div></div>
-<div class="ttc" id="aa03647_html_aa14356f680194f9f5d61c7a1337cec9c"><div class="ttname"><a href="a03647.html#aa14356f680194f9f5d61c7a1337cec9c">mne::minimum_phase_fir</a></div><div class="ttdeci">DSPSHARED_EXPORT Eigen::RowVectorXd minimum_phase_fir(const Eigen::RowVectorXd &amp;coefficients, Eigen::Index n_fft=0)</div></div>
-<div class="ttc" id="aa03647_html_adc2c3d4e54b9da577574a9951c1efb6e"><div class="ttname"><a href="a03647.html#adc2c3d4e54b9da577574a9951c1efb6e">mne::fir_filter_causal</a></div><div class="ttdeci">DSPSHARED_EXPORT Eigen::MatrixXd fir_filter_causal(const Eigen::MatrixXd &amp;data, const Eigen::RowVectorXd &amp;coefficients)</div></div>
-<div class="ttc" id="aa05619_html"><div class="ttname"><a href="a05619.html">mne::FIRStreamFilter::Spectrum</a></div><div class="ttdef"><b>Definition</b> <a href="a03269_source.html#l00139">fir_stream_filter.cpp:140</a></div></div>
-<div class="ttc" id="aa05623_html_a0936ffe8db89409f923c91465ec4b47c"><div class="ttname"><a href="a05623.html#a0936ffe8db89409f923c91465ec4b47c">mne::FIRStreamFilter::coefficients</a></div><div class="ttdeci">const Eigen::RowVectorXd &amp; coefficients() const noexcept</div><div class="ttdef"><b>Definition</b> <a href="a03269_source.html#l00291">fir_stream_filter.cpp:291</a></div></div>
-<div class="ttc" id="aa05623_html_a20a5afcf009a8b886287018aa44efa85"><div class="ttname"><a href="a05623.html#a20a5afcf009a8b886287018aa44efa85">mne::FIRStreamFilter::FIRStreamFilter</a></div><div class="ttdeci">FIRStreamFilter(const Eigen::RowVectorXd &amp;coefficients, int channels, Eigen::Index max_samples, Method method=Method::Auto)</div></div>
-<div class="ttc" id="aa05623_html_a268710b4f9f46393d982b9616668e23b"><div class="ttname"><a href="a05623.html#a268710b4f9f46393d982b9616668e23b">mne::FIRStreamFilter::FIRStreamFilter</a></div><div class="ttdeci">FIRStreamFilter(const FIRStreamFilter &amp;)=delete</div></div>
-<div class="ttc" id="aa05623_html_a2822ef7bcc66ee072b285d120b0e401c"><div class="ttname"><a href="a05623.html#a2822ef7bcc66ee072b285d120b0e401c">mne::FIRStreamFilter::FIRStreamFilter</a></div><div class="ttdeci">FIRStreamFilter(FIRStreamFilter &amp;&amp;other) noexcept</div></div>
-<div class="ttc" id="aa05623_html_a401e4a957daeb937891c6ec10c31d0df"><div class="ttname"><a href="a05623.html#a401e4a957daeb937891c6ec10c31d0df">mne::FIRStreamFilter::method</a></div><div class="ttdeci">Method method() const noexcept</div><div class="ttdef"><b>Definition</b> <a href="a03269_source.html#l00284">fir_stream_filter.cpp:284</a></div></div>
-<div class="ttc" id="aa05623_html_a5135393895faf20f520e1afc053f1ded"><div class="ttname"><a href="a05623.html#a5135393895faf20f520e1afc053f1ded">mne::FIRStreamFilter::operator=</a></div><div class="ttdeci">FIRStreamFilter &amp; operator=(const FIRStreamFilter &amp;)=delete</div></div>
-<div class="ttc" id="aa05623_html_a8be8331d36f7c61441a5466d349acd61"><div class="ttname"><a href="a05623.html#a8be8331d36f7c61441a5466d349acd61">mne::FIRStreamFilter::Method</a></div><div class="ttdeci">Method</div><div class="ttdoc">How a block is filtered.</div><div class="ttdef"><b>Definition</b> <a href="#l00106">fir_stream_filter.h:107</a></div></div>
-<div class="ttc" id="aa05623_html_a8be8331d36f7c61441a5466d349acd61a06b9281e396db002010bde1de57262eb"><div class="ttname"><a href="a05623.html#a8be8331d36f7c61441a5466d349acd61a06b9281e396db002010bde1de57262eb">mne::FIRStreamFilter::Method::Auto</a></div><div class="ttdeci">@ Auto</div><div class="ttdef"><b>Definition</b> <a href="#l00108">fir_stream_filter.h:108</a></div></div>
-<div class="ttc" id="aa05623_html_a9396c0c18323d44b1f98c24f9cea440a"><div class="ttname"><a href="a05623.html#a9396c0c18323d44b1f98c24f9cea440a">mne::FIRStreamFilter::~FIRStreamFilter</a></div><div class="ttdeci">~FIRStreamFilter()</div></div>
-<div class="ttc" id="aa05623_html_a971e87263875fd1bf92b52d6e80445ff"><div class="ttname"><a href="a05623.html#a971e87263875fd1bf92b52d6e80445ff">mne::FIRStreamFilter::reset</a></div><div class="ttdeci">void reset() noexcept MNE_NONBLOCKING</div><div class="ttdef"><b>Definition</b> <a href="a03269_source.html#l00263">fir_stream_filter.cpp:263</a></div></div>
-<div class="ttc" id="aa05623_html_aa5c5c3203fd7f3cec85fbfcd8ad84be4"><div class="ttname"><a href="a05623.html#aa5c5c3203fd7f3cec85fbfcd8ad84be4">mne::FIRStreamFilter::kDirectTaps</a></div><div class="ttdeci">static constexpr Eigen::Index kDirectTaps</div><div class="ttdef"><b>Definition</b> <a href="#l00114">fir_stream_filter.h:114</a></div></div>
-<div class="ttc" id="aa05623_html_abd24573274267fdf0054dcd6a063680a"><div class="ttname"><a href="a05623.html#abd24573274267fdf0054dcd6a063680a">mne::FIRStreamFilter::max_samples</a></div><div class="ttdeci">Eigen::Index max_samples() const noexcept</div><div class="ttdef"><b>Definition</b> <a href="a03269_source.html#l00277">fir_stream_filter.cpp:277</a></div></div>
-<div class="ttc" id="aa05623_html_adb5c9ef1a45737a70a7adf0a66f0b2a5"><div class="ttname"><a href="a05623.html#adb5c9ef1a45737a70a7adf0a66f0b2a5">mne::FIRStreamFilter::channels</a></div><div class="ttdeci">int channels() const noexcept</div><div class="ttdef"><b>Definition</b> <a href="a03269_source.html#l00270">fir_stream_filter.cpp:270</a></div></div>
-<div class="ttc" id="aa05623_html_ae01320269a9c6b096b4202ce90d024d1"><div class="ttname"><a href="a05623.html#ae01320269a9c6b096b4202ce90d024d1">mne::FIRStreamFilter::operator=</a></div><div class="ttdeci">FIRStreamFilter &amp; operator=(FIRStreamFilter &amp;&amp;other) noexcept</div></div>
-<div class="ttc" id="aa05623_html_af8b12b341df5d89987f76b08e9dbdfde"><div class="ttname"><a href="a05623.html#af8b12b341df5d89987f76b08e9dbdfde">mne::FIRStreamFilter::FIRStreamFilter</a></div><div class="ttdeci">FIRStreamFilter()</div></div>
-<div class="ttc" id="aa05623_html_afa0eac945eb6c540a7d03909474d33e3"><div class="ttname"><a href="a05623.html#afa0eac945eb6c540a7d03909474d33e3">mne::FIRStreamFilter::process</a></div><div class="ttdeci">bool process(Eigen::Ref&lt; Eigen::MatrixXd &gt; block) noexcept MNE_NONBLOCKING</div><div class="ttdef"><b>Definition</b> <a href="a03269_source.html#l00197">fir_stream_filter.cpp:197</a></div></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="foldopen" id="foldopen00094" data-start="{" data-end="}">
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="a05028.html#a36c322b3463b7f75940ed6b3a9e6f77e">   94</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="a05028.html#a36c322b3463b7f75940ed6b3a9e6f77e">push</a>(std::span&lt;const T&gt; elements)</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        std::unique_lock lock(m_mutex);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keywordflow">if</span> (!m_notFull.wait_for(lock, m_timeout, [&amp;] { return m_slots.size() - m_size &gt;= elements.size(); })) {</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        }</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> T&amp; element : elements) {</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>            m_slots[(m_head + m_size) % m_slots.size()] = element;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            ++m_size;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        }</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        m_notEmpty.notify_all();</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    }</div>
+</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="comment">//=========================================================================================================</span></div>
+<div class="foldopen" id="foldopen00116" data-start="{" data-end="}">
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="a05028.html#aadafd59110b2e3e05b05cd61d7893ad9">  116</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="a05028.html#aadafd59110b2e3e05b05cd61d7893ad9">pop</a>(T&amp; element)</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    {</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        std::unique_lock lock(m_mutex);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keywordflow">if</span> (!m_notEmpty.wait_for(lock, m_timeout, [<span class="keyword">this</span>] { return m_size &gt; 0; })) {</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        }</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        element = std::move(m_slots[m_head]);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        m_head = (m_head + 1) % m_slots.size();</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        --m_size;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        m_notFull.notify_all();</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    }</div>
+</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span></div>
+<div class="foldopen" id="foldopen00130" data-start="{" data-end="}">
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="a05028.html#affb2f90015cf354256addb337dd1e88c">  130</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a05028.html#affb2f90015cf354256addb337dd1e88c">clear</a>()</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    {</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        std::lock_guard lock(m_mutex);</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        m_head = 0;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        m_size = 0;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        m_notFull.notify_all();</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    }</div>
+</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span></div>
+<div class="foldopen" id="foldopen00139" data-start="{" data-end="}">
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="a05028.html#a0b3c0020c0e50c2dda38eccf5d9e9940">  139</a></span>    std::size_t <a class="code hl_function" href="a05028.html#a0b3c0020c0e50c2dda38eccf5d9e9940">size</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        std::lock_guard lock(m_mutex);</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        <span class="keywordflow">return</span> m_size;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    }</div>
+</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span></div>
+<div class="foldopen" id="foldopen00146" data-start="{" data-end="}">
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno"><a class="line" href="a05028.html#aea0756903cee6fa19c30e00012e793a5">  146</a></span>    std::size_t <a class="code hl_function" href="a05028.html#aea0756903cee6fa19c30e00012e793a5">capacity</a>() const noexcept</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    {</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        <span class="keywordflow">return</span> m_slots.size();</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    }</div>
+</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    <span class="keyword">mutable</span> std::mutex m_mutex;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    std::condition_variable m_notFull;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    std::condition_variable m_notEmpty;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    std::vector&lt;T&gt; m_slots;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    std::size_t m_head = 0;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    std::size_t m_size = 0;</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    std::chrono::milliseconds m_timeout;</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>};</div>
+</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>} <span class="comment">// namespace mne</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span><span class="preprocessor">#endif </span><span class="comment">// BASE_CIRCULAR_BUFFER_H</span></div>
+<div class="ttc" id="aa03611_html"><div class="ttname"><a href="a03611.html">mne</a></div><div class="ttdoc">MNE-CPP: reading, processing, source estimation and acquisition of MEG/EEG data in standard C++.</div><div class="ttdef"><b>Definition</b> <a href="a00380_source.html#l00047">acq_global.h:48</a></div></div>
+<div class="ttc" id="aa05028_html_a0b3c0020c0e50c2dda38eccf5d9e9940"><div class="ttname"><a href="a05028.html#a0b3c0020c0e50c2dda38eccf5d9e9940">mne::CircularBuffer::size</a></div><div class="ttdeci">std::size_t size() const</div><div class="ttdef"><b>Definition</b> <a href="#l00139">circular_buffer.h:139</a></div></div>
+<div class="ttc" id="aa05028_html_a36c322b3463b7f75940ed6b3a9e6f77e"><div class="ttname"><a href="a05028.html#a36c322b3463b7f75940ed6b3a9e6f77e">mne::CircularBuffer::push</a></div><div class="ttdeci">bool push(std::span&lt; const T &gt; elements)</div><div class="ttdef"><b>Definition</b> <a href="#l00094">circular_buffer.h:94</a></div></div>
+<div class="ttc" id="aa05028_html_a74ee19b2c873b8a54ed9512ec4296b29"><div class="ttname"><a href="a05028.html#a74ee19b2c873b8a54ed9512ec4296b29">mne::CircularBuffer::CircularBuffer</a></div><div class="ttdeci">CircularBuffer(const CircularBuffer &amp;)=delete</div></div>
+<div class="ttc" id="aa05028_html_a75857ffeb9eaaa9288a96388ab394c59"><div class="ttname"><a href="a05028.html#a75857ffeb9eaaa9288a96388ab394c59">mne::CircularBuffer::push</a></div><div class="ttdeci">bool push(U &amp;&amp;element)</div><div class="ttdef"><b>Definition</b> <a href="#l00073">circular_buffer.h:73</a></div></div>
+<div class="ttc" id="aa05028_html_a956813b556929f4c92e0ff32251bfd09"><div class="ttname"><a href="a05028.html#a956813b556929f4c92e0ff32251bfd09">mne::CircularBuffer::CircularBuffer</a></div><div class="ttdeci">CircularBuffer(std::size_t capacity, std::chrono::milliseconds timeout=std::chrono::seconds(1))</div><div class="ttdef"><b>Definition</b> <a href="#l00055">circular_buffer.h:55</a></div></div>
+<div class="ttc" id="aa05028_html_a97d12aa42f721722c3927c29f9caff37"><div class="ttname"><a href="a05028.html#a97d12aa42f721722c3927c29f9caff37">mne::CircularBuffer::operator=</a></div><div class="ttdeci">CircularBuffer &amp; operator=(const CircularBuffer &amp;)=delete</div></div>
+<div class="ttc" id="aa05028_html_aadafd59110b2e3e05b05cd61d7893ad9"><div class="ttname"><a href="a05028.html#aadafd59110b2e3e05b05cd61d7893ad9">mne::CircularBuffer::pop</a></div><div class="ttdeci">bool pop(T &amp;element)</div><div class="ttdef"><b>Definition</b> <a href="#l00116">circular_buffer.h:116</a></div></div>
+<div class="ttc" id="aa05028_html_aea0756903cee6fa19c30e00012e793a5"><div class="ttname"><a href="a05028.html#aea0756903cee6fa19c30e00012e793a5">mne::CircularBuffer::capacity</a></div><div class="ttdeci">std::size_t capacity() const noexcept</div><div class="ttdef"><b>Definition</b> <a href="#l00146">circular_buffer.h:146</a></div></div>
+<div class="ttc" id="aa05028_html_affb2f90015cf354256addb337dd1e88c"><div class="ttname"><a href="a05028.html#affb2f90015cf354256addb337dd1e88c">mne::CircularBuffer::clear</a></div><div class="ttdeci">void clear()</div><div class="ttdef"><b>Definition</b> <a href="#l00130">circular_buffer.h:130</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

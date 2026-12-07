@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['viewmode_0',['ViewMode',['../a07343.html#aa1e9c55394631154459dba155b8e27d6',1,'mne::viz::qt::BrainView::ViewMode'],['../a07363.html#a383ee5eb7f2903cf9dadcb7f57da9c71',1,'mne::viz::qt::BrainViewCore::ViewMode']]],
-  ['viewpreset_1',['ViewPreset',['../a03856.html#a78e5550c483ccead78325cd49b7dcf4a',1,'mne::viz']]],
-  ['visualizationmode_2',['VisualizationMode',['../a03856.html#a16438e63463866f5e8db7ebbb57806e2',1,'mne::viz']]],
-  ['visualizationtype_3',['VisualizationType',['../a07803.html#a392879b1879e75ccac51c57dd31812ef',1,'mne::viz::SourceInterpolationMatrixWorker']]]
+  ['viewmode_0',['ViewMode',['../a07300.html#aa1e9c55394631154459dba155b8e27d6',1,'mne::viz::qt::BrainView::ViewMode'],['../a07320.html#a383ee5eb7f2903cf9dadcb7f57da9c71',1,'mne::viz::qt::BrainViewCore::ViewMode']]],
+  ['viewpreset_1',['ViewPreset',['../a03820.html#a78e5550c483ccead78325cd49b7dcf4a',1,'mne::viz']]],
+  ['visualizationmode_2',['VisualizationMode',['../a03820.html#a16438e63463866f5e8db7ebbb57806e2',1,'mne::viz']]],
+  ['visualizationtype_3',['VisualizationType',['../a07772.html#a392879b1879e75ccac51c57dd31812ef',1,'mne::viz::SourceInterpolationMatrixWorker']]]
 ];

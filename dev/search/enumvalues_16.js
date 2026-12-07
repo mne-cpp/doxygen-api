@@ -1,16 +1,16 @@
 var searchData=
 [
-  ['wait_0',['Wait',['../a03856.html#a98847c66183286f69cc60cd4aaa5efbda0f68101772bd5397ef8eb1b632798652',1,'mne::viz']]],
-  ['waitingforstart_1',['WaitingForStart',['../a04611.html#a6466e354268a4d65888db2122d65ec7fa8acb91d682e108c9e7019fe6e600a751',1,'mne::PolhemusCoregistration']]],
-  ['warning_2',['Warning',['../a05199.html#a603a466753ec43535c05610a75199d32a0eaadb4fcb48a0a0ed7bc9868be9fbaa',1,'mne::Log::Warning'],['../a08115.html#af8eeefe1db8f50bf34f1b58a44798333a0eaadb4fcb48a0a0ed7bc9868be9fbaa',1,'mne::viz::SettingField::Warning'],['../a03647.html#abfcfd558dd2c7de27af8d9afae36b167a0eaadb4fcb48a0a0ed7bc9868be9fbaa',1,'mne::Warning'],['../a03856.html#a0f967a5a75fcf064c1a3a499b391a88ea0eaadb4fcb48a0a0ed7bc9868be9fbaa',1,'mne::viz::Warning']]],
-  ['watt_3',['Watt',['../a03647.html#a117cb4117df55bb8bb471bdd3afe0a35aa11e767171de264d349a72a08adc451e',1,'mne']]],
-  ['wave_4',['Wave',['../a03856.html#a92fc9eb633330ca293d33cbc40ab04c7ad911b34823c7674c292556dc56148c27',1,'mne::viz']]],
-  ['weighted_5',['Weighted',['../a03647.html#aa8ee901abce4a7823a84338050c1c759a582368ac8232617ead14ac74ccc40ea9',1,'mne']]],
-  ['wheelscrollschannels_6',['WheelScrollsChannels',['../a08319.html#a12516e5914fd7b558a50509b6e15f85ea4815f317434005fc4ed70296202b2799',1,'mne::viz::TraceBrowserClient']]],
-  ['whenfinished_7',['WhenFinished',['../a08115.html#a9076a6933fa9c48eafdd494e629b75c0a0b8443d97575375d06697f1c4004346a',1,'mne::viz::SettingField']]],
-  ['whitematter_8',['WhiteMatter',['../a03651.html#a9e997e76fec075d68f4fc9e184f7088ca25674bcb40de2dd4001ba1d0bfb79317',1,'mne::detail']]],
-  ['window_9',['Window',['../a03647.html#aad95ff5e0b960e8804fc3a826b9b5752ac89686a387d2b12b3c729ce35a0bcb5b',1,'mne']]],
-  ['write_10',['Write',['../a05035.html#a6e866acd1d66f2115c6470ef63d7483da1129c0e4d43f2d121652a7302712cff6',1,'mne::FileByteStream']]],
-  ['writerinuse_11',['WriterInUse',['../a03647.html#a1fa27ce8ca152f14372a4daa3e447593afdb64526813b8650304eb04dcb3df740',1,'mne']]],
-  ['wrongdirection_12',['WrongDirection',['../a03647.html#a1fa27ce8ca152f14372a4daa3e447593ac93698f30482e337136a8a8b15d4a3d1',1,'mne']]]
+  ['wait_0',['Wait',['../a03820.html#a98847c66183286f69cc60cd4aaa5efbda0f68101772bd5397ef8eb1b632798652',1,'mne::viz']]],
+  ['waitingforstart_1',['WaitingForStart',['../a04568.html#a6466e354268a4d65888db2122d65ec7fa8acb91d682e108c9e7019fe6e600a751',1,'mne::PolhemusCoregistration']]],
+  ['warning_2',['Warning',['../a05156.html#a603a466753ec43535c05610a75199d32a0eaadb4fcb48a0a0ed7bc9868be9fbaa',1,'mne::Log::Warning'],['../a08084.html#af8eeefe1db8f50bf34f1b58a44798333a0eaadb4fcb48a0a0ed7bc9868be9fbaa',1,'mne::viz::SettingField::Warning'],['../a03611.html#abfcfd558dd2c7de27af8d9afae36b167a0eaadb4fcb48a0a0ed7bc9868be9fbaa',1,'mne::Warning'],['../a03820.html#a0f967a5a75fcf064c1a3a499b391a88ea0eaadb4fcb48a0a0ed7bc9868be9fbaa',1,'mne::viz::Warning']]],
+  ['watt_3',['Watt',['../a03611.html#a117cb4117df55bb8bb471bdd3afe0a35aa11e767171de264d349a72a08adc451e',1,'mne']]],
+  ['wave_4',['Wave',['../a03820.html#a92fc9eb633330ca293d33cbc40ab04c7ad911b34823c7674c292556dc56148c27',1,'mne::viz']]],
+  ['weighted_5',['Weighted',['../a03611.html#aa8ee901abce4a7823a84338050c1c759a582368ac8232617ead14ac74ccc40ea9',1,'mne']]],
+  ['wheelscrollschannels_6',['WheelScrollsChannels',['../a08288.html#a12516e5914fd7b558a50509b6e15f85ea4815f317434005fc4ed70296202b2799',1,'mne::viz::TraceBrowserClient']]],
+  ['whenfinished_7',['WhenFinished',['../a08084.html#a9076a6933fa9c48eafdd494e629b75c0a0b8443d97575375d06697f1c4004346a',1,'mne::viz::SettingField']]],
+  ['whitematter_8',['WhiteMatter',['../a03615.html#a9e997e76fec075d68f4fc9e184f7088ca25674bcb40de2dd4001ba1d0bfb79317',1,'mne::detail']]],
+  ['window_9',['Window',['../a03611.html#aad95ff5e0b960e8804fc3a826b9b5752ac89686a387d2b12b3c729ce35a0bcb5b',1,'mne']]],
+  ['write_10',['Write',['../a04992.html#a6e866acd1d66f2115c6470ef63d7483da1129c0e4d43f2d121652a7302712cff6',1,'mne::FileByteStream']]],
+  ['writerinuse_11',['WriterInUse',['../a03611.html#a1fa27ce8ca152f14372a4daa3e447593afdb64526813b8650304eb04dcb3df740',1,'mne']]],
+  ['wrongdirection_12',['WrongDirection',['../a03611.html#a1fa27ce8ca152f14372a4daa3e447593ac93698f30482e337136a8a8b15d4a3d1',1,'mne']]]
 ];

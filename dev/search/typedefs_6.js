@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['gpuhandle_0',['GpuHandle',['../a03856.html#a010106defed3bd9d118cb8834037c987',1,'mne::viz']]]
+  ['gpuhandle_0',['GpuHandle',['../a03820.html#a010106defed3bd9d118cb8834037c987',1,'mne::viz']]]
 ];

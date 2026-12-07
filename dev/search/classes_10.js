@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['qtsettingsstore_0',['QtSettingsStore',['../a07503.html',1,'mne::viz::qt']]],
-  ['qttextmetrics_1',['QtTextMetrics',['../a07479.html',1,'mne::viz::qt']]],
-  ['quickcontrol_2',['QuickControl',['../a08899.html',1,'mne::viz']]],
-  ['quickcontrolview_3',['QuickControlView',['../a07567.html',1,'mne::viz::qt']]]
+  ['qtsettingsstore_0',['QtSettingsStore',['../a07468.html',1,'mne::viz::qt']]],
+  ['qttextmetrics_1',['QtTextMetrics',['../a07444.html',1,'mne::viz::qt']]],
+  ['qtworkbenchhost_2',['QtWorkbenchHost',['../a07368.html',1,'mne::viz::qt']]],
+  ['quickcontrol_3',['QuickControl',['../a08828.html',1,'mne::viz']]]
 ];
