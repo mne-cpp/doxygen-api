@@ -11,7 +11,7 @@ var indexSectionsWithContent =
   8: "abcdefghijklmnopqrstuvwxz",
   9: "cdjost",
   10: "abcdefilmnprsv",
-  11: ":abdefilmnorstu",
+  11: ":abdefilmnoprstu",
   12: "s"
 };
 

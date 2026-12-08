@@ -1,14 +1,14 @@
 var searchData=
 [
-  ['z_0',['z',['../a06712.html#a2ec5584041d1c8c728365c053045c158',1,'mne::MUSICDipole::z()'],['../a06712.html#a52e25ab4a5ccc191c47b76f2d088c303',1,'mne::MUSICDipole::z() const']]],
-  ['z_5fscore_1',['z_score',['../a03820.html#ac88124f91f791ce34e04d35c4c7e4a13',1,'mne::viz']]],
-  ['z_5fscore_5fmode_2',['z_score_mode',['../a08288.html#a745e6d65f0ec7f7cc17b29b42f35b061',1,'mne::viz::TraceBrowserClient']]],
-  ['zero_3',['zero',['../a06116.html#a6661153c6397d2abd4d620c9e3fdc0e2',1,'InferenceStream::Tensor']]],
-  ['zoom_4',['zoom',['../a07384.html#a86aa0919518bf7b06269ce8858883a39',1,'mne::viz::qt::SceneViewport::zoom()'],['../a08244.html#ac51fd650109d45e05687ece8c2201446',1,'mne::viz::RawStreamBrowser::zoom()'],['../a08288.html#ae52783422e12692ae6cb42af92061303',1,'mne::viz::TraceBrowserClient::zoom()'],['../a08456.html#a42df5faf279f035a0f8664e78ee99917',1,'mne::viz::FigureView::zoom()'],['../a08496.html#a089558bc95a86ee36e0c87767170e1b7',1,'mne::viz::RawViewPanel::zoom()'],['../a08728.html#a61c4be54bd55a66bd3bb25b41b89b563',1,'mne::viz::ViewAnimator::zoom()']]],
-  ['zoom_5fby_5',['zoom_by',['../a08456.html#a103245b2f8f6750d11e525b77350b532',1,'mne::viz::FigureView']]],
-  ['zoom_5fto_6',['zoom_to',['../a08692.html#af90217b68885449a683f80120928d205',1,'mne::viz::TraceView']]],
-  ['zoomable_7',['zoomable',['../a07820.html#a0edc1cb20bdfb9bf78950d27753e8c05',1,'mne::viz::ButterflyFigure::zoomable()'],['../a07896.html#a33a409da159d50d8f5f905ec03cf4b43',1,'mne::viz::FilterResponseFigure::zoomable()'],['../a07972.html#a4f24abb8f2ba0a3fdd97a96548c45331',1,'mne::viz::SceneFigure::zoomable()'],['../a07988.html#a0cca5ae68b650ec8710d3e2843e9cd93',1,'mne::viz::SpectrumFigure::zoomable()'],['../a08068.html#acd0e7ad3cd9daf79976849a98e1eb8fa',1,'mne::viz::TopoMapFigure::zoomable()']]],
-  ['zoomby_8',['zoomBy',['../a07384.html#a0e852b8c33932892c005e9837eb0788e',1,'mne::viz::qt::SceneViewport']]],
-  ['zoomfortarget_9',['zoomForTarget',['../a07320.html#a64046042be53e25e735a09a2aafd99b7',1,'mne::viz::qt::BrainViewCore']]],
-  ['zscorerectify_10',['zScoreRectify',['../a06692.html#a9dbfcfaf684b31de6743976e7d771b80',1,'mne::CMNE']]]
+  ['z_0',['z',['../a06640.html#a2ec5584041d1c8c728365c053045c158',1,'mne::MUSICDipole::z()'],['../a06640.html#a52e25ab4a5ccc191c47b76f2d088c303',1,'mne::MUSICDipole::z() const']]],
+  ['z_5fscore_1',['z_score',['../a03748.html#ac88124f91f791ce34e04d35c4c7e4a13',1,'mne::viz']]],
+  ['z_5fscore_5fmode_2',['z_score_mode',['../a08164.html#a745e6d65f0ec7f7cc17b29b42f35b061',1,'mne::viz::TraceBrowserClient']]],
+  ['zero_3',['zero',['../a06044.html#a6661153c6397d2abd4d620c9e3fdc0e2',1,'InferenceStream::Tensor']]],
+  ['zoom_4',['zoom',['../a07204.html#a86aa0919518bf7b06269ce8858883a39',1,'mne::viz::qt::SceneViewport::zoom()'],['../a08120.html#ac51fd650109d45e05687ece8c2201446',1,'mne::viz::RawStreamBrowser::zoom()'],['../a08164.html#ae52783422e12692ae6cb42af92061303',1,'mne::viz::TraceBrowserClient::zoom()'],['../a08332.html#a42df5faf279f035a0f8664e78ee99917',1,'mne::viz::FigureView::zoom()'],['../a08372.html#a089558bc95a86ee36e0c87767170e1b7',1,'mne::viz::RawViewPanel::zoom()'],['../a08604.html#a61c4be54bd55a66bd3bb25b41b89b563',1,'mne::viz::ViewAnimator::zoom()']]],
+  ['zoom_5fby_5',['zoom_by',['../a08332.html#a103245b2f8f6750d11e525b77350b532',1,'mne::viz::FigureView']]],
+  ['zoom_5fto_6',['zoom_to',['../a08568.html#af90217b68885449a683f80120928d205',1,'mne::viz::TraceView']]],
+  ['zoomable_7',['zoomable',['../a07696.html#a0edc1cb20bdfb9bf78950d27753e8c05',1,'mne::viz::ButterflyFigure::zoomable()'],['../a07772.html#a33a409da159d50d8f5f905ec03cf4b43',1,'mne::viz::FilterResponseFigure::zoomable()'],['../a07848.html#a4f24abb8f2ba0a3fdd97a96548c45331',1,'mne::viz::SceneFigure::zoomable()'],['../a07864.html#a0cca5ae68b650ec8710d3e2843e9cd93',1,'mne::viz::SpectrumFigure::zoomable()'],['../a07944.html#acd0e7ad3cd9daf79976849a98e1eb8fa',1,'mne::viz::TopoMapFigure::zoomable()']]],
+  ['zoomby_8',['zoomBy',['../a07204.html#a0e852b8c33932892c005e9837eb0788e',1,'mne::viz::qt::SceneViewport']]],
+  ['zoomfortarget_9',['zoomForTarget',['../a07460.html#a2c840cedf8861b7a0b5ab5fd9287963b',1,'mne::viz::BrainSceneView']]],
+  ['zscorerectify_10',['zScoreRectify',['../a06620.html#a9dbfcfaf684b31de6743976e7d771b80',1,'mne::CMNE']]]
 ];
