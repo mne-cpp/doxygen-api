@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['viewmode_0',['ViewMode',['../a07460.html#aac90f8c021d0e87673f94f6536f65e65',1,'mne::viz::BrainSceneView']]],
-  ['viewpreset_1',['ViewPreset',['../a03748.html#a78e5550c483ccead78325cd49b7dcf4a',1,'mne::viz']]],
-  ['visualizationmode_2',['VisualizationMode',['../a03748.html#a16438e63463866f5e8db7ebbb57806e2',1,'mne::viz']]],
-  ['visualizationtype_3',['VisualizationType',['../a07648.html#a392879b1879e75ccac51c57dd31812ef',1,'mne::viz::SourceInterpolationMatrixWorker']]]
+  ['viewmode_0',['ViewMode',['../a07355.html#aac90f8c021d0e87673f94f6536f65e65',1,'mne::viz::BrainSceneView']]],
+  ['viewpreset_1',['ViewPreset',['../a03700.html#a78e5550c483ccead78325cd49b7dcf4a',1,'mne::viz']]],
+  ['visualizationmode_2',['VisualizationMode',['../a03700.html#a16438e63463866f5e8db7ebbb57806e2',1,'mne::viz']]],
+  ['visualizationtype_3',['VisualizationType',['../a07543.html#a392879b1879e75ccac51c57dd31812ef',1,'mne::viz::SourceInterpolationMatrixWorker']]]
 ];

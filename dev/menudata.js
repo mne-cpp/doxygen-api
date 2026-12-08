@@ -124,15 +124,7 @@ var menudata={children:[
 {text:"u",url:"namespacemembers_enum.html#index_u"},
 {text:"v",url:"namespacemembers_enum.html#index_v"},
 {text:"w",url:"namespacemembers_enum.html#index_w"}]},
-{text:"Enumerator",url:"namespacemembers_eval.html",children:[
-{text:"b",url:"namespacemembers_eval.html#index_b"},
-{text:"c",url:"namespacemembers_eval.html#index_c"},
-{text:"e",url:"namespacemembers_eval.html#index_e"},
-{text:"g",url:"namespacemembers_eval.html#index_g"},
-{text:"h",url:"namespacemembers_eval.html#index_h"},
-{text:"j",url:"namespacemembers_eval.html#index_j"},
-{text:"m",url:"namespacemembers_eval.html#index_m"},
-{text:"r",url:"namespacemembers_eval.html#index_r"}]}]}]},
+{text:"Enumerator",url:"namespacemembers_eval.html"}]}]},
 {text:"API Reference",url:"annotated.html",children:[
 {text:"Class List",url:"annotated.html"},
 {text:"Class Index",url:"classes.html"},
