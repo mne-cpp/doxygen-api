@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/viz/brain/dipoleobject.h Source File</title>
+    <title>MNE-CPP: src/libs/mne/viz/brain/mri_slice_object.cpp Source File</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -248,158 +248,341 @@ $(function() {
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
-  <div class="headertitle"><div class="title">dipoleobject.h</div></div>
+  <div class="headertitle"><div class="title">mri_slice_object.cpp</div></div>
 </div><!--header-->
 <div class="contents">
 <a href="a01274.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#ifndef VIZ_DIPOLEOBJECT_H</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#define VIZ_DIPOLEOBJECT_H</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">// INCLUDES</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#include &lt;<a class="code" href="a01127.html">mne/viz/viz_global.h</a>&gt;</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#include &quot;<a class="code" href="a01220.html">rendertypes.h</a>&quot;</span></div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#include &lt;<a class="code" href="a00872.html">mne/viz/figures/style.h</a>&gt;</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#include &lt;<a class="code" href="a02696.html">mne/inv/dipole_fit/dipole.h</a>&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">// INCLUDES</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="a01238.html">mri_slice_object.h</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;<a class="code" href="a03476.html">mne/mri/mri_volume.h</a>&gt;</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">// EIGEN INCLUDES</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &lt;Eigen/Geometry&gt;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#include &lt;Eigen/LU&gt;</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">// STL INCLUDES</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#include &lt;atomic&gt;</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="preprocessor">#include &lt;limits&gt;</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment">// EIGEN INCLUDES</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment">// USED NAMESPACES</span></div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">//=============================================================================================================</span></div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="preprocessor">#include &lt;Eigen/Core&gt;</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">using namespace </span><a class="code hl_namespace" href="a03712.html">mne::viz</a>;</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment">// STL INCLUDES</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment">//=============================================================================================================</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="preprocessor">#include &lt;cstddef&gt;</span></div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="keyword">namespace </span><a class="code hl_namespace" href="a03712.html">mne::viz</a></div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>{</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">//=============================================================================================================</span></div>
-<div class="foldopen" id="foldopen00064" data-start="{" data-end="};">
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="a07436.html">   64</a></span><span class="keyword">class </span><a class="code hl_define" href="a01127.html#ab7a653ba7f0ccd13074ae387357dad49">VIZSHARED_EXPORT</a> <a class="code hl_function" href="a07436.html#a028197e94d44c4c3d3e33f4b6a68b05d">DipoleObject</a></div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>{</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="a07436.html#a028197e94d44c4c3d3e33f4b6a68b05d">   67</a></span>    <a class="code hl_function" href="a07436.html#a028197e94d44c4c3d3e33f4b6a68b05d">DipoleObject</a>();</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="a07436.html#a42116e5d15c3d9c4c288de1d259bc3e5">   68</a></span>    <a class="code hl_function" href="a07436.html#a42116e5d15c3d9c4c288de1d259bc3e5">~DipoleObject</a>();</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="comment">//=========================================================================================================</span></div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a07436.html#a948c595466e0e8ca9adfe19e12a8967d">load</a>(<span class="keyword">const</span> <a class="code hl_class" href="a06488.html">mne::Dipole</a>&amp; ecdSet, <span class="keyword">const</span> std::vector&lt;Color&gt;&amp; colors = {});</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">namespace</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>{</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>std::uint64_t next_revision()</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>{</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keyword">static</span> std::atomic&lt;std::uint64_t&gt; revision{0};</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">return</span> ++revision;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>}</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><a class="code hl_struct" href="a07676.html">Image</a> grey_image(<span class="keyword">const</span> <a class="code hl_struct" href="a07052.html">mne::MRISliceImage</a>&amp; slice)</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>{</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="comment">// pixels(x, y): x runs along the width, y along the height</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <a class="code hl_struct" href="a07676.html">Image</a> image = <a class="code hl_function" href="a07676.html#a31d6f8565206e2ca9aec26272587ba9a">Image::transparent</a>(slice.<a class="code hl_variable" href="a07052.html#ac8aa3d4448d96e471f2a416c5d067ec4">width</a>, slice.<a class="code hl_variable" href="a07052.html#adbe1437aede9a872f2ad7d05ecd474b2">height</a>);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> y = 0; y &lt; slice.<a class="code hl_variable" href="a07052.html#adbe1437aede9a872f2ad7d05ecd474b2">height</a>; ++y) {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> x = 0; x &lt; slice.<a class="code hl_variable" href="a07052.html#ac8aa3d4448d96e471f2a416c5d067ec4">width</a>; ++x) {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>            <span class="keyword">const</span> <span class="keywordtype">float</span> v = std::clamp(slice.<a class="code hl_variable" href="a07052.html#aa4eeb0fddc301ebfb7a902bf870a9ccc">pixels</a>(x, y), 0.0f, 1.0f);</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            <span class="keyword">const</span> <span class="keyword">auto</span> grey = <span class="keyword">static_cast&lt;</span>std::uint8_t<span class="keyword">&gt;</span>(std::lround(v * 255.0f));</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            <span class="keyword">const</span> std::size_t i = (<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(y) * <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(slice.<a class="code hl_variable" href="a07052.html#ac8aa3d4448d96e471f2a416c5d067ec4">width</a>) + <span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(x)) * 4;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            image.<a class="code hl_variable" href="a07676.html#a91622590e14ee94973a8c1396eac5e1b">rgba</a>[i] = grey;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            image.<a class="code hl_variable" href="a07676.html#a91622590e14ee94973a8c1396eac5e1b">rgba</a>[i + 1] = grey;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            image.<a class="code hl_variable" href="a07676.html#a91622590e14ee94973a8c1396eac5e1b">rgba</a>[i + 2] = grey;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            image.<a class="code hl_variable" href="a07676.html#a91622590e14ee94973a8c1396eac5e1b">rgba</a>[i + 3] = 255;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        }</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordflow">return</span> image;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>}</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>} <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span><span class="comment">// DEFINE MEMBER METHODS</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><a class="code hl_function" href="a07476.html#aec3abe1b035ffb2115beaf013009ebe9">MRISliceObject::MRISliceObject</a>() = <span class="keywordflow">default</span>;</div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="comment">//=========================================================================================================</span></div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keyword">static</span> <a class="code hl_struct" href="a07820.html">Color</a> paletteColor(std::size_t index);</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="comment">//=========================================================================================================</span></div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <a class="code hl_struct" href="a07820.html">Color</a> color(<span class="keywordtype">int</span> index) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="comment">// Place all loaded dipoles with this transform (replaces any previous one)</span></div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordtype">void</span> applyTransform(<span class="keyword">const</span> Eigen::Matrix4f&amp; trans);</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <a class="code hl_struct" href="a07508.html">InstancedStreams</a> streams() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
-<div class="foldopen" id="foldopen00110" data-start="{" data-end="}">
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="a07436.html#a3ea2bcd5ed75d3fa5e711dbe78539b15">  110</a></span>    <span class="keyword">const</span> <a class="code hl_class" href="a07512.html">RenderKey</a>&amp; <a class="code hl_function" href="a07436.html#a3ea2bcd5ed75d3fa5e711dbe78539b15">renderKey</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="keywordflow">return</span> m_renderKey;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    }</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="foldopen" id="foldopen00082" data-start="{" data-end="}">
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="a07476.html#aae6afe8c6dabffa08367bf1e1fe0215c">   82</a></span>std::vector&lt;MRISliceObject&gt; <a class="code hl_function" href="a07476.html#aae6afe8c6dabffa08367bf1e1fe0215c">MRISliceObject::orthogonal</a>(<span class="keyword">const</span> <a class="code hl_class" href="a07064.html">mne::MRIVolume</a>&amp; volume, <span class="keyword">const</span> Eigen::Vector3f&amp; crosshair)</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>{</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    std::vector&lt;MRISliceObject&gt; slices;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordflow">if</span> (!volume.<a class="code hl_function" href="a07064.html#ae54934ea631733b21113ca7c668eed24">isValid</a>()) {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">return</span> slices;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    }</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keyword">const</span> std::vector&lt;mne::MRISliceImage&gt; ortho = <a class="code hl_function" href="a07056.html#adbbe7db330ca006c53edb1c7dc255f29">mne::MRISlicer::extractOrthogonal</a>(volume, crosshair);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keyword">const</span> Eigen::Matrix4f voxelToWorld = volume.<a class="code hl_function" href="a07064.html#abdbd27db0f60979940e2aa334e810ec2">computeVox2RasTkr</a>();</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    slices.reserve(ortho.size());</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <a class="code hl_struct" href="a07052.html">mne::MRISliceImage</a>&amp; <a class="code hl_function" href="a07476.html#aba6689b33552e69278b53de5dffcf96d">image</a> : ortho) {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <a class="code hl_function" href="a07476.html#aec3abe1b035ffb2115beaf013009ebe9">MRISliceObject</a> slice;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        slice.<a class="code hl_function" href="a07476.html#a3f3d9cb47f5a850f70e395b9eb8e4c99">setSliceImage</a>(<a class="code hl_function" href="a07476.html#aba6689b33552e69278b53de5dffcf96d">image</a>);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        slice.<a class="code hl_function" href="a07476.html#ae43ea48db99b7f5a6670e4beb1a56ba0">setVoxelToWorld</a>(voxelToWorld);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        slices.push_back(std::move(slice));</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    }</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordflow">return</span> slices;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>}</div>
 </div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
-<div class="foldopen" id="foldopen00115" data-start="{" data-end="}">
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="a07436.html#aae621a5d8f3a75daf19d1dd2a8b857c7">  115</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="a07436.html#aae621a5d8f3a75daf19d1dd2a8b857c7">indexCount</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <span class="keywordflow">return</span> m_indexCount;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    }</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="foldopen" id="foldopen00102" data-start="{" data-end="}">
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="a07476.html#a3f3d9cb47f5a850f70e395b9eb8e4c99">  102</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a07476.html#a3f3d9cb47f5a850f70e395b9eb8e4c99">MRISliceObject::setSliceImage</a>(<span class="keyword">const</span> <a class="code hl_struct" href="a07052.html">mne::MRISliceImage</a>&amp; slice)</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>{</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <a class="code hl_function" href="a07476.html#ad56b605ad7866c987d9cd593c006d021">setSliceToWorld</a>(grey_image(slice), slice.<a class="code hl_variable" href="a07052.html#ae6a82c5cc9554b37da8e83e91af45047">orientation</a>, slice.<a class="code hl_variable" href="a07052.html#ac96925e5b182f8295078b10b4e52eb00">sliceIndex</a>, slice.<a class="code hl_variable" href="a07052.html#a613c6aea703a258b9fce7bd036c38a15">sliceToRas</a>.cast&lt;<span class="keywordtype">double</span>&gt;());</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>}</div>
 </div>
-<div class="foldopen" id="foldopen00119" data-start="{" data-end="}">
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="a07436.html#ada3e9cc38e4337cd39ea6c334ca42c98">  119</a></span>    <span class="keywordtype">int</span> <a class="code hl_function" href="a07436.html#ada3e9cc38e4337cd39ea6c334ca42c98">instanceCount</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        <span class="keywordflow">return</span> m_instanceCount;</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    }</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="foldopen" id="foldopen00109" data-start="{" data-end="}">
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="a07476.html#a26c673e0988453f0f7cccd721b9d55a1">  109</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a07476.html#a26c673e0988453f0f7cccd721b9d55a1">MRISliceObject::setSlice</a>(<a class="code hl_struct" href="a07676.html">Image</a> <a class="code hl_function" href="a07476.html#aba6689b33552e69278b53de5dffcf96d">image</a>, <a class="code hl_enumeration" href="a03503.html#a811b01fcddbc7779574329328b16f2a9">mne::SliceOrientation</a> <a class="code hl_function" href="a07476.html#ab83df64577d422f4d13c7a779a17f962">orientation</a>, <span class="keywordtype">int</span> <a class="code hl_function" href="a07476.html#a849c21fc9e8f939a459cd2767582d68a">sliceIndex</a>, <span class="keyword">const</span> Eigen::Matrix4d&amp; voxelToWorld)</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>{</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    m_image = std::move(<a class="code hl_function" href="a07476.html#aba6689b33552e69278b53de5dffcf96d">image</a>);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    m_revision = next_revision();</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    m_orientation = <a class="code hl_function" href="a07476.html#ab83df64577d422f4d13c7a779a17f962">orientation</a>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    m_sliceIndex = <a class="code hl_function" href="a07476.html#a849c21fc9e8f939a459cd2767582d68a">sliceIndex</a>;</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="comment">// u runs along the image columns, v along its rows</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> w = m_image.width;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> h = m_image.height;</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> s = <a class="code hl_function" href="a07476.html#a849c21fc9e8f939a459cd2767582d68a">sliceIndex</a>;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    Eigen::Vector4d c00(0.0, 0.0, s, 1.0);</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    Eigen::Vector4d c10(w, 0.0, s, 1.0);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    Eigen::Vector4d c01(0.0, h, s, 1.0);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    Eigen::Vector4d c11(w, h, s, 1.0);</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keywordflow">switch</span> (<a class="code hl_function" href="a07476.html#ab83df64577d422f4d13c7a779a17f962">orientation</a>) {</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="a03503.html#a811b01fcddbc7779574329328b16f2a9aaea35ecbc8c3c17c0a56a0697b13c685">mne::SliceOrientation::Axial</a>:</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="a03503.html#a811b01fcddbc7779574329328b16f2a9a28e8426a6ea4d80cad5e2efc00a85a9a">mne::SliceOrientation::Coronal</a>:</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>            <span class="comment">// u along x, v along z, slice along y</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>            c00 = Eigen::Vector4d(0.0, s, 0.0, 1.0);</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>            c10 = Eigen::Vector4d(w, s, 0.0, 1.0);</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>            c01 = Eigen::Vector4d(0.0, s, h, 1.0);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>            c11 = Eigen::Vector4d(w, s, h, 1.0);</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="a03503.html#a811b01fcddbc7779574329328b16f2a9a0a43717e78987cb2ee50ce676deb003f">mne::SliceOrientation::Sagittal</a>:</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>            <span class="comment">// u along y, v along z, slice along x</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>            c00 = Eigen::Vector4d(s, 0.0, 0.0, 1.0);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>            c10 = Eigen::Vector4d(s, w, 0.0, 1.0);</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>            c01 = Eigen::Vector4d(s, 0.0, h, 1.0);</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>            c11 = Eigen::Vector4d(s, w, h, 1.0);</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    }</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    setCorners((voxelToWorld * c00).head&lt;3&gt;(), (voxelToWorld * c10).head&lt;3&gt;(), (voxelToWorld * c01).head&lt;3&gt;(), (voxelToWorld * c11).head&lt;3&gt;());</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <a class="code hl_function" href="a07476.html#ae43ea48db99b7f5a6670e4beb1a56ba0">setVoxelToWorld</a>(voxelToWorld.cast&lt;<span class="keywordtype">float</span>&gt;());</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>}</div>
 </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
-<div class="foldopen" id="foldopen00124" data-start="{" data-end="}">
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="a07436.html#a60d6d7cafab0cdcf5c191613406e147d">  124</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="a07436.html#a60d6d7cafab0cdcf5c191613406e147d">isVisible</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <span class="keywordflow">return</span> m_visible;</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    }</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> </div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
+<div class="foldopen" id="foldopen00148" data-start="{" data-end="}">
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="a07476.html#ad56b605ad7866c987d9cd593c006d021">  148</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a07476.html#ad56b605ad7866c987d9cd593c006d021">MRISliceObject::setSliceToWorld</a>(<a class="code hl_struct" href="a07676.html">Image</a> <a class="code hl_function" href="a07476.html#aba6689b33552e69278b53de5dffcf96d">image</a>, <a class="code hl_enumeration" href="a03503.html#a811b01fcddbc7779574329328b16f2a9">mne::SliceOrientation</a> <a class="code hl_function" href="a07476.html#ab83df64577d422f4d13c7a779a17f962">orientation</a>, <span class="keywordtype">int</span> <a class="code hl_function" href="a07476.html#a849c21fc9e8f939a459cd2767582d68a">sliceIndex</a>, <span class="keyword">const</span> Eigen::Matrix4d&amp; imageToWorld)</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>{</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    m_image = std::move(<a class="code hl_function" href="a07476.html#aba6689b33552e69278b53de5dffcf96d">image</a>);</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    m_revision = next_revision();</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    m_orientation = <a class="code hl_function" href="a07476.html#ab83df64577d422f4d13c7a779a17f962">orientation</a>;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    m_sliceIndex = <a class="code hl_function" href="a07476.html#a849c21fc9e8f939a459cd2767582d68a">sliceIndex</a>;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> w = m_image.width;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> h = m_image.height;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    setCorners((imageToWorld * Eigen::Vector4d(0.0, 0.0, 0.0, 1.0)).head&lt;3&gt;(), (imageToWorld * Eigen::Vector4d(w, 0.0, 0.0, 1.0)).head&lt;3&gt;(),</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>               (imageToWorld * Eigen::Vector4d(0.0, h, 0.0, 1.0)).head&lt;3&gt;(), (imageToWorld * Eigen::Vector4d(w, h, 0.0, 1.0)).head&lt;3&gt;());</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>}</div>
 </div>
-<div class="foldopen" id="foldopen00128" data-start="{" data-end="}">
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="a07436.html#ab3f925dbe9cdef26b9588bd089539d0b">  128</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="a07436.html#ab3f925dbe9cdef26b9588bd089539d0b">setVisible</a>(<span class="keywordtype">bool</span> visible)</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    {</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        m_visible = visible;</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    }</div>
-</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="comment">//=========================================================================================================</span></div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keywordtype">bool</span> boundingBox(Eigen::Vector3f&amp; min, Eigen::Vector3f&amp; max) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keywordtype">void</span> setSelected(<span class="keywordtype">int</span> index, <span class="keywordtype">bool</span> selected);</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span> </div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="comment">//=========================================================================================================</span></div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keywordtype">int</span> intersect(<span class="keyword">const</span> Eigen::Vector3f&amp; rayOrigin, <span class="keyword">const</span> Eigen::Vector3f&amp; rayDir, <span class="keywordtype">float</span>&amp; dist) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordtype">void</span> createGeometry();</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <a class="code hl_class" href="a07512.html">RenderKey</a> m_renderKey;</div>
 <div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <span class="keywordtype">int</span> m_indexCount = 0;</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keywordtype">int</span> m_instanceCount = 0;</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <span class="keywordtype">bool</span> m_visible = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span></div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keyword">struct </span><a class="code hl_struct" href="a07428.html">VertexData</a></div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    {</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        <span class="keywordtype">float</span> x, y, z;</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        <span class="keywordtype">float</span> nx, ny, nz;</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    };</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span></div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <span class="comment">// Instance data: Model Matrix (4x4) + Color (vec4)</span></div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keyword">struct </span>InstanceData</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    {</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        <span class="keywordtype">float</span> model[16];</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        <span class="keywordtype">float</span> color[4];</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        <span class="keywordtype">float</span> isSelected; <span class="comment">// 1.0 = selected, 0.0 = not</span></div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    };</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span> </div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    std::vector&lt;std::byte&gt; m_vertexData;</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    std::vector&lt;std::byte&gt; m_indexData;</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    std::vector&lt;std::byte&gt; m_instanceData;</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    std::vector&lt;Eigen::Matrix4f&gt; m_loadedModels; </div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span> </div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    std::uint64_t m_geometryGeneration = 0;</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    std::uint64_t m_instanceGeneration = 0;</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>};</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span><span class="keywordtype">void</span> MRISliceObject::setCorners(<span class="keyword">const</span> Eigen::Vector3d&amp; c00, <span class="keyword">const</span> Eigen::Vector3d&amp; c10, <span class="keyword">const</span> Eigen::Vector3d&amp; c01, <span class="keyword">const</span> Eigen::Vector3d&amp; c11)</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>{</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    m_corner00 = c00.cast&lt;<span class="keywordtype">float</span>&gt;();</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    m_corner10 = c10.cast&lt;<span class="keywordtype">float</span>&gt;();</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    m_corner01 = c01.cast&lt;<span class="keywordtype">float</span>&gt;();</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    m_corner11 = c11.cast&lt;<span class="keywordtype">float</span>&gt;();</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>}</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span> </div>
+<div class="foldopen" id="foldopen00173" data-start="{" data-end="}">
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="a07476.html#ae43ea48db99b7f5a6670e4beb1a56ba0">  173</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a07476.html#ae43ea48db99b7f5a6670e4beb1a56ba0">MRISliceObject::setVoxelToWorld</a>(<span class="keyword">const</span> Eigen::Matrix4f&amp; voxelToWorld)</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>{</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <span class="keyword">const</span> Eigen::FullPivLU&lt;Eigen::Matrix4f&gt; lu(voxelToWorld);</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    m_worldToVoxel = lu.isInvertible() ? Eigen::Matrix4f(lu.inverse()) : Eigen::Matrix4f::Identity();</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>}</div>
+</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span> </div>
+<div class="foldopen" id="foldopen00181" data-start="{" data-end="}">
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno"><a class="line" href="a07476.html#a03da3545fafbafed77b98191dc0e0736">  181</a></span>Eigen::Matrix4f <a class="code hl_function" href="a07476.html#a03da3545fafbafed77b98191dc0e0736">MRISliceObject::sliceToWorld</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <span class="keyword">const</span> Eigen::Vector3f u = m_corner10 - m_corner00;</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keyword">const</span> Eigen::Vector3f v = m_corner01 - m_corner00;</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    <span class="keyword">const</span> Eigen::Vector3f n = u.cross(v).normalized();</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    Eigen::Matrix4f matrix = Eigen::Matrix4f::Identity();</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    matrix.block&lt;3, 1&gt;(0, 0) = u;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    matrix.block&lt;3, 1&gt;(0, 1) = v;</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    matrix.block&lt;3, 1&gt;(0, 2) = n;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    matrix.block&lt;3, 1&gt;(0, 3) = m_corner00;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <span class="keywordflow">return</span> matrix;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>}</div>
 </div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span> </div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>} <span class="comment">// namespace mne::viz</span></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><span class="comment">//=============================================================================================================</span></div>
 <div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span><span class="preprocessor">#endif </span><span class="comment">// VIZ_DIPOLEOBJECT_H</span></div>
-<div class="ttc" id="aa00872_html"><div class="ttname"><a href="a00872.html">style.h</a></div><div class="ttdoc">Colours, pens, brushes, fonts and text alignment of the scene library.</div></div>
-<div class="ttc" id="aa01127_html"><div class="ttname"><a href="a01127.html">viz_global.h</a></div><div class="ttdoc">Export macro of mne_viz — what the viewers show and how they behave, without a GUI toolkit.</div></div>
-<div class="ttc" id="aa01127_html_ab7a653ba7f0ccd13074ae387357dad49"><div class="ttname"><a href="a01127.html#ab7a653ba7f0ccd13074ae387357dad49">VIZSHARED_EXPORT</a></div><div class="ttdeci">#define VIZSHARED_EXPORT</div><div class="ttdef"><b>Definition</b> <a href="a01127_source.html#l00024">viz_global.h:24</a></div></div>
-<div class="ttc" id="aa01220_html"><div class="ttname"><a href="a01220.html">rendertypes.h</a></div><div class="ttdoc">Lightweight render-related enums (ShaderMode, VisualizationMode) shared across mne_viz_qt.</div></div>
-<div class="ttc" id="aa02696_html"><div class="ttname"><a href="a02696.html">dipole.h</a></div><div class="ttdoc">Ordered set of mne::ECD records — the result of a sequential dipole-fit run.</div></div>
-<div class="ttc" id="aa03712_html"><div class="ttname"><a href="a03712.html">mne::viz</a></div><div class="ttdoc">Visualization without a GUI toolkit: figures as display lists (figures/), the logic of the trace and ...</div><div class="ttdef"><b>Definition</b> <a href="a01781_source.html#l00016">map_value.h:17</a></div></div>
-<div class="ttc" id="aa06488_html"><div class="ttname"><a href="a06488.html">mne::Dipole</a></div><div class="ttdoc">Holds a set of Electric Current Dipoles.</div><div class="ttdef"><b>Definition</b> <a href="a02696_source.html#l00064">dipole.h:65</a></div></div>
-<div class="ttc" id="aa07428_html"><div class="ttname"><a href="a07428.html">mne::viz::VertexData</a></div><div class="ttdoc">Geometry of one brain surface vertex: position and normal.</div><div class="ttdef"><b>Definition</b> <a href="a01301_source.html#l00075">brainsurface.h:76</a></div></div>
-<div class="ttc" id="aa07436_html_a028197e94d44c4c3d3e33f4b6a68b05d"><div class="ttname"><a href="a07436.html#a028197e94d44c4c3d3e33f4b6a68b05d">mne::viz::DipoleObject::DipoleObject</a></div><div class="ttdeci">DipoleObject()</div></div>
-<div class="ttc" id="aa07436_html_a3ea2bcd5ed75d3fa5e711dbe78539b15"><div class="ttname"><a href="a07436.html#a3ea2bcd5ed75d3fa5e711dbe78539b15">mne::viz::DipoleObject::renderKey</a></div><div class="ttdeci">const RenderKey &amp; renderKey() const</div><div class="ttdef"><b>Definition</b> <a href="#l00110">dipoleobject.h:110</a></div></div>
-<div class="ttc" id="aa07436_html_a42116e5d15c3d9c4c288de1d259bc3e5"><div class="ttname"><a href="a07436.html#a42116e5d15c3d9c4c288de1d259bc3e5">mne::viz::DipoleObject::~DipoleObject</a></div><div class="ttdeci">~DipoleObject()</div></div>
-<div class="ttc" id="aa07436_html_a60d6d7cafab0cdcf5c191613406e147d"><div class="ttname"><a href="a07436.html#a60d6d7cafab0cdcf5c191613406e147d">mne::viz::DipoleObject::isVisible</a></div><div class="ttdeci">bool isVisible() const</div><div class="ttdef"><b>Definition</b> <a href="#l00124">dipoleobject.h:124</a></div></div>
-<div class="ttc" id="aa07436_html_a948c595466e0e8ca9adfe19e12a8967d"><div class="ttname"><a href="a07436.html#a948c595466e0e8ca9adfe19e12a8967d">mne::viz::DipoleObject::load</a></div><div class="ttdeci">void load(const mne::Dipole &amp;ecdSet, const std::vector&lt; Color &gt; &amp;colors={})</div><div class="ttdef"><b>Definition</b> <a href="a01208_source.html#l00084">dipoleobject.cpp:84</a></div></div>
-<div class="ttc" id="aa07436_html_aae621a5d8f3a75daf19d1dd2a8b857c7"><div class="ttname"><a href="a07436.html#aae621a5d8f3a75daf19d1dd2a8b857c7">mne::viz::DipoleObject::indexCount</a></div><div class="ttdeci">int indexCount() const</div><div class="ttdef"><b>Definition</b> <a href="#l00115">dipoleobject.h:115</a></div></div>
-<div class="ttc" id="aa07436_html_ab3f925dbe9cdef26b9588bd089539d0b"><div class="ttname"><a href="a07436.html#ab3f925dbe9cdef26b9588bd089539d0b">mne::viz::DipoleObject::setVisible</a></div><div class="ttdeci">void setVisible(bool visible)</div><div class="ttdef"><b>Definition</b> <a href="#l00128">dipoleobject.h:128</a></div></div>
-<div class="ttc" id="aa07436_html_ada3e9cc38e4337cd39ea6c334ca42c98"><div class="ttname"><a href="a07436.html#ada3e9cc38e4337cd39ea6c334ca42c98">mne::viz::DipoleObject::instanceCount</a></div><div class="ttdeci">int instanceCount() const</div><div class="ttdef"><b>Definition</b> <a href="#l00119">dipoleobject.h:119</a></div></div>
-<div class="ttc" id="aa07508_html"><div class="ttname"><a href="a07508.html">mne::viz::InstancedStreams</a></div><div class="ttdoc">CPU streams of an instanced mesh: one shape (vertices, indices) drawn once per instance.</div><div class="ttdef"><b>Definition</b> <a href="a01220_source.html#l00116">rendertypes.h:117</a></div></div>
-<div class="ttc" id="aa07512_html"><div class="ttname"><a href="a07512.html">mne::viz::RenderKey</a></div><div class="ttdoc">Identity of a renderable in the renderer&#39;s GPU resource cache.</div><div class="ttdef"><b>Definition</b> <a href="a01220_source.html#l00134">rendertypes.h:135</a></div></div>
-<div class="ttc" id="aa07820_html"><div class="ttname"><a href="a07820.html">mne::viz::Color</a></div><div class="ttdef"><b>Definition</b> <a href="a00872_source.html#l00047">style.h:48</a></div></div>
+<div class="foldopen" id="foldopen00196" data-start="{" data-end="}">
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno"><a class="line" href="a07476.html#a3457768add4fd561c85f546f41cb9ce4">  196</a></span>std::array&lt;float, 20&gt; <a class="code hl_function" href="a07476.html#a3457768add4fd561c85f546f41cb9ce4">MRISliceObject::quad</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    <span class="keywordflow">return</span> {m_corner00.x(), m_corner00.y(), m_corner00.z(), 0.f, 0.f, m_corner10.x(), m_corner10.y(), m_corner10.z(), 1.f, 0.f,</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>            m_corner01.x(), m_corner01.y(), m_corner01.z(), 0.f, 1.f, m_corner11.x(), m_corner11.y(), m_corner11.z(), 1.f, 1.f};</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>}</div>
+</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span> </div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
+<div class="foldopen" id="foldopen00204" data-start="{" data-end="}">
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno"><a class="line" href="a07476.html#ab1ce964141174957f1528749d8582370">  204</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a07476.html#ab1ce964141174957f1528749d8582370">MRISliceObject::setWindowLevel</a>(<span class="keywordtype">float</span> center, <span class="keywordtype">float</span> width)</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>{</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    m_windowCenter = center;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    m_windowWidth = width;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>}</div>
+</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span> </div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> </div>
+<div class="foldopen" id="foldopen00212" data-start="{" data-end="}">
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno"><a class="line" href="a07476.html#a6b35187c39a5d2c39103bf59a9cd1baf">  212</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="a07476.html#a6b35187c39a5d2c39103bf59a9cd1baf">MRISliceObject::setOpacity</a>(<span class="keywordtype">float</span> <a class="code hl_function" href="a07476.html#a6506257f9c0df3ed5e3d3f615a99434c">opacity</a>)</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>{</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    m_opacity = std::clamp(<a class="code hl_function" href="a07476.html#a6506257f9c0df3ed5e3d3f615a99434c">opacity</a>, 0.0f, 1.0f);</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>}</div>
+</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span> </div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span> </div>
+<div class="foldopen" id="foldopen00219" data-start="{" data-end="}">
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno"><a class="line" href="a07476.html#aaa0e003d10d697d587a85fcb6a2d4434">  219</a></span>std::optional&lt;float&gt; <a class="code hl_function" href="a07476.html#aaa0e003d10d697d587a85fcb6a2d4434">MRISliceObject::intersect</a>(<span class="keyword">const</span> Eigen::Vector3f&amp; origin, <span class="keyword">const</span> Eigen::Vector3f&amp; direction)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <span class="keyword">const</span> Eigen::Vector3f u = m_corner10 - m_corner00;</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="keyword">const</span> Eigen::Vector3f v = m_corner01 - m_corner00;</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="keyword">const</span> Eigen::Vector3f normal = u.cross(v);</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> denominator = normal.dot(direction);</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    <span class="keywordflow">if</span> (std::abs(denominator) &lt;= std::numeric_limits&lt;float&gt;::epsilon() * normal.norm()) {</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        <span class="keywordflow">return</span> std::nullopt;</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    }</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> distance = normal.dot(m_corner00 - origin) / denominator;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    <span class="keywordflow">if</span> (distance &lt; 0.0f) {</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <span class="keywordflow">return</span> std::nullopt;</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    }</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    <span class="keyword">const</span> Eigen::Vector2f uv = <a class="code hl_function" href="a07476.html#a90da951a9691c2116695af9de15b0b71">textureCoordinates</a>(origin + distance * direction);</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    <span class="keywordflow">if</span> (uv.x() &lt; 0.0f || uv.x() &gt; 1.0f || uv.y() &lt; 0.0f || uv.y() &gt; 1.0f) {</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        <span class="keywordflow">return</span> std::nullopt;</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    }</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    <span class="keywordflow">return</span> distance;</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>}</div>
+</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span> </div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span> </div>
+<div class="foldopen" id="foldopen00241" data-start="{" data-end="}">
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno"><a class="line" href="a07476.html#a90da951a9691c2116695af9de15b0b71">  241</a></span>Eigen::Vector2f <a class="code hl_function" href="a07476.html#a90da951a9691c2116695af9de15b0b71">MRISliceObject::textureCoordinates</a>(<span class="keyword">const</span> Eigen::Vector3f&amp; world)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    <span class="comment">// Least squares in the plane, so the quad may be sheared</span></div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    <span class="keyword">const</span> Eigen::Vector3f u = m_corner10 - m_corner00;</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    <span class="keyword">const</span> Eigen::Vector3f v = m_corner01 - m_corner00;</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    <span class="keyword">const</span> Eigen::Vector3f d = world - m_corner00;</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> uu = u.dot(u);</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> uv = u.dot(v);</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> vv = v.dot(v);</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> determinant = uu * vv - uv * uv;</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    <span class="keywordflow">if</span> (std::abs(determinant) &lt;= std::numeric_limits&lt;float&gt;::min()) {</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>        <span class="keywordflow">return</span> {std::numeric_limits&lt;float&gt;::quiet_NaN(), std::numeric_limits&lt;float&gt;::quiet_NaN()};</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    }</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> du = d.dot(u);</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> dv = d.dot(v);</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    <span class="keywordflow">return</span> {(vv * du - uv * dv) / determinant, (uu * dv - uv * du) / determinant};</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>}</div>
+</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span> </div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span> </div>
+<div class="foldopen" id="foldopen00261" data-start="{" data-end="}">
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno"><a class="line" href="a07476.html#abd1e2a5d6ea9db17fdb7e1cc16b4228a">  261</a></span><span class="keywordtype">float</span> <a class="code hl_function" href="a07476.html#abd1e2a5d6ea9db17fdb7e1cc16b4228a">MRISliceObject::intensityAt</a>(<span class="keyword">const</span> Eigen::Vector3f&amp; world)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    <span class="keyword">const</span> Eigen::Vector2f uv = <a class="code hl_function" href="a07476.html#a90da951a9691c2116695af9de15b0b71">textureCoordinates</a>(world);</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="a07476.html#a5cf01c1d2cbc70c10733e3fc9ceb026e">hasImage</a>() || !(uv.x() &gt;= 0.0f &amp;&amp; uv.x() &lt;= 1.0f &amp;&amp; uv.y() &gt;= 0.0f &amp;&amp; uv.y() &lt;= 1.0f)) {</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        <span class="keywordflow">return</span> std::numeric_limits&lt;float&gt;::quiet_NaN();</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    }</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> x = std::clamp(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(uv.x() * <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(m_image.width)), 0, m_image.width - 1);</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> y = std::clamp(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(uv.y() * <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(m_image.height)), 0, m_image.height - 1);</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(m_image.pixel(x, y).r) / 255.0f;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>}</div>
+</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span> </div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span><span class="comment">//=============================================================================================================</span></div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span> </div>
+<div class="foldopen" id="foldopen00274" data-start="{" data-end="}">
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno"><a class="line" href="a07476.html#a6d246c43d624236d5696bc09bb30999b">  274</a></span>Eigen::Vector3f <a class="code hl_function" href="a07476.html#a6d246c43d624236d5696bc09bb30999b">MRISliceObject::voxelAt</a>(<span class="keyword">const</span> Eigen::Vector3f&amp; world)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    <span class="keywordflow">return</span> (m_worldToVoxel * world.homogeneous()).head&lt;3&gt;();</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>}</div>
+</div>
+<div class="ttc" id="aa01238_html"><div class="ttname"><a href="a01238.html">mri_slice_object.h</a></div><div class="ttdoc">MRISliceObject: one slice of an MRI volume as a textured quad in the brain scene, with the mapping of...</div></div>
+<div class="ttc" id="aa03476_html"><div class="ttname"><a href="a03476.html">mri_volume.h</a></div><div class="ttdoc">Format-agnostic in-memory representation of a 3D MRI volume plus its slice decomposition.</div></div>
+<div class="ttc" id="aa03503_html_a811b01fcddbc7779574329328b16f2a9"><div class="ttname"><a href="a03503.html#a811b01fcddbc7779574329328b16f2a9">mne::SliceOrientation</a></div><div class="ttdeci">SliceOrientation</div><div class="ttdef"><b>Definition</b> <a href="a03473_source.html#l00076">mri_slicer.h:77</a></div></div>
+<div class="ttc" id="aa03503_html_a811b01fcddbc7779574329328b16f2a9a0a43717e78987cb2ee50ce676deb003f"><div class="ttname"><a href="a03503.html#a811b01fcddbc7779574329328b16f2a9a0a43717e78987cb2ee50ce676deb003f">mne::SliceOrientation::Sagittal</a></div><div class="ttdeci">@ Sagittal</div><div class="ttdef"><b>Definition</b> <a href="a03473_source.html#l00080">mri_slicer.h:80</a></div></div>
+<div class="ttc" id="aa03503_html_a811b01fcddbc7779574329328b16f2a9a28e8426a6ea4d80cad5e2efc00a85a9a"><div class="ttname"><a href="a03503.html#a811b01fcddbc7779574329328b16f2a9a28e8426a6ea4d80cad5e2efc00a85a9a">mne::SliceOrientation::Coronal</a></div><div class="ttdeci">@ Coronal</div><div class="ttdef"><b>Definition</b> <a href="a03473_source.html#l00079">mri_slicer.h:79</a></div></div>
+<div class="ttc" id="aa03503_html_a811b01fcddbc7779574329328b16f2a9aaea35ecbc8c3c17c0a56a0697b13c685"><div class="ttname"><a href="a03503.html#a811b01fcddbc7779574329328b16f2a9aaea35ecbc8c3c17c0a56a0697b13c685">mne::SliceOrientation::Axial</a></div><div class="ttdeci">@ Axial</div><div class="ttdef"><b>Definition</b> <a href="a03473_source.html#l00078">mri_slicer.h:78</a></div></div>
+<div class="ttc" id="aa03712_html"><div class="ttname"><a href="a03712.html">mne::viz</a></div><div class="ttdoc">Visualization without a GUI toolkit: figures as display lists (figures/), the logic of the trace and ...</div><div class="ttdef"><b>Definition</b> <a href="a01775_source.html#l00016">map_value.h:17</a></div></div>
+<div class="ttc" id="aa07052_html"><div class="ttname"><a href="a07052.html">mne::MRISliceImage</a></div><div class="ttdoc">Single 2D MRI cross-section produced by MRISlicer (pixel buffer + RAS metadata).</div><div class="ttdef"><b>Definition</b> <a href="a03473_source.html#l00094">mri_slicer.h:95</a></div></div>
+<div class="ttc" id="aa07052_html_a613c6aea703a258b9fce7bd036c38a15"><div class="ttname"><a href="a07052.html#a613c6aea703a258b9fce7bd036c38a15">mne::MRISliceImage::sliceToRas</a></div><div class="ttdeci">Eigen::Matrix4f sliceToRas</div><div class="ttdef"><b>Definition</b> <a href="a03473_source.html#l00101">mri_slicer.h:101</a></div></div>
+<div class="ttc" id="aa07052_html_aa4eeb0fddc301ebfb7a902bf870a9ccc"><div class="ttname"><a href="a07052.html#aa4eeb0fddc301ebfb7a902bf870a9ccc">mne::MRISliceImage::pixels</a></div><div class="ttdeci">Eigen::MatrixXf pixels</div><div class="ttdef"><b>Definition</b> <a href="a03473_source.html#l00096">mri_slicer.h:96</a></div></div>
+<div class="ttc" id="aa07052_html_ac8aa3d4448d96e471f2a416c5d067ec4"><div class="ttname"><a href="a07052.html#ac8aa3d4448d96e471f2a416c5d067ec4">mne::MRISliceImage::width</a></div><div class="ttdeci">int width</div><div class="ttdef"><b>Definition</b> <a href="a03473_source.html#l00097">mri_slicer.h:97</a></div></div>
+<div class="ttc" id="aa07052_html_ac96925e5b182f8295078b10b4e52eb00"><div class="ttname"><a href="a07052.html#ac96925e5b182f8295078b10b4e52eb00">mne::MRISliceImage::sliceIndex</a></div><div class="ttdeci">int sliceIndex</div><div class="ttdef"><b>Definition</b> <a href="a03473_source.html#l00100">mri_slicer.h:100</a></div></div>
+<div class="ttc" id="aa07052_html_adbe1437aede9a872f2ad7d05ecd474b2"><div class="ttname"><a href="a07052.html#adbe1437aede9a872f2ad7d05ecd474b2">mne::MRISliceImage::height</a></div><div class="ttdeci">int height</div><div class="ttdef"><b>Definition</b> <a href="a03473_source.html#l00098">mri_slicer.h:98</a></div></div>
+<div class="ttc" id="aa07052_html_ae6a82c5cc9554b37da8e83e91af45047"><div class="ttname"><a href="a07052.html#ae6a82c5cc9554b37da8e83e91af45047">mne::MRISliceImage::orientation</a></div><div class="ttdeci">SliceOrientation orientation</div><div class="ttdef"><b>Definition</b> <a href="a03473_source.html#l00099">mri_slicer.h:99</a></div></div>
+<div class="ttc" id="aa07056_html_adbbe7db330ca006c53edb1c7dc255f29"><div class="ttname"><a href="a07056.html#adbbe7db330ca006c53edb1c7dc255f29">mne::MRISlicer::extractOrthogonal</a></div><div class="ttdeci">static std::vector&lt; MRISliceImage &gt; extractOrthogonal(const std::vector&lt; float &gt; &amp;volData, const std::array&lt; int, 3 &gt; &amp;dims, const Eigen::Matrix4f &amp;vox2ras, const Eigen::Vector3f &amp;rasPoint)</div></div>
+<div class="ttc" id="aa07064_html"><div class="ttname"><a href="a07064.html">mne::MRIVolume</a></div><div class="ttdoc">Format-agnostic 3D MRI volume: header geometry, voxel buffer (as a vector of MRISlice),...</div><div class="ttdef"><b>Definition</b> <a href="a03476_source.html#l00147">mri_volume.h:148</a></div></div>
+<div class="ttc" id="aa07064_html_abdbd27db0f60979940e2aa334e810ec2"><div class="ttname"><a href="a07064.html#abdbd27db0f60979940e2aa334e810ec2">mne::MRIVolume::computeVox2RasTkr</a></div><div class="ttdeci">Eigen::Matrix4f computeVox2RasTkr() const</div><div class="ttdef"><b>Definition</b> <a href="a03488_source.html#l00180">mri_volume.cpp:180</a></div></div>
+<div class="ttc" id="aa07064_html_ae54934ea631733b21113ca7c668eed24"><div class="ttname"><a href="a07064.html#ae54934ea631733b21113ca7c668eed24">mne::MRIVolume::isValid</a></div><div class="ttdeci">bool isValid() const</div><div class="ttdef"><b>Definition</b> <a href="a03488_source.html#l00085">mri_volume.cpp:85</a></div></div>
+<div class="ttc" id="aa07476_html_a03da3545fafbafed77b98191dc0e0736"><div class="ttname"><a href="a07476.html#a03da3545fafbafed77b98191dc0e0736">mne::viz::MRISliceObject::sliceToWorld</a></div><div class="ttdeci">Eigen::Matrix4f sliceToWorld() const</div><div class="ttdef"><b>Definition</b> <a href="#l00181">mri_slice_object.cpp:181</a></div></div>
+<div class="ttc" id="aa07476_html_a26c673e0988453f0f7cccd721b9d55a1"><div class="ttname"><a href="a07476.html#a26c673e0988453f0f7cccd721b9d55a1">mne::viz::MRISliceObject::setSlice</a></div><div class="ttdeci">void setSlice(Image image, mne::SliceOrientation orientation, int sliceIndex, const Eigen::Matrix4d &amp;voxelToWorld)</div><div class="ttdef"><b>Definition</b> <a href="#l00109">mri_slice_object.cpp:109</a></div></div>
+<div class="ttc" id="aa07476_html_a3457768add4fd561c85f546f41cb9ce4"><div class="ttname"><a href="a07476.html#a3457768add4fd561c85f546f41cb9ce4">mne::viz::MRISliceObject::quad</a></div><div class="ttdeci">std::array&lt; float, 20 &gt; quad() const</div><div class="ttdef"><b>Definition</b> <a href="#l00196">mri_slice_object.cpp:196</a></div></div>
+<div class="ttc" id="aa07476_html_a3f3d9cb47f5a850f70e395b9eb8e4c99"><div class="ttname"><a href="a07476.html#a3f3d9cb47f5a850f70e395b9eb8e4c99">mne::viz::MRISliceObject::setSliceImage</a></div><div class="ttdeci">void setSliceImage(const mne::MRISliceImage &amp;slice)</div><div class="ttdef"><b>Definition</b> <a href="#l00102">mri_slice_object.cpp:102</a></div></div>
+<div class="ttc" id="aa07476_html_a5cf01c1d2cbc70c10733e3fc9ceb026e"><div class="ttname"><a href="a07476.html#a5cf01c1d2cbc70c10733e3fc9ceb026e">mne::viz::MRISliceObject::hasImage</a></div><div class="ttdeci">bool hasImage() const</div><div class="ttdef"><b>Definition</b> <a href="a01238_source.html#l00174">mri_slice_object.h:174</a></div></div>
+<div class="ttc" id="aa07476_html_a6506257f9c0df3ed5e3d3f615a99434c"><div class="ttname"><a href="a07476.html#a6506257f9c0df3ed5e3d3f615a99434c">mne::viz::MRISliceObject::opacity</a></div><div class="ttdeci">float opacity() const</div><div class="ttdef"><b>Definition</b> <a href="a01238_source.html#l00222">mri_slice_object.h:222</a></div></div>
+<div class="ttc" id="aa07476_html_a6b35187c39a5d2c39103bf59a9cd1baf"><div class="ttname"><a href="a07476.html#a6b35187c39a5d2c39103bf59a9cd1baf">mne::viz::MRISliceObject::setOpacity</a></div><div class="ttdeci">void setOpacity(float opacity)</div><div class="ttdef"><b>Definition</b> <a href="#l00212">mri_slice_object.cpp:212</a></div></div>
+<div class="ttc" id="aa07476_html_a6d246c43d624236d5696bc09bb30999b"><div class="ttname"><a href="a07476.html#a6d246c43d624236d5696bc09bb30999b">mne::viz::MRISliceObject::voxelAt</a></div><div class="ttdeci">Eigen::Vector3f voxelAt(const Eigen::Vector3f &amp;world) const</div><div class="ttdef"><b>Definition</b> <a href="#l00274">mri_slice_object.cpp:274</a></div></div>
+<div class="ttc" id="aa07476_html_a849c21fc9e8f939a459cd2767582d68a"><div class="ttname"><a href="a07476.html#a849c21fc9e8f939a459cd2767582d68a">mne::viz::MRISliceObject::sliceIndex</a></div><div class="ttdeci">int sliceIndex() const</div><div class="ttdef"><b>Definition</b> <a href="a01238_source.html#l00156">mri_slice_object.h:156</a></div></div>
+<div class="ttc" id="aa07476_html_a90da951a9691c2116695af9de15b0b71"><div class="ttname"><a href="a07476.html#a90da951a9691c2116695af9de15b0b71">mne::viz::MRISliceObject::textureCoordinates</a></div><div class="ttdeci">Eigen::Vector2f textureCoordinates(const Eigen::Vector3f &amp;world) const</div><div class="ttdef"><b>Definition</b> <a href="#l00241">mri_slice_object.cpp:241</a></div></div>
+<div class="ttc" id="aa07476_html_aaa0e003d10d697d587a85fcb6a2d4434"><div class="ttname"><a href="a07476.html#aaa0e003d10d697d587a85fcb6a2d4434">mne::viz::MRISliceObject::intersect</a></div><div class="ttdeci">std::optional&lt; float &gt; intersect(const Eigen::Vector3f &amp;origin, const Eigen::Vector3f &amp;direction) const</div><div class="ttdef"><b>Definition</b> <a href="#l00219">mri_slice_object.cpp:219</a></div></div>
+<div class="ttc" id="aa07476_html_aae6afe8c6dabffa08367bf1e1fe0215c"><div class="ttname"><a href="a07476.html#aae6afe8c6dabffa08367bf1e1fe0215c">mne::viz::MRISliceObject::orthogonal</a></div><div class="ttdeci">static std::vector&lt; MRISliceObject &gt; orthogonal(const mne::MRIVolume &amp;volume, const Eigen::Vector3f &amp;crosshair)</div><div class="ttdef"><b>Definition</b> <a href="#l00082">mri_slice_object.cpp:82</a></div></div>
+<div class="ttc" id="aa07476_html_ab1ce964141174957f1528749d8582370"><div class="ttname"><a href="a07476.html#ab1ce964141174957f1528749d8582370">mne::viz::MRISliceObject::setWindowLevel</a></div><div class="ttdeci">void setWindowLevel(float center, float width)</div><div class="ttdef"><b>Definition</b> <a href="#l00204">mri_slice_object.cpp:204</a></div></div>
+<div class="ttc" id="aa07476_html_ab83df64577d422f4d13c7a779a17f962"><div class="ttname"><a href="a07476.html#ab83df64577d422f4d13c7a779a17f962">mne::viz::MRISliceObject::orientation</a></div><div class="ttdeci">mne::SliceOrientation orientation() const</div><div class="ttdef"><b>Definition</b> <a href="a01238_source.html#l00150">mri_slice_object.h:150</a></div></div>
+<div class="ttc" id="aa07476_html_aba6689b33552e69278b53de5dffcf96d"><div class="ttname"><a href="a07476.html#aba6689b33552e69278b53de5dffcf96d">mne::viz::MRISliceObject::image</a></div><div class="ttdeci">const Image &amp; image() const</div><div class="ttdef"><b>Definition</b> <a href="a01238_source.html#l00162">mri_slice_object.h:162</a></div></div>
+<div class="ttc" id="aa07476_html_abd1e2a5d6ea9db17fdb7e1cc16b4228a"><div class="ttname"><a href="a07476.html#abd1e2a5d6ea9db17fdb7e1cc16b4228a">mne::viz::MRISliceObject::intensityAt</a></div><div class="ttdeci">float intensityAt(const Eigen::Vector3f &amp;world) const</div><div class="ttdef"><b>Definition</b> <a href="#l00261">mri_slice_object.cpp:261</a></div></div>
+<div class="ttc" id="aa07476_html_ad56b605ad7866c987d9cd593c006d021"><div class="ttname"><a href="a07476.html#ad56b605ad7866c987d9cd593c006d021">mne::viz::MRISliceObject::setSliceToWorld</a></div><div class="ttdeci">void setSliceToWorld(Image image, mne::SliceOrientation orientation, int sliceIndex, const Eigen::Matrix4d &amp;imageToWorld)</div><div class="ttdef"><b>Definition</b> <a href="#l00148">mri_slice_object.cpp:148</a></div></div>
+<div class="ttc" id="aa07476_html_ae43ea48db99b7f5a6670e4beb1a56ba0"><div class="ttname"><a href="a07476.html#ae43ea48db99b7f5a6670e4beb1a56ba0">mne::viz::MRISliceObject::setVoxelToWorld</a></div><div class="ttdeci">void setVoxelToWorld(const Eigen::Matrix4f &amp;voxelToWorld)</div><div class="ttdef"><b>Definition</b> <a href="#l00173">mri_slice_object.cpp:173</a></div></div>
+<div class="ttc" id="aa07476_html_aec3abe1b035ffb2115beaf013009ebe9"><div class="ttname"><a href="a07476.html#aec3abe1b035ffb2115beaf013009ebe9">mne::viz::MRISliceObject::MRISliceObject</a></div><div class="ttdeci">MRISliceObject()</div></div>
+<div class="ttc" id="aa07676_html"><div class="ttname"><a href="a07676.html">mne::viz::Image</a></div><div class="ttdef"><b>Definition</b> <a href="a00977_source.html#l00050">display_list.h:51</a></div></div>
+<div class="ttc" id="aa07676_html_a31d6f8565206e2ca9aec26272587ba9a"><div class="ttname"><a href="a07676.html#a31d6f8565206e2ca9aec26272587ba9a">mne::viz::Image::transparent</a></div><div class="ttdeci">static Image transparent(int w, int h)</div><div class="ttdef"><b>Definition</b> <a href="a00977_source.html#l00062">display_list.h:62</a></div></div>
+<div class="ttc" id="aa07676_html_a91622590e14ee94973a8c1396eac5e1b"><div class="ttname"><a href="a07676.html#a91622590e14ee94973a8c1396eac5e1b">mne::viz::Image::rgba</a></div><div class="ttdeci">std::vector&lt; std::uint8_t &gt; rgba</div><div class="ttdef"><b>Definition</b> <a href="a00977_source.html#l00054">display_list.h:54</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

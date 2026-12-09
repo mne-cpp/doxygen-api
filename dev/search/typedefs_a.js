@@ -1,13 +1,13 @@
 var searchData=
 [
-  ['matrix_0',['Matrix',['../a08444.html#a33390fc4d79df3039208028b61bb06fb',1,'mne::viz::SweepBuffer']]],
-  ['matrix6t_1',['Matrix6T',['../a06624.html#a55ba3c5b42ed085463908a6780bf9560',1,'mne::RAPMUSIC']]],
-  ['matrix6xt_2',['Matrix6XT',['../a06624.html#a4c9ac76f38654e4537b67e7dfcf8c1ae',1,'mne::RAPMUSIC']]],
+  ['matrix_0',['Matrix',['../a08452.html#a33390fc4d79df3039208028b61bb06fb',1,'mne::viz::SweepBuffer']]],
+  ['matrix6t_1',['Matrix6T',['../a06628.html#a55ba3c5b42ed085463908a6780bf9560',1,'mne::RAPMUSIC']]],
+  ['matrix6xt_2',['Matrix6XT',['../a06628.html#a4c9ac76f38654e4537b67e7dfcf8c1ae',1,'mne::RAPMUSIC']]],
   ['matrixdau16_3',['MatrixDau16',['../a03503.html#ae5c9bc4b8fac133471d10caeeb5bf241',1,'mne']]],
   ['matrixshort_4',['MatrixShort',['../a03503.html#af079209d673de21dba49aed8eee767a7',1,'mne']]],
-  ['matrixx6t_5',['MatrixX6T',['../a06624.html#a19f8968e1764d1b88b66e5c07d13bf31',1,'mne::RAPMUSIC']]],
+  ['matrixx6t_5',['MatrixX6T',['../a06628.html#a19f8968e1764d1b88b66e5c07d13bf31',1,'mne::RAPMUSIC']]],
   ['matrixxdr_6',['MatrixXdR',['../a03713.html#a96fbc0ce2fb1b1e5b411c63163fed749',1,'mne::viz::qt']]],
-  ['matrixxt_7',['MatrixXT',['../a06624.html#aec482feae910d191b62c47bcde57e7c7',1,'mne::RAPMUSIC']]],
+  ['matrixxt_7',['MatrixXT',['../a06628.html#aec482feae910d191b62c47bcde57e7c7',1,'mne::RAPMUSIC']]],
   ['mrangle_8',['MRAngle',['../a03507.html#afbdf53affe4ff2c865841519fc32aa2b',1,'mne::detail']]],
   ['mrfield_9',['MRField',['../a03507.html#a9dff316e3856506b9cd67e68ad6b4b59',1,'mne::detail']]],
   ['mrgradient_10',['MRGradient',['../a03507.html#a92130b0f5e68eb10b665b3e07416b4ef',1,'mne::detail']]],
@@ -18,7 +18,7 @@ var searchData=
   ['mrslewrate_15',['MRSlewRate',['../a03507.html#a9cdfc3a3a04b4ef0b6714e6e5f9e8f26',1,'mne::detail']]],
   ['mrspatialfrequency_16',['MRSpatialFrequency',['../a03507.html#abbc568cfdfbfa549588a39f8a9d4c349',1,'mne::detail']]],
   ['mrtime_17',['MRTime',['../a03507.html#ab95f05632a968778aa9f4542517e6b2d',1,'mne::detail']]],
-  ['musicdipole_5fdouble_18',['MUSICDipole_DOUBLE',['../a02678.html#a2e6f166f5dc867630274877ef1aae232',1,'music_dipole.h']]],
-  ['musicdipole_5ffloat_19',['MUSICDipole_FLOAT',['../a02678.html#aaab5ce3eede5d2f2e9d361b9f2a03acc',1,'music_dipole.h']]],
-  ['musicdipole_5fint_20',['MUSICDipole_INT',['../a02678.html#a6242da37984d435ab417dbd2a662e304',1,'music_dipole.h']]]
+  ['musicdipole_5fdouble_18',['MUSICDipole_DOUBLE',['../a02672.html#a2e6f166f5dc867630274877ef1aae232',1,'music_dipole.h']]],
+  ['musicdipole_5ffloat_19',['MUSICDipole_FLOAT',['../a02672.html#aaab5ce3eede5d2f2e9d361b9f2a03acc',1,'music_dipole.h']]],
+  ['musicdipole_5fint_20',['MUSICDipole_INT',['../a02672.html#a6242da37984d435ab417dbd2a662e304',1,'music_dipole.h']]]
 ];

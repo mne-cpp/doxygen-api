@@ -1,7 +1,7 @@
 var searchData=
 [
   ['join_0',['join',['../a03503.html#a6dac25aa87dac199ba444eed9f46ae22',1,'mne']]],
-  ['join_5fgroup_1',['join_group',['../a07080.html#a813bc47015ad364e7b46acc4059a906f',1,'mne::UDPSocket::join_group()'],['../a09026.html#a813bc47015ad364e7b46acc4059a906f',1,'UDPSocket::join_group()']]],
+  ['join_5fgroup_1',['join_group',['../a07084.html#a813bc47015ad364e7b46acc4059a906f',1,'mne::UDPSocket::join_group()'],['../a09034.html#a813bc47015ad364e7b46acc4059a906f',1,'UDPSocket::join_group()']]],
   ['joindiscoverygroups_2',['joinDiscoveryGroups',['../a03507.html#ae0c00789a959d49cb43925048e3f7a3e',1,'mne::detail']]],
   ['jsonarray_3',['JSONArray',['../a04968.html#a6a3f7830e2a01462d56f882c8afb0e37',1,'mne::JSONArray::JSONArray()=default'],['../a04968.html#a7890b540877ae0f9b93e5764496837b9',1,'mne::JSONArray::JSONArray(std::initializer_list&lt; JSONValue &gt; values)']]],
   ['jsondocument_4',['JSONDocument',['../a04988.html#af95f9acda0a43724ec7ee06b4afaa707',1,'mne::JSONDocument::JSONDocument()=default'],['../a04988.html#a1e30a00e4ed8023a24705d36f7a0965d',1,'mne::JSONDocument::JSONDocument(JSONArray array) noexcept'],['../a04988.html#a82db0076f895387736951305c0c413eb',1,'mne::JSONDocument::JSONDocument(JSONObject object) noexcept']]],

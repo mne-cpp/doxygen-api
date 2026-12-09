@@ -7,5 +7,5 @@ var searchData=
   ['gputopology_4',['GPUTopology',['../a03712.html#a89a5e9ac18ba36a5206fdc0999987bed',1,'mne::viz']]],
   ['gpuvertexformat_5',['GPUVertexFormat',['../a03712.html#a1e5320ea9be73fb7fa127d695de58b54',1,'mne::viz']]],
   ['gradientaxis_6',['GradientAxis',['../a03507.html#a7074f289261ae34ed3fc1b2d56a1d3f1',1,'mne::detail']]],
-  ['guimode_7',['GuiMode',['../a07228.html#a5881f822132ea9683121a1a0f3d714e8',1,'mne::viz::qt::AbstractView::GuiMode'],['../a08308.html#a866d7a2c8a6c22088ba5e0a12f723f1c',1,'mne::viz::Panel::GuiMode']]]
+  ['guimode_7',['GuiMode',['../a07232.html#a5881f822132ea9683121a1a0f3d714e8',1,'mne::viz::qt::AbstractView::GuiMode'],['../a08316.html#a866d7a2c8a6c22088ba5e0a12f723f1c',1,'mne::viz::Panel::GuiMode']]]
 ];

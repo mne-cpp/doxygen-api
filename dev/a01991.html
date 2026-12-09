@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/fs/label_utils.cpp File Reference</title>
+    <title>MNE-CPP: src/libs/mne/fs/atlas_lookup.cpp File Reference</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -255,116 +255,126 @@ $(function() {
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
-  <div class="headertitle"><div class="title">label_utils.cpp File Reference</div></div>
+  <div class="headertitle"><div class="title">atlas_lookup.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Implementation of mne::LabelUtils: grow / split labels on the surface mesh and convert between source-estimate matrices and labels.  
+<p>Implementation of mne::AtlasLookup: RAS → region-name resolver over a FreeSurfer volumetric parcellation.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="a02006_source.html">label_utils.h</a>&quot;</code><br />
-<code>#include &lt;algorithm&gt;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="a02009_source.html">atlas_lookup.h</a>&quot;</code><br />
+<code>#include &lt;<a class="el" href="a02777_source.html">mne/base/log.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a02804_source.html">mne/base/byte_stream.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a02843_source.html">mne/base/endian.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a02816_source.html">mne/base/string_utils.h</a>&gt;</code><br />
+<code>#include &lt;Eigen/LU&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
-<code>#include &lt;format&gt;</code><br />
-<code>#include &lt;limits&gt;</code><br />
-<code>#include &lt;numeric&gt;</code><br />
+<code>#include &lt;cstring&gt;</code><br />
 <code>#include &lt;unordered_map&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Include dependency graph for label_utils.cpp:</div>
+Include dependency graph for atlas_lookup.cpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="a01992.png" border="0" usemap="#asrc_2libs_2mne_2fs_2label__utils_8cpp" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2fs_2label__utils_8cpp" id="asrc_2libs_2mne_2fs_2label__utils_8cpp">
-<area shape="rect" title="Implementation of mne::LabelUtils: grow / split labels on the surface mesh and convert between source..." alt="" coords="1341,5,1494,45"/>
-<area shape="rect" href="a02006.html" title="Surface&#45;mesh label manipulation: grow, split into connected components, STC ↔ label conversion." alt="" coords="379,93,480,119"/>
-<area shape="poly" title=" " alt="" coords="1341,35,494,102,494,97,1341,30"/>
-<area shape="rect" title=" " alt="" coords="1261,387,1328,412"/>
-<area shape="poly" title=" " alt="" coords="1342,48,1301,67,1266,95,1251,115,1244,133,1241,178,1241,254,1245,288,1256,320,1282,374,1277,376,1251,322,1240,289,1236,254,1236,178,1239,131,1247,112,1262,91,1298,62,1340,43"/>
-<area shape="rect" title=" " alt="" coords="1276,93,1361,119"/>
-<area shape="poly" title=" " alt="" coords="1395,48,1346,87,1343,82,1392,43"/>
-<area shape="rect" title=" " alt="" coords="1386,93,1449,119"/>
-<area shape="poly" title=" " alt="" coords="1420,46,1420,79,1415,79,1415,46"/>
-<area shape="rect" title=" " alt="" coords="1473,93,1532,119"/>
-<area shape="poly" title=" " alt="" coords="1440,44,1482,82,1478,86,1436,48"/>
-<area shape="rect" title=" " alt="" coords="1556,93,1631,119"/>
-<area shape="poly" title=" " alt="" coords="1461,43,1556,85,1554,90,1459,48"/>
-<area shape="rect" title=" " alt="" coords="1655,93,1779,119"/>
-<area shape="poly" title=" " alt="" coords="1490,43,1661,87,1660,92,1489,48"/>
-<area shape="rect" href="a02039.html" title="Export macro of mne_fs — FreeSurfer surface, annotation and parcellation I/O for mne&#45;cpp." alt="" coords="253,240,347,265"/>
-<area shape="poly" title=" " alt="" coords="407,121,374,141,342,168,323,198,310,228,305,226,318,195,338,165,371,137,404,116"/>
-<area shape="rect" href="a02036.html" title="Reader and in&#45;memory representation of a FreeSurfer/MNE surface label (.label)." alt="" coords="91,167,157,192"/>
-<area shape="poly" title=" " alt="" coords="381,121,171,170,170,165,380,116"/>
-<area shape="rect" title=" " alt="" coords="137,240,229,265"/>
-<area shape="poly" title=" " alt="" coords="409,121,321,169,214,235,211,230,319,164,406,116"/>
-<area shape="rect" title=" " alt="" coords="19,387,77,412"/>
-<area shape="poly" title=" " alt="" coords="379,114,216,134,136,150,80,169,57,184,41,198,29,216,19,241,10,267,8,289,17,338,34,374,29,377,12,339,3,289,5,266,14,239,25,213,37,194,54,179,78,164,134,145,216,129,378,109"/>
-<area shape="rect" href="a02027.html" title="Reader and in&#45;memory representation of a single FreeSurfer triangular surface (e.g...." alt="" coords="353,167,506,192"/>
-<area shape="poly" title=" " alt="" coords="432,119,432,153,427,153,427,119"/>
-<area shape="rect" title=" " alt="" coords="1005,313,1059,339"/>
-<area shape="poly" title=" " alt="" coords="462,116,994,308,992,313,460,121"/>
-<area shape="rect" title=" " alt="" coords="1083,313,1146,339"/>
-<area shape="poly" title=" " alt="" coords="480,106,592,111,732,121,865,138,920,150,960,164,1006,194,1046,231,1079,268,1102,300,1098,303,1074,272,1042,234,1003,198,958,169,918,155,864,144,731,127,592,116,480,111"/>
-<area shape="rect" title=" " alt="" coords="811,167,947,192"/>
-<area shape="poly" title=" " alt="" coords="481,113,798,163,797,168,480,118"/>
-<area shape="poly" title=" " alt="" coords="153,190,260,232,258,237,151,194"/>
-<area shape="poly" title=" " alt="" coords="136,191,167,228,163,231,132,194"/>
-<area shape="rect" title=" " alt="" coords="369,387,436,412"/>
-<area shape="poly" title=" " alt="" coords="122,193,113,222,106,261,108,302,115,321,126,337,141,348,164,358,225,374,294,385,356,392,355,397,293,390,224,379,162,363,139,353,122,341,110,323,103,303,101,261,108,221,117,191"/>
-<area shape="rect" title=" " alt="" coords="136,313,227,339"/>
-<area shape="poly" title=" " alt="" coords="124,192,121,226,122,245,127,264,139,285,156,303,153,307,135,289,122,266,116,246,115,226,119,192"/>
-<area shape="poly" title=" " alt="" coords="92,194,58,213,43,226,32,241,21,275,22,310,29,344,39,373,34,375,24,346,17,311,16,274,27,239,39,222,55,208,89,190"/>
-<area shape="poly" title=" " alt="" coords="410,194,335,235,332,231,407,190"/>
-<area shape="poly" title=" " alt="" coords="391,195,237,239,235,234,389,189"/>
-<area shape="poly" title=" " alt="" coords="436,192,441,226,439,247,432,267,422,279,410,286,385,292,362,297,351,304,343,315,339,331,345,347,358,363,374,377,370,381,354,366,340,350,333,331,338,312,348,300,360,292,384,287,408,281,418,275,427,264,434,246,435,227,430,192"/>
-<area shape="poly" title=" " alt="" coords="432,193,426,229,418,250,404,267,382,278,341,290,241,315,239,309,339,285,380,273,401,263,413,247,421,228,427,192"/>
-<area shape="poly" title=" " alt="" coords="426,194,401,230,382,251,360,268,327,283,297,291,242,293,187,294,158,301,126,316,90,344,65,377,60,373,87,341,123,311,156,296,187,289,242,287,296,286,325,278,357,263,378,247,396,227,421,191"/>
-<area shape="rect" href="a02807.html" title="Seekable byte streams over memory and files, with big&#45;endian value I/O, in standard C++." alt="" coords="552,240,736,265"/>
-<area shape="poly" title=" " alt="" coords="465,189,597,233,596,238,463,195"/>
-<area shape="poly" title=" " alt="" coords="652,265,660,301,659,322,650,340,637,352,617,362,564,377,450,396,449,391,563,372,615,357,634,347,646,337,654,320,655,301,646,266"/>
-<area shape="poly" title=" " alt="" coords="564,268,246,316,241,317,240,312,245,311,563,263"/>
-<area shape="poly" title=" " alt="" coords="577,268,466,289,341,316,204,353,92,387,90,382,202,348,339,311,465,283,576,263"/>
-<area shape="rect" href="a02846.html" title="Byte&#45;order conversion of integers and floating&#45;point values in standard C++." alt="" coords="713,313,791,339"/>
-<area shape="poly" title=" " alt="" coords="663,263,725,303,722,308,660,268"/>
-<area shape="rect" title=" " alt="" coords="611,387,682,412"/>
-<area shape="poly" title=" " alt="" coords="728,263,770,281,789,294,805,312,810,326,805,340,788,354,761,367,696,388,695,383,759,362,785,350,801,337,805,326,800,315,786,298,768,285,726,268"/>
-<area shape="rect" href="a02852.html" title="Error and Expected: why a reader or writer failed, as a value or as an exception." alt="" coords="917,313,981,339"/>
-<area shape="poly" title=" " alt="" coords="694,263,905,312,904,317,693,268"/>
-<area shape="rect" href="a02813.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="823,387,935,412"/>
-<area shape="poly" title=" " alt="" coords="714,263,771,281,800,294,826,311,853,341,871,373,866,375,849,344,822,315,797,299,769,286,713,268"/>
-<area shape="rect" title=" " alt="" coords="352,313,413,339"/>
-<area shape="poly" title=" " alt="" coords="603,268,427,315,426,310,601,263"/>
-<area shape="rect" title=" " alt="" coords="437,313,515,339"/>
-<area shape="poly" title=" " alt="" coords="618,268,517,310,515,305,616,263"/>
-<area shape="poly" title=" " alt="" coords="728,263,849,282,993,311,992,316,848,287,727,268"/>
-<area shape="rect" title=" " alt="" coords="539,313,637,339"/>
-<area shape="poly" title=" " alt="" coords="637,267,608,304,604,301,633,264"/>
-<area shape="poly" title=" " alt="" coords="737,261,889,281,1070,311,1069,316,888,286,736,266"/>
-<area shape="poly" title=" " alt="" coords="713,338,450,391,449,386,712,333"/>
-<area shape="rect" title=" " alt="" coords="549,387,587,412"/>
-<area shape="poly" title=" " alt="" coords="724,341,602,388,600,383,722,336"/>
-<area shape="poly" title=" " alt="" coords="737,341,677,381,674,377,734,336"/>
-<area shape="rect" title=" " alt="" coords="706,387,798,412"/>
-<area shape="poly" title=" " alt="" coords="755,339,755,373,749,373,749,339"/>
-<area shape="poly" title=" " alt="" coords="918,333,91,397,91,392,917,327"/>
-<area shape="poly" title=" " alt="" coords="919,341,798,384,796,379,917,336"/>
-<area shape="poly" title=" " alt="" coords="940,341,902,379,898,375,936,337"/>
-<area shape="rect" title=" " alt="" coords="1155,387,1237,412"/>
-<area shape="poly" title=" " alt="" coords="982,334,1144,380,1143,385,981,339"/>
-<area shape="poly" title=" " alt="" coords="982,333,994,336,1119,360,1248,384,1248,389,1118,365,993,341,981,338"/>
-<area shape="rect" title=" " alt="" coords="959,387,1046,412"/>
-<area shape="poly" title=" " alt="" coords="960,337,988,374,984,377,956,341"/>
-<area shape="rect" title=" " alt="" coords="1070,387,1130,412"/>
-<area shape="poly" title=" " alt="" coords="975,336,1064,378,1062,383,973,341"/>
+<div class="center"><img src="a01992.png" border="0" usemap="#asrc_2libs_2mne_2fs_2atlas__lookup_8cpp" loading="lazy" alt=""/></div>
+<map name="asrc_2libs_2mne_2fs_2atlas__lookup_8cpp" id="asrc_2libs_2mne_2fs_2atlas__lookup_8cpp">
+<area shape="rect" title="Implementation of mne::AtlasLookup: RAS → region&#45;name resolver over a FreeSurfer volumetric parcellat..." alt="" coords="1340,5,1493,45"/>
+<area shape="rect" href="a02009.html" title="RAS&#45;coordinate lookup against a FreeSurfer volumetric parcellation (e.g. aparc+aseg...." alt="" coords="485,93,601,119"/>
+<area shape="poly" title=" " alt="" coords="1340,34,1028,56,825,74,615,96,615,91,824,68,1027,50,1339,28"/>
+<area shape="rect" href="a02777.html" title="Logging: a std::format facade with a replaceable sink, the console and file writer,..." alt="" coords="626,93,749,119"/>
+<area shape="poly" title=" " alt="" coords="1340,38,763,99,762,94,1340,32"/>
+<area shape="rect" href="a02804.html" title="Seekable byte streams over memory and files, with big&#45;endian value I/O, in standard C++." alt="" coords="995,93,1179,119"/>
+<area shape="poly" title=" " alt="" coords="1340,47,1149,93,1148,88,1339,42"/>
+<area shape="rect" href="a02843.html" title="Byte&#45;order conversion of integers and floating&#45;point values in standard C++." alt="" coords="1536,167,1615,192"/>
+<area shape="poly" title=" " alt="" coords="1420,45,1426,81,1433,100,1444,117,1461,133,1481,146,1524,164,1522,169,1479,151,1458,137,1440,120,1428,103,1421,83,1415,46"/>
+<area shape="rect" href="a02816.html" title="Text and path helpers in standard C++ for the QString calls the libraries use most." alt="" coords="1204,93,1379,119"/>
+<area shape="poly" title=" " alt="" coords="1388,48,1323,88,1320,84,1385,43"/>
+<area shape="rect" title=" " alt="" coords="1455,93,1533,119"/>
+<area shape="poly" title=" " alt="" coords="1437,44,1475,82,1471,85,1433,47"/>
+<area shape="rect" title=" " alt="" coords="1557,93,1620,119"/>
+<area shape="poly" title=" " alt="" coords="1459,43,1552,85,1550,90,1457,48"/>
+<area shape="rect" title=" " alt="" coords="1645,93,1711,119"/>
+<area shape="poly" title=" " alt="" coords="1480,43,1632,88,1631,93,1478,48"/>
+<area shape="rect" title=" " alt="" coords="1736,93,1860,119"/>
+<area shape="poly" title=" " alt="" coords="1494,40,1730,88,1729,93,1493,45"/>
+<area shape="rect" href="a02033.html" title="Export macro of mne_fs — FreeSurfer surface, annotation and parcellation I/O for mne&#45;cpp." alt="" coords="122,167,215,192"/>
+<area shape="poly" title=" " alt="" coords="486,121,230,169,229,164,485,116"/>
+<area shape="rect" title=" " alt="" coords="5,167,97,192"/>
+<area shape="poly" title=" " alt="" coords="485,117,321,138,111,169,110,164,321,133,485,112"/>
+<area shape="rect" title=" " alt="" coords="743,167,834,192"/>
+<area shape="poly" title=" " alt="" coords="583,116,737,160,735,165,582,121"/>
+<area shape="rect" title=" " alt="" coords="909,167,962,192"/>
+<area shape="poly" title=" " alt="" coords="602,115,896,168,895,173,601,120"/>
+<area shape="rect" title=" " alt="" coords="734,240,793,265"/>
+<area shape="poly" title=" " alt="" coords="485,113,420,121,357,136,334,146,320,158,317,173,327,190,353,209,395,224,446,234,504,242,623,249,720,250,720,255,623,254,504,247,445,240,393,229,351,214,323,194,312,173,316,156,332,141,356,131,419,116,485,108"/>
+<area shape="rect" title=" " alt="" coords="656,167,719,192"/>
+<area shape="poly" title=" " alt="" coords="568,116,653,158,650,163,565,121"/>
+<area shape="poly" title=" " alt="" coords="705,116,762,156,759,161,702,121"/>
+<area shape="poly" title=" " alt="" coords="626,119,445,148,337,169,333,179,337,190,363,209,403,223,453,234,510,241,626,248,720,249,720,255,625,254,509,246,453,239,402,228,361,213,333,194,327,179,334,165,445,143,625,114"/>
+<area shape="poly" title=" " alt="" coords="690,119,690,153,685,153,685,119"/>
+<area shape="rect" href="a02810.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="1211,240,1323,265"/>
+<area shape="poly" title=" " alt="" coords="749,106,824,111,916,121,1016,138,1114,164,1236,231,1234,235,1112,169,1014,143,915,126,823,116,749,112"/>
+<area shape="rect" title=" " alt="" coords="817,240,883,265"/>
+<area shape="poly" title=" " alt="" coords="626,120,473,146,410,159,381,169,376,179,381,190,394,201,411,211,456,224,511,231,572,234,698,234,803,238,803,243,698,239,572,239,510,236,455,229,409,216,391,206,377,194,371,179,378,165,408,154,472,141,625,114"/>
+<area shape="rect" title=" " alt="" coords="392,167,479,192"/>
+<area shape="poly" title=" " alt="" coords="648,121,490,165,489,160,646,116"/>
+<area shape="rect" title=" " alt="" coords="554,167,631,192"/>
+<area shape="poly" title=" " alt="" coords="674,121,621,160,618,156,671,117"/>
+<area shape="rect" title=" " alt="" coords="1261,167,1359,192"/>
+<area shape="poly" title=" " alt="" coords="749,110,965,130,1248,164,1247,169,965,135,749,115"/>
+<area shape="rect" title=" " alt="" coords="908,240,968,265"/>
+<area shape="poly" title=" " alt="" coords="631,121,591,133,556,149,544,158,538,168,537,179,544,190,569,207,605,219,650,226,700,230,805,232,894,238,894,243,805,238,700,235,649,231,604,224,566,212,540,194,532,180,533,167,540,155,553,145,589,128,630,116"/>
+<area shape="poly" title=" " alt="" coords="1040,121,848,167,847,162,1039,116"/>
+<area shape="poly" title=" " alt="" coords="1064,121,973,163,971,158,1062,116"/>
+<area shape="poly" title=" " alt="" coords="1039,121,971,141,898,169,839,201,791,234,788,230,837,197,896,164,969,136,1038,116"/>
+<area shape="poly" title=" " alt="" coords="1007,121,882,141,733,169,732,164,881,136,1007,116"/>
+<area shape="poly" title=" " alt="" coords="1166,116,1293,139,1345,152,1372,165,1378,176,1378,187,1366,207,1343,224,1315,237,1313,232,1340,219,1362,203,1373,186,1373,178,1368,169,1343,157,1292,144,1165,121"/>
+<area shape="poly" title=" " alt="" coords="995,120,836,140,645,169,645,164,835,135,995,115"/>
+<area shape="poly" title=" " alt="" coords="1124,116,1262,160,1260,165,1122,121"/>
+<area shape="poly" title=" " alt="" coords="1180,116,1517,164,1522,165,1521,170,1516,169,1179,121"/>
+<area shape="rect" title=" " alt="" coords="1619,240,1689,265"/>
+<area shape="poly" title=" " alt="" coords="1180,115,1627,164,1639,178,1648,194,1655,225,1650,227,1643,195,1635,181,1625,169,1180,120"/>
+<area shape="rect" title=" " alt="" coords="1465,240,1531,265"/>
+<area shape="poly" title=" " alt="" coords="1170,116,1296,138,1353,151,1394,164,1442,195,1480,228,1476,232,1439,199,1392,169,1351,156,1295,143,1169,121"/>
+<area shape="rect" href="a02849.html" title="Error and Expected: why a reader or writer failed, as a value or as an exception." alt="" coords="1037,167,1101,192"/>
+<area shape="poly" title=" " alt="" coords="1087,120,1078,154,1073,153,1082,118"/>
+<area shape="rect" title=" " alt="" coords="1175,167,1237,192"/>
+<area shape="poly" title=" " alt="" coords="1108,116,1176,157,1173,162,1105,121"/>
+<area shape="rect" title=" " alt="" coords="1556,240,1595,265"/>
+<area shape="poly" title=" " alt="" coords="1578,192,1578,226,1573,226,1573,192"/>
+<area shape="poly" title=" " alt="" coords="1590,190,1633,229,1629,233,1586,194"/>
+<area shape="poly" title=" " alt="" coords="1565,194,1523,232,1519,229,1561,190"/>
+<area shape="rect" title=" " alt="" coords="1348,240,1440,265"/>
+<area shape="poly" title=" " alt="" coords="1547,195,1437,237,1435,232,1545,190"/>
+<area shape="poly" title=" " alt="" coords="1037,190,807,242,806,237,1036,185"/>
+<area shape="poly" title=" " alt="" coords="1101,190,1223,233,1221,238,1100,195"/>
+<area shape="poly" title=" " alt="" coords="1037,194,897,239,896,234,1036,189"/>
+<area shape="poly" title=" " alt="" coords="1049,194,972,236,970,231,1046,190"/>
+<area shape="poly" title=" " alt="" coords="1102,185,1335,236,1334,241,1100,190"/>
+<area shape="rect" title=" " alt="" coords="993,240,1075,265"/>
+<area shape="poly" title=" " alt="" coords="1065,194,1048,229,1043,226,1061,191"/>
+<area shape="rect" title=" " alt="" coords="1100,240,1187,265"/>
+<area shape="poly" title=" " alt="" coords="1082,190,1123,229,1119,232,1079,194"/>
+<area shape="poly" title=" " alt="" coords="1211,121,849,172,848,167,1210,116"/>
+<area shape="poly" title=" " alt="" coords="1226,121,981,169,976,170,975,165,980,164,1225,116"/>
+<area shape="poly" title=" " alt="" coords="1218,121,1125,140,1026,169,1000,181,975,194,807,242,805,237,973,190,998,177,1024,164,1124,135,1217,116"/>
+<area shape="poly" title=" " alt="" coords="1204,120,1192,121,1064,133,963,140,862,150,733,169,732,164,862,144,963,135,1064,128,1191,116,1203,115"/>
+<area shape="poly" title=" " alt="" coords="1338,116,1373,128,1404,145,1415,155,1422,167,1423,180,1417,194,1403,206,1380,218,1324,239,1322,234,1378,213,1400,202,1413,190,1418,179,1417,168,1411,158,1401,149,1371,133,1337,121"/>
+<area shape="poly" title=" " alt="" coords="1297,118,1306,153,1301,154,1292,120"/>
+<area shape="poly" title=" " alt="" coords="1379,112,1558,134,1633,148,1659,156,1673,165,1681,180,1681,197,1671,229,1666,227,1676,196,1676,181,1669,168,1657,161,1632,153,1557,139,1379,118"/>
+<area shape="rect" title=" " alt="" coords="1741,167,1807,192"/>
+<area shape="poly" title=" " alt="" coords="1379,115,1539,135,1722,164,1728,165,1727,170,1722,169,1538,141,1378,120"/>
+<area shape="rect" title=" " alt="" coords="1831,167,1906,192"/>
+<area shape="poly" title=" " alt="" coords="1379,111,1576,131,1818,164,1817,169,1576,136,1379,117"/>
 </map>
 </div>
 </div>
 <p><a href="a01991_source.html">Go to the source code of this file.</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Implementation of mne::LabelUtils: grow / split labels on the surface mesh and convert between source-estimate matrices and labels. </p>
+<div class="textblock"><p>Implementation of mne::AtlasLookup: RAS → region-name resolver over a FreeSurfer volumetric parcellation. </p>
 <p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2026 MNE-CPP Authors</p>
 <dl class="section author"><dt>Author</dt><dd>Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a> </dd></dl>
-<dl class="section since"><dt>Since</dt><dd>2.2.1 </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>May 2026 </dd></dl>
+<dl class="section since"><dt>Since</dt><dd>2.2.0 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>April 2026 </dd></dl>
 
-<p class="definition">Definition in file <a class="el" href="a01991_source.html">label_utils.cpp</a>.</p>
+<p class="definition">Definition in file <a class="el" href="a01991_source.html">atlas_lookup.cpp</a>.</p>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

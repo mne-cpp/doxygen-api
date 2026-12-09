@@ -1,8 +1,8 @@
 var searchData=
 [
-  ['method_0',['Method',['../a05472.html#a8be8331d36f7c61441a5466d349acd61',1,'mne::FIRStreamFilter']]],
+  ['method_0',['Method',['../a05476.html#a8be8331d36f7c61441a5466d349acd61',1,'mne::FIRStreamFilter']]],
   ['mode_1',['Mode',['../a04816.html#ae027254dfc8049431ea5567a9b965ffd',1,'mne::StreamSegmentation::Mode'],['../a04884.html#a6e866acd1d66f2115c6470ef63d7483d',1,'mne::FileByteStream::Mode']]],
-  ['model_2',['Model',['../a08268.html#aa113095e424d955e26aed65135e0a9ee',1,'mne::viz::DipoleFitPanel']]],
+  ['model_2',['Model',['../a08276.html#aa113095e424d955e26aed65135e0a9ee',1,'mne::viz::DipoleFitPanel']]],
   ['modelstimulationrule_3',['ModelStimulationRule',['../a03503.html#ad013110f0d790ba722e1527ff0b37fc2',1,'mne']]],
   ['modeltask_4',['ModelTask',['../a03503.html#a3dc1fad0da78b76f8b2c0f3dcc67501c',1,'mne']]],
   ['modifier_5',['Modifier',['../a03712.html#a5b252f77d2c76fbbdafc1986641299fb',1,'mne::viz']]],

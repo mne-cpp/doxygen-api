@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/stats/f_test.cpp File Reference</title>
+    <title>MNE-CPP: src/libs/mne/stats/covariance_estimator.cpp File Reference</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -255,51 +255,75 @@ $(function() {
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
-  <div class="headertitle"><div class="title">f_test.cpp File Reference</div></div>
+  <div class="headertitle"><div class="title">covariance_estimator.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Implementation of the one-way ANOVA F-test declared in <a class="el" href="a00578.html" title="One-way ANOVA F-test with exact p-values for comparing two or more independent groups.">f_test.h</a>.  
+<p>Implementation of the regularised covariance estimators declared in <a class="el" href="a00584.html" title="Regularised covariance estimators for M/EEG noise covariances, matching MNE-Python&#39;s compute_covarian...">covariance_estimator.h</a>.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="a00578_source.html">f_test.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="a00548_source.html">t_test.h</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="a00584_source.html">covariance_estimator.h</a>&quot;</code><br />
+<code>#include &lt;Eigen/Eigenvalues&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;numbers&gt;</code><br />
+<code>#include &lt;numeric&gt;</code><br />
+<code>#include &lt;random&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Include dependency graph for f_test.cpp:</div>
+Include dependency graph for covariance_estimator.cpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="a00570.png" border="0" usemap="#asrc_2libs_2mne_2stats_2f__test_8cpp" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2stats_2f__test_8cpp" id="asrc_2libs_2mne_2stats_2f__test_8cpp">
-<area shape="rect" title="Implementation of the one&#45;way ANOVA F&#45;test declared in f_test.h." alt="" coords="246,5,383,45"/>
-<area shape="rect" href="a00578.html" title="One&#45;way ANOVA F&#45;test with exact p&#45;values for comparing two or more independent groups." alt="" coords="279,93,350,119"/>
-<area shape="poly" title=" " alt="" coords="317,46,317,79,312,79,312,46"/>
-<area shape="rect" href="a00548.html" title="Frequentist Student&#39;s t&#45;tests with exact p&#45;values via the regularised incomplete beta function." alt="" coords="177,93,247,119"/>
-<area shape="poly" title=" " alt="" coords="291,48,240,87,236,83,288,43"/>
-<area shape="rect" title=" " alt="" coords="374,93,437,119"/>
-<area shape="poly" title=" " alt="" coords="338,44,383,82,380,86,335,48"/>
-<area shape="rect" href="a00581.html" title="Export macro of mne_stats — Statistical testing (t&#45;tests, F&#45;tests, cluster permutation,..." alt="" coords="139,167,253,192"/>
-<area shape="poly" title=" " alt="" coords="297,121,229,162,226,157,294,116"/>
-<area shape="rect" title=" " alt="" coords="277,167,369,192"/>
-<area shape="poly" title=" " alt="" coords="319,119,323,153,317,153,313,119"/>
-<area shape="rect" title=" " alt="" coords="393,167,455,192"/>
-<area shape="poly" title=" " alt="" coords="334,116,396,157,393,161,331,121"/>
-<area shape="poly" title=" " alt="" coords="212,120,204,154,199,153,207,118"/>
-<area shape="poly" title=" " alt="" coords="231,116,294,157,291,161,228,121"/>
-<area shape="rect" href="a00560.html" title="The tail direction shared by the tests of mne_stats." alt="" coords="5,167,115,192"/>
-<area shape="poly" title=" " alt="" coords="189,121,98,163,96,158,186,116"/>
+<div class="center"><img src="a00570.png" border="0" usemap="#asrc_2libs_2mne_2stats_2covariance__estimator_8cpp" loading="lazy" alt=""/></div>
+<map name="asrc_2libs_2mne_2stats_2covariance__estimator_8cpp" id="asrc_2libs_2mne_2stats_2covariance__estimator_8cpp">
+<area shape="rect" title="Implementation of the regularised covariance estimators declared in covariance_estimator...." alt="" coords="565,5,758,45"/>
+<area shape="rect" href="a00584.html" title="Regularised covariance estimators for M/EEG noise covariances, matching MNE&#45;Python&#39;s compute_covarian..." alt="" coords="449,93,623,119"/>
+<area shape="poly" title=" " alt="" coords="632,48,567,88,564,84,630,43"/>
+<area shape="rect" title=" " alt="" coords="5,167,147,192"/>
+<area shape="poly" title=" " alt="" coords="565,45,449,67,325,96,213,130,119,164,117,159,211,125,323,91,448,62,564,40"/>
+<area shape="rect" title=" " alt="" coords="171,167,256,192"/>
+<area shape="poly" title=" " alt="" coords="565,48,478,68,389,96,311,129,246,162,244,158,309,124,387,91,477,63,564,42"/>
+<area shape="rect" title=" " alt="" coords="281,167,343,192"/>
+<area shape="poly" title=" " alt="" coords="576,48,507,68,437,96,383,127,338,160,335,156,380,123,435,91,505,63,575,43"/>
+<area shape="rect" title=" " alt="" coords="789,167,848,192"/>
+<area shape="poly" title=" " alt="" coords="666,45,675,81,684,100,695,117,729,138,778,160,776,165,726,143,691,121,679,103,670,83,661,46"/>
+<area shape="rect" title=" " alt="" coords="873,167,951,192"/>
+<area shape="poly" title=" " alt="" coords="676,44,705,81,745,116,794,138,860,160,859,165,792,143,743,121,701,84,672,47"/>
+<area shape="rect" title=" " alt="" coords="975,167,1038,192"/>
+<area shape="poly" title=" " alt="" coords="684,43,730,80,789,116,963,164,961,169,787,121,727,85,681,48"/>
+<area shape="rect" title=" " alt="" coords="800,93,875,119"/>
+<area shape="poly" title=" " alt="" coords="705,43,800,85,798,90,702,48"/>
+<area shape="rect" title=" " alt="" coords="899,93,971,119"/>
+<area shape="poly" title=" " alt="" coords="728,43,886,88,885,93,726,48"/>
+<area shape="rect" href="a00575.html" title="Export macro of mne_stats — Statistical testing (t&#45;tests, F&#45;tests, cluster permutation,..." alt="" coords="535,167,649,192"/>
+<area shape="poly" title=" " alt="" coords="547,117,577,154,572,157,543,121"/>
+<area shape="rect" title=" " alt="" coords="673,167,765,192"/>
+<area shape="poly" title=" " alt="" coords="566,116,677,159,675,164,564,121"/>
+<area shape="poly" title=" " alt="" coords="462,121,161,168,160,162,462,116"/>
+<area shape="poly" title=" " alt="" coords="485,121,270,168,269,163,484,116"/>
+<area shape="poly" title=" " alt="" coords="501,121,357,167,356,161,499,116"/>
+<area shape="poly" title=" " alt="" coords="584,116,776,164,775,169,583,121"/>
+<area shape="poly" title=" " alt="" coords="602,116,860,164,859,169,601,121"/>
+<area shape="rect" title=" " alt="" coords="368,167,427,192"/>
+<area shape="poly" title=" " alt="" coords="515,121,433,163,431,158,513,116"/>
+<area shape="rect" title=" " alt="" coords="451,167,511,192"/>
+<area shape="poly" title=" " alt="" coords="529,121,501,157,496,154,525,117"/>
+<area shape="poly" title=" " alt="" coords="624,114,778,133,962,164,961,169,777,138,623,119"/>
 </map>
 </div>
 </div>
 <p><a href="a00569_source.html">Go to the source code of this file.</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Implementation of the one-way ANOVA F-test declared in <a class="el" href="a00578.html" title="One-way ANOVA F-test with exact p-values for comparing two or more independent groups.">f_test.h</a>. </p>
+<div class="textblock"><p>Implementation of the regularised covariance estimators declared in <a class="el" href="a00584.html" title="Regularised covariance estimators for M/EEG noise covariances, matching MNE-Python&#39;s compute_covarian...">covariance_estimator.h</a>. </p>
 <p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2026 MNE-CPP Authors</p>
 <dl class="section author"><dt>Author</dt><dd>Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a> </dd></dl>
 <dl class="section since"><dt>Since</dt><dd>2.2.0 </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>April 2026 </dd></dl>
-<p>Computes the grand mean across all groups, then per group adds <code>n_g*</code>(mean_g - grand_mean)^2 to the between-group sum-of-squares and the row-wise squared deviations from the group mean to the within-group sum-of-squares. Mean-square ratios give the F-statistic with <code>k-1</code> and <code>N-k</code> degrees of freedom.</p>
-<p>The right-tail p-value is obtained from the exact F CDF via the regularised incomplete beta function reused from <a class="el" href="a07124.html" title="mne::TTest">mne::TTest</a>, so the t- and F-test machinery share the same numerically-stable special-function back-end. </p>
+<p>Ledoit-Wolf, OAS and Factor Analysis forward to the templates in <a class="el" href="a00584.html" title="Regularised covariance estimators for M/EEG noise covariances, matching MNE-Python&#39;s compute_covarian...">covariance_estimator.h</a>, which were adapted from Skigen (MIT, Copyright (c) 2026 The Skigen Contributors), so that mne_stats needs nothing beyond Eigen.</p>
+<p>The diagonal-fixed estimator adds \(\lambda \cdot \mathrm{tr}(C)/p \cdot I\) to the sample covariance. The PCA estimator projects onto the top-<code>k</code> eigenvectors of the sample covariance and reconstructs a low-rank approximation. The Factor-Analysis estimator runs the Rubin &amp; Thayer (1982) EM updates until the log-likelihood plateaus and returns <code>W*W^T</code> + Psi.</p>
+<p>The auto-selector splits the samples into <code>nFolds</code>, fits every estimator on the training samples, scores the held-out fold with the Gaussian log-likelihood  \(-\tfrac12(p\log 2\pi + \log|\Sigma| +
+\mathrm{tr}(\Sigma^{-1} S_\text{test}))\) and returns the covariance with the highest average score along with a numeric index identifying the winning method. </p>
 
-<p class="definition">Definition in file <a class="el" href="a00569_source.html">f_test.cpp</a>.</p>
+<p class="definition">Definition in file <a class="el" href="a00569_source.html">covariance_estimator.cpp</a>.</p>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

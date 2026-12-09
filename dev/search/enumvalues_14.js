@@ -4,7 +4,7 @@ var searchData=
   ['undefined_1',['Undefined',['../a04908.html#ad14bf9e514e8442e37381b1f08d48481a1ec02ddb8b091f40d3ba6986856c192c',1,'mne::CBORValue::Undefined'],['../a04976.html#a23d35238a0fa6d5cc544eefe984beb2ba69766b07eb2fd05c6d04e39b52d5356c',1,'mne::JSONValue::Undefined'],['../a03503.html#ad2ff40066b83cb584be12a397cce010aaec0fc0100c4fc1ce4eea230c3dc10360',1,'mne::Undefined']]],
   ['unexpectedbreak_2',['UnexpectedBreak',['../a04896.html#aadb4d521fb1a80ae11e6f22de950b8f6a1f782abac0eb0827a45c198392a8839c',1,'mne::CBORParseError']]],
   ['uniform_3',['Uniform',['../a03503.html#a7510e6c912dac872fe220790fa7c7ee1af19516d11f2946f894070e92fcb56b6d',1,'mne']]],
-  ['unit_4',['Unit',['../a08156.html#a646f927574e5cf79f358f858bc1a680ea19c562a36aeb455d09534f93b4f5236f',1,'mne::viz::ChannelTable']]],
+  ['unit_4',['Unit',['../a08164.html#a646f927574e5cf79f358f858bc1a680ea19c562a36aeb455d09534f93b4f5236f',1,'mne::viz::ChannelTable']]],
   ['unitnoisegain_5',['UnitNoiseGain',['../a03503.html#ae204c1b5ffd239657db2150d3c166d1ba2d3e15571f81f610870f1bee0da03dd3',1,'mne']]],
   ['unitnoisegaininv_6',['UnitNoiseGainInv',['../a03503.html#ae204c1b5ffd239657db2150d3c166d1ba9b6c6580dcd63221078edc0b7c70bb5b',1,'mne']]],
   ['unknown_7',['Unknown',['../a03507.html#a86554dac767c534dc497f91f6c18f934a88183b946cc5f0e8c96b2e66e1c74a7e',1,'mne::detail::Unknown'],['../a03507.html#aa8e11cb6b38fe5078e751af62e18fb28a88183b946cc5f0e8c96b2e66e1c74a7e',1,'mne::detail::Unknown'],['../a03503.html#a97a20b766a7b3e38379cc19ed026d3d9a88183b946cc5f0e8c96b2e66e1c74a7e',1,'mne::Unknown'],['../a03503.html#a117cb4117df55bb8bb471bdd3afe0a35a88183b946cc5f0e8c96b2e66e1c74a7e',1,'mne::Unknown'],['../a03503.html#a539a40452674bfd51a218b7e65ef5c89a88183b946cc5f0e8c96b2e66e1c74a7e',1,'mne::Unknown'],['../a03503.html#aa9182a6f0823698223e45d6a21136f90a88183b946cc5f0e8c96b2e66e1c74a7e',1,'mne::Unknown'],['../a03503.html#a54a4942d6b8d3abb005710e6017e8669a88183b946cc5f0e8c96b2e66e1c74a7e',1,'mne::Unknown'],['../a03712.html#a9d5d7c1338420e8576b84e4dafc17d64a88183b946cc5f0e8c96b2e66e1c74a7e',1,'mne::viz::Unknown']]],
@@ -20,7 +20,7 @@ var searchData=
   ['unterminatedobject_17',['UnterminatedObject',['../a04964.html#a59dc8b9976e901d67f6f666217b3cac2a6b8bb452b5f05b20491a00b5cf7d91a8',1,'mne::JSONParseError']]],
   ['unterminatedstring_18',['UnterminatedString',['../a04964.html#a59dc8b9976e901d67f6f666217b3cac2a445875bc65adb038c79075fb86fc7720',1,'mne::JSONParseError']]],
   ['up_19',['Up',['../a03712.html#a9d5d7c1338420e8576b84e4dafc17d64a258f49887ef8d14ac268c92b02503aaa',1,'mne::viz']]],
-  ['upcoming_20',['Upcoming',['../a08692.html#a789c1e969ef6305c713df75a62467272a14ab5b8597ef2c5fc1748c6cf1bdb81d',1,'mne::viz::WorkflowStep']]],
+  ['upcoming_20',['Upcoming',['../a08700.html#a789c1e969ef6305c713df75a62467272a14ab5b8597ef2c5fc1748c6cf1bdb81d',1,'mne::viz::WorkflowStep']]],
   ['user_21',['User',['../a03712.html#a92fc9eb633330ca293d33cbc40ab04c7a8f9bfe9d1345237cb3b2b205864da075',1,'mne::viz']]],
   ['uv10_22',['Uv10',['../a03507.html#aee4fb95188d5477d9344f7470011931ba27af24382efa265191ec115d74bf9172',1,'mne::detail']]],
   ['uv152_23',['Uv152',['../a03507.html#aee4fb95188d5477d9344f7470011931baebcc51bef26b1727e0584f76239f073c',1,'mne::detail']]]

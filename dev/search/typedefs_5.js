@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['factory_0',['Factory',['../a03980.html#a21b78e72890ba96b78968d9b35a78daf',1,'mne::DeviceRegistry::Factory'],['../a05856.html#a5298ac8d6cb0c26119829e0cd5d889d3',1,'mne::NodeRegistry::Factory'],['../a06916.html#a6c2c2f4f22b78c7d869b466fdd8fa1e4',1,'mne::InferenceBackendRegistry::Factory']]],
+  ['factory_0',['Factory',['../a03980.html#a21b78e72890ba96b78968d9b35a78daf',1,'mne::DeviceRegistry::Factory'],['../a05860.html#a5298ac8d6cb0c26119829e0cd5d889d3',1,'mne::NodeRegistry::Factory'],['../a06920.html#a6c2c2f4f22b78c7d869b466fdd8fa1e4',1,'mne::InferenceBackendRegistry::Factory']]],
   ['fiff_5fbyte_5ft_1',['fiff_byte_t',['../a03503.html#ae83626f2149619f650fedee476fe3e93',1,'mne']]],
   ['fiff_5fchar_5ft_2',['fiff_char_t',['../a03503.html#a47ba83422a6709c3632991d4612776f1',1,'mne']]],
   ['fiff_5fdata_5ft_3',['fiff_data_t',['../a03503.html#af14676029a614022d271ae3bf63b498f',1,'mne']]],
@@ -17,9 +17,9 @@ var searchData=
   ['fiff_5fulong_5ft_14',['fiff_ulong_t',['../a03503.html#a0809b0ea13f9872551a0a08b70e4ac4b',1,'mne']]],
   ['fiff_5fushort_5ft_15',['fiff_ushort_t',['../a03503.html#a5be381b2e29fc8b8f9f33b9f3e0c6fa3',1,'mne']]],
   ['filedialogcallback_16',['FileDialogCallback',['../a03712.html#a917827b382f1495f65fd5d4f1497d070',1,'mne::viz']]],
-  ['filedialoghook_17',['FileDialogHook',['../a07140.html#a2fb7f03fe0c50528a85c5fc9e4072008',1,'mne::viz::qt::RenderSurfaceView']]],
+  ['filedialoghook_17',['FileDialogHook',['../a07144.html#a2fb7f03fe0c50528a85c5fc9e4072008',1,'mne::viz::qt::RenderSurfaceView']]],
   ['function_18',['Function',['../a04144.html#aec10ab8102bc776eb0ac87059fd223a3',1,'mne::detail::ComputedSignal']]],
-  ['fwdfieldfunc_19',['fwdFieldFunc',['../a00635.html#a595357253facb390ab01145f2f2a09c0',1,'fwd_types.h']]],
-  ['fwdfieldgradfunc_20',['fwdFieldGradFunc',['../a00635.html#a67abc37ded4957ddd2b488a7fc4979a1',1,'fwd_types.h']]],
-  ['fwdvecfieldfunc_21',['fwdVecFieldFunc',['../a00635.html#ab75996ea9a12583d07ee30634165fb1c',1,'fwd_types.h']]]
+  ['fwdfieldfunc_19',['fwdFieldFunc',['../a00629.html#a595357253facb390ab01145f2f2a09c0',1,'fwd_types.h']]],
+  ['fwdfieldgradfunc_20',['fwdFieldGradFunc',['../a00629.html#a67abc37ded4957ddd2b488a7fc4979a1',1,'fwd_types.h']]],
+  ['fwdvecfieldfunc_21',['fwdVecFieldFunc',['../a00629.html#ab75996ea9a12583d07ee30634165fb1c',1,'fwd_types.h']]]
 ];

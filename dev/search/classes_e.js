@@ -1,20 +1,20 @@
 var searchData=
 [
-  ['onnxmodel_0',['ONNXModel',['../a06880.html',1,'mne']]],
-  ['operationregistry_1',['OperationRegistry',['../a06216.html',1,'mne']]],
-  ['operationschema_2',['OperationSchema',['../a06228.html',1,'mne']]],
-  ['operationschemaattribute_3',['OperationSchemaAttribute',['../a06224.html',1,'mne']]],
-  ['operationschemaport_4',['OperationSchemaPort',['../a06220.html',1,'mne']]],
-  ['operator_5',['Operator',['../a06132.html',1,'mne::SourceEstimateStream']]],
+  ['onnxmodel_0',['ONNXModel',['../a06884.html',1,'mne']]],
+  ['operationregistry_1',['OperationRegistry',['../a06220.html',1,'mne']]],
+  ['operationschema_2',['OperationSchema',['../a06232.html',1,'mne']]],
+  ['operationschemaattribute_3',['OperationSchemaAttribute',['../a06228.html',1,'mne']]],
+  ['operationschemaport_4',['OperationSchemaPort',['../a06224.html',1,'mne']]],
+  ['operator_5',['Operator',['../a06136.html',1,'mne::SourceEstimateStream']]],
   ['opticalcalibsample_6',['OpticalCalibSample',['../a04456.html',1,'PolhemusCoregistration::Impl']]],
-  ['options_7',['Options',['../a05736.html',1,'mne::ControlServer::Options'],['../a05024.html',1,'mne::JSONStreamParser::Options'],['../a07280.html',1,'mne::viz::sdl::SDLHost::Options']]],
-  ['orbitcamera_8',['OrbitCamera',['../a08396.html',1,'mne::viz']]],
-  ['outlinepoint_9',['OutlinePoint',['../a07732.html',1,'mne::viz::FontFace']]],
-  ['output_10',['Output',['../a07264.html',1,'mne::viz::sdl::SDLHost']]],
+  ['options_7',['Options',['../a05740.html',1,'mne::ControlServer::Options'],['../a05024.html',1,'mne::JSONStreamParser::Options'],['../a07284.html',1,'mne::viz::sdl::SDLHost::Options']]],
+  ['orbitcamera_8',['OrbitCamera',['../a08404.html',1,'mne::viz']]],
+  ['outlinepoint_9',['OutlinePoint',['../a07736.html',1,'mne::viz::FontFace']]],
+  ['output_10',['Output',['../a07268.html',1,'mne::viz::sdl::SDLHost']]],
   ['outputcapture_11',['OutputCapture',['../a04668.html',1,'mne']]],
   ['outputcapturestats_12',['OutputCaptureStats',['../a04664.html',1,'mne']]],
   ['outputcommit_13',['OutputCommit',['../a03912.html',1,'mne::detail']]],
-  ['outputlimit_14',['OutputLimit',['../a05832.html',1,'mne']]],
-  ['outputsafety_15',['OutputSafety',['../a05836.html',1,'mne']]],
-  ['overlapaddfilter_16',['OverlapAddFilter',['../a05488.html',1,'mne']]]
+  ['outputlimit_14',['OutputLimit',['../a05836.html',1,'mne']]],
+  ['outputsafety_15',['OutputSafety',['../a05840.html',1,'mne']]],
+  ['overlapaddfilter_16',['OverlapAddFilter',['../a05492.html',1,'mne']]]
 ];
