@@ -1,9 +1,9 @@
 var searchData=
 [
-  ['member_20methods_0',['DEFINE MEMBER METHODS',['../a01145.html#autotoc_md9',1,'']]],
-  ['methods_1',['DEFINE MEMBER METHODS',['../a01145.html#autotoc_md9',1,'']]],
-  ['mne_20toolbox_20root_20function_2',['MNE toolbox root function',['../a06383.html#autotoc_md30',1,'MNE toolbox root function'],['../a06383.html#autotoc_md31',1,'MNE toolbox root function']]],
-  ['mne_20toolbox_20root_20function_20_3a_20definition_20of_20the_20mne_5ftransform_5fsource_5fspace_5fto_20function_3',['MNE toolbox root function ###: Definition of the mne_transform_source_space_to function',['../a06387.html#autotoc_md32',1,'']]],
-  ['mne_5ftransform_5fsource_5fspace_5fto_20function_4',['MNE toolbox root function ###: Definition of the mne_transform_source_space_to function',['../a06387.html#autotoc_md32',1,'']]],
+  ['member_20methods_0',['DEFINE MEMBER METHODS',['../a01868.html#autotoc_md9',1,'']]],
+  ['methods_1',['DEFINE MEMBER METHODS',['../a01868.html#autotoc_md9',1,'']]],
+  ['mne_20toolbox_20root_20function_2',['MNE toolbox root function',['../a06396.html#autotoc_md30',1,'MNE toolbox root function'],['../a06396.html#autotoc_md31',1,'MNE toolbox root function']]],
+  ['mne_20toolbox_20root_20function_20_3a_20definition_20of_20the_20mne_5ftransform_5fsource_5fspace_5fto_20function_3',['MNE toolbox root function ###: Definition of the mne_transform_source_space_to function',['../a06404.html#autotoc_md32',1,'']]],
+  ['mne_5ftransform_5fsource_5fspace_5fto_20function_4',['MNE toolbox root function ###: Definition of the mne_transform_source_space_to function',['../a06404.html#autotoc_md32',1,'']]],
   ['mne_5fviz_5',['Backends of mne_viz',['../dir_e249ecb558b9c6ff32a0705db51bc8c4.html#autotoc_md35',1,'']]]
 ];
