@@ -1,12 +1,18 @@
 var searchData=
 [
-  ['vectorplot_0',['VectorPlot',['../a07896.html',1,'mne::viz']]],
-  ['vectorsourceestimate_1',['VectorSourceEstimate',['../a06688.html',1,'mne']]],
-  ['vertexdata_2',['VertexData',['../a07432.html',1,'mne::viz']]],
-  ['viewaccess_3',['ViewAccess',['../a03928.html',1,'mne::detail']]],
-  ['viewanimator_4',['ViewAnimator',['../a08564.html',1,'mne::viz']]],
-  ['viewvisibilityprofile_5',['ViewVisibilityProfile',['../a07596.html',1,'mne::viz']]],
-  ['volsourceestimate_6',['VolSourceEstimate',['../a06692.html',1,'mne']]],
-  ['volumefoldersource_7',['VolumeFolderSource',['../a06208.html',1,'mne']]],
-  ['volumerecord_8',['VolumeRecord',['../a06216.html',1,'mne::VolumeFolderSource']]]
+  ['variantchoice_0',['VariantChoice',['../a08356.html',1,'mne']]],
+  ['variantpreferences_1',['VariantPreferences',['../a08352.html',1,'mne']]],
+  ['vectorplot_2',['VectorPlot',['../a09508.html',1,'mne::viz']]],
+  ['vectorsourceestimate_3',['VectorSourceEstimate',['../a07800.html',1,'mne']]],
+  ['versionaction_4',['VersionAction',['../a10360.html',1,'mne::viz']]],
+  ['versioncard_5',['VersionCard',['../a10364.html',1,'mne::viz']]],
+  ['vertexdata_6',['VertexData',['../a09016.html',1,'mne::viz']]],
+  ['vertexindex_7',['VertexIndex',['../a05728.html',1,'mne']]],
+  ['viewaccess_8',['ViewAccess',['../a04456.html',1,'mne::detail']]],
+  ['viewanimator_9',['ViewAnimator',['../a10088.html',1,'mne::viz']]],
+  ['viewvisibilityprofile_10',['ViewVisibilityProfile',['../a09184.html',1,'mne::viz']]],
+  ['volsourceestimate_11',['VolSourceEstimate',['../a07804.html',1,'mne']]],
+  ['volumefoldersource_12',['VolumeFolderSource',['../a07196.html',1,'mne']]],
+  ['volumelabeladjacency_13',['VolumeLabelAdjacency',['../a07428.html',1,'mne']]],
+  ['volumerecord_14',['VolumeRecord',['../a07204.html',1,'mne::VolumeFolderSource']]]
 ];

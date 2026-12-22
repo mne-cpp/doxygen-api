@@ -1,7 +1,23 @@
 var searchData=
 [
-  ['native_0',['Native',['../a03507.html#aab0c2c115628a90cfed1f9ac3483ca29',1,'mne::detail']]],
-  ['nodeparametervalue_1',['NodeParameterValue',['../a03503.html#a36403d6b770d7a37ccba903ef2b9af86',1,'mne']]],
-  ['normalst_2',['NormalsT',['../a06440.html#a11af198a7984adb3a929591f908296ad',1,'mne::SurfaceOrVolume']]],
-  ['notificationhandler_3',['NotificationHandler',['../a05744.html#ac9edd7ca22295c1b51659d9730c7f2b3',1,'mne::ControlClient']]]
+  ['matrix_0',['Matrix',['../a09976.html#a33390fc4d79df3039208028b61bb06fb',1,'mne::viz::SweepBuffer']]],
+  ['matrix6t_1',['Matrix6T',['../a07744.html#a55ba3c5b42ed085463908a6780bf9560',1,'mne::RAPMUSIC']]],
+  ['matrix6xt_2',['Matrix6XT',['../a07744.html#a4c9ac76f38654e4537b67e7dfcf8c1ae',1,'mne::RAPMUSIC']]],
+  ['matrixdau16_3',['MatrixDau16',['../a03953.html#ae5c9bc4b8fac133471d10caeeb5bf241',1,'mne']]],
+  ['matrixshort_4',['MatrixShort',['../a03953.html#af079209d673de21dba49aed8eee767a7',1,'mne']]],
+  ['matrixx6t_5',['MatrixX6T',['../a07744.html#a19f8968e1764d1b88b66e5c07d13bf31',1,'mne::RAPMUSIC']]],
+  ['matrixxt_6',['MatrixXT',['../a07744.html#aec482feae910d191b62c47bcde57e7c7',1,'mne::RAPMUSIC']]],
+  ['mrangle_7',['MRAngle',['../a03957.html#afbdf53affe4ff2c865841519fc32aa2b',1,'mne::detail']]],
+  ['mrfield_8',['MRField',['../a03957.html#a9dff316e3856506b9cd67e68ad6b4b59',1,'mne::detail']]],
+  ['mrgradient_9',['MRGradient',['../a03957.html#a92130b0f5e68eb10b665b3e07416b4ef',1,'mne::detail']]],
+  ['mrgradientmoment_10',['MRGradientMoment',['../a03957.html#a005bca5850697c4b4995490a8ee96d33',1,'mne::detail']]],
+  ['mrgyromagneticratio_11',['MRGyromagneticRatio',['../a03957.html#aaeee220402c110cd5a1699448c40f3f3',1,'mne::detail']]],
+  ['mrlength_12',['MRLength',['../a03957.html#a17b1495134b1632d13706b77e237627b',1,'mne::detail']]],
+  ['mrscalar_13',['MRScalar',['../a03957.html#afbcfa04e8ad36c99ae466ee1c159880a',1,'mne::detail']]],
+  ['mrslewrate_14',['MRSlewRate',['../a03957.html#a9cdfc3a3a04b4ef0b6714e6e5f9e8f26',1,'mne::detail']]],
+  ['mrspatialfrequency_15',['MRSpatialFrequency',['../a03957.html#abbc568cfdfbfa549588a39f8a9d4c349',1,'mne::detail']]],
+  ['mrtime_16',['MRTime',['../a03957.html#ab95f05632a968778aa9f4542517e6b2d',1,'mne::detail']]],
+  ['musicdipole_5fdouble_17',['MUSICDipole_DOUBLE',['../a01574.html#a2e6f166f5dc867630274877ef1aae232',1,'music_dipole.h']]],
+  ['musicdipole_5ffloat_18',['MUSICDipole_FLOAT',['../a01574.html#aaab5ce3eede5d2f2e9d361b9f2a03acc',1,'music_dipole.h']]],
+  ['musicdipole_5fint_19',['MUSICDipole_INT',['../a01574.html#a6242da37984d435ab417dbd2a662e304',1,'music_dipole.h']]]
 ];

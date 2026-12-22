@@ -1,6 +1,19 @@
 var searchData=
 [
-  ['trianglest_0',['TrianglesT',['../a06440.html#a3a3962dbe5a36ec14c05c7180b1b399b',1,'mne::SurfaceOrVolume']]],
-  ['triggercallback_1',['TriggerCallback',['../a08188.html#a617bf0e7d559f183db9432f868e6355a',1,'mne::viz::SweepTraceSource']]],
-  ['triggermap_2',['TriggerMap',['../a08188.html#a6e9b9834ad1991ae0cccf3b690d655ff',1,'mne::viz::SweepTraceSource']]]
+  ['safetyhandler_0',['SafetyHandler',['../a03953.html#aba07c5511f0c5db1f160cd5caf640813',1,'mne']]],
+  ['sampleblockreadpart_1',['SampleBlockReadPart',['../a03953.html#aea703de695fc56e1fe7c05c197901526',1,'mne']]],
+  ['sampleblockwritepart_2',['SampleBlockWritePart',['../a03953.html#a2ff23376f3e9f61a383d9aa765becb72',1,'mne']]],
+  ['selectioncallback_3',['SelectionCallback',['../a09836.html#a5723200f09d465f91c6492adc890f3a3',1,'mne::viz::CompensatorPanel::SelectionCallback'],['../a09868.html#a020506e0f27e0d2792b5b2640b59be57',1,'mne::viz::ProjectorsPanel::SelectionCallback']]],
+  ['sessionhandler_4',['SessionHandler',['../a08640.html#a12f14a7b2e166004b0dd67f9cf1a6913',1,'mne::viz::Application']]],
+  ['settingvalue_5',['SettingValue',['../a04243.html#a5c4714ed124d987bd835597f6ce91456',1,'mne::viz']]],
+  ['setupprogress_6',['SetupProgress',['../a03953.html#aa1e2e9961443d6295dc8c06f179db868',1,'mne']]],
+  ['shape_7',['Shape',['../a09300.html#a8c00d31832c6cad16bca1a364f6c2e03',1,'mne::viz::Command']]],
+  ['sink_8',['Sink',['../a05664.html#a4157763ac30ef56a34d7abc4e70605db',1,'mne::Log::Sink'],['../a08656.html#a5ef424100df461e3f5818a748b774173',1,'mne::viz::JobContext::Sink'],['../a10646.html#a4157763ac30ef56a34d7abc4e70605db',1,'Log::Sink']]],
+  ['size_5ftype_9',['size_type',['../a05580.html#a2a88744b9f53c0001c021dbf3e0bbde1',1,'mne::JSONArray::size_type'],['../a05584.html#a8de6b15e7cc26445c2ab6a3d0961af2a',1,'mne::JSONObject::size_type']]],
+  ['softwareattributes_10',['SoftwareAttributes',['../a04243.html#abb365f8dc79af8df252fa0bbcb994508',1,'mne::viz']]],
+  ['softwarevaryings_11',['SoftwareVaryings',['../a04243.html#ae4c70344a505c4b1a35b29dec63c248f',1,'mne::viz']]],
+  ['specprovider_12',['SpecProvider',['../a10000.html#a9e5da40738b022c9b64dda7eeb23d7ea',1,'mne::viz::TraceBuffer']]],
+  ['spectrumorepochs_13',['SpectrumOrEpochs',['../a03953.html#a0e8da1e4c6aa8a4c59862ff1f6c9bc03',1,'mne']]],
+  ['stringlist_14',['StringList',['../a03953.html#a2607bd90112303fcf60abd414f1a4497',1,'mne::StringList'],['../a03953.html#a2607bd90112303fcf60abd414f1a4497',1,'mne::StringList'],['../a03953.html#a2607bd90112303fcf60abd414f1a4497',1,'mne::StringList'],['../a03953.html#a2607bd90112303fcf60abd414f1a4497',1,'mne::StringList'],['../a03953.html#a2607bd90112303fcf60abd414f1a4497',1,'mne::StringList'],['../a04249.html#a2607bd90112303fcf60abd414f1a4497',1,'mne::viz::qt::StringList']]],
+  ['surfacemap_15',['SurfaceMap',['../a08976.html#a0c0aa9bd307ff23c29b258a9dac6cc9a',1,'mne::viz::BrainSnapshot']]]
 ];

@@ -1,8 +1,5 @@
 var searchData=
 [
-  ['samplestream_0',['SampleStream',['../a04784.html#a02ad7006b5e3138c17a078ca025030f2',1,'mne::StreamWriter::SampleStream()'],['../a04852.html#a02ad7006b5e3138c17a078ca025030f2',1,'mne::StreamReader::SampleStream()']]],
-  ['softwarerenderer_1',['SoftwareRenderer',['../a08032.html#a1377fb3c06b2373822102fa564259958',1,'mne::viz::SoftwareBindings']]],
-  ['streamreader_2',['StreamReader',['../a04780.html#a4d85a7d064e7ed4c07eb081d9d73d75c',1,'mne::SampleStream::StreamReader()'],['../a04856.html#a4d85a7d064e7ed4c07eb081d9d73d75c',1,'mne::SampleBlockLease::StreamReader()']]],
-  ['streamwriter_3',['StreamWriter',['../a04780.html#a1dcd3c745396c2652363833c5098c32c',1,'mne::SampleStream']]],
-  ['svgpaintengine_4',['SvgPaintEngine',['../a07228.html#aac07f73ffab1bb1ee959904e35917478',1,'mne::viz::qt::SVGWriter']]]
+  ['jsonaccess_0',['JsonAccess',['../a05584.html#a12cff5658cf1715104dfba9ee4926084',1,'mne::JSONObject::JsonAccess()'],['../a05588.html#a12cff5658cf1715104dfba9ee4926084',1,'mne::JSONValue::JsonAccess()'],['../a05596.html#a12cff5658cf1715104dfba9ee4926084',1,'mne::JSONObject::Member::JsonAccess']]],
+  ['jsonobject_1',['JSONObject',['../a05596.html#a2dc097104ed3b624ae31b332b394a761',1,'mne::JSONObject::Member']]]
 ];

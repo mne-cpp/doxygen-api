@@ -1,24 +1,7 @@
 var searchData=
 [
-  ['matrix_0',['Matrix',['../a08452.html#a33390fc4d79df3039208028b61bb06fb',1,'mne::viz::SweepBuffer']]],
-  ['matrix6t_1',['Matrix6T',['../a06628.html#a55ba3c5b42ed085463908a6780bf9560',1,'mne::RAPMUSIC']]],
-  ['matrix6xt_2',['Matrix6XT',['../a06628.html#a4c9ac76f38654e4537b67e7dfcf8c1ae',1,'mne::RAPMUSIC']]],
-  ['matrixdau16_3',['MatrixDau16',['../a03503.html#ae5c9bc4b8fac133471d10caeeb5bf241',1,'mne']]],
-  ['matrixshort_4',['MatrixShort',['../a03503.html#af079209d673de21dba49aed8eee767a7',1,'mne']]],
-  ['matrixx6t_5',['MatrixX6T',['../a06628.html#a19f8968e1764d1b88b66e5c07d13bf31',1,'mne::RAPMUSIC']]],
-  ['matrixxdr_6',['MatrixXdR',['../a03713.html#a96fbc0ce2fb1b1e5b411c63163fed749',1,'mne::viz::qt']]],
-  ['matrixxt_7',['MatrixXT',['../a06628.html#aec482feae910d191b62c47bcde57e7c7',1,'mne::RAPMUSIC']]],
-  ['mrangle_8',['MRAngle',['../a03507.html#afbdf53affe4ff2c865841519fc32aa2b',1,'mne::detail']]],
-  ['mrfield_9',['MRField',['../a03507.html#a9dff316e3856506b9cd67e68ad6b4b59',1,'mne::detail']]],
-  ['mrgradient_10',['MRGradient',['../a03507.html#a92130b0f5e68eb10b665b3e07416b4ef',1,'mne::detail']]],
-  ['mrgradientmoment_11',['MRGradientMoment',['../a03507.html#a005bca5850697c4b4995490a8ee96d33',1,'mne::detail']]],
-  ['mrgyromagneticratio_12',['MRGyromagneticRatio',['../a03507.html#aaeee220402c110cd5a1699448c40f3f3',1,'mne::detail']]],
-  ['mrlength_13',['MRLength',['../a03507.html#a17b1495134b1632d13706b77e237627b',1,'mne::detail']]],
-  ['mrscalar_14',['MRScalar',['../a03507.html#afbcfa04e8ad36c99ae466ee1c159880a',1,'mne::detail']]],
-  ['mrslewrate_15',['MRSlewRate',['../a03507.html#a9cdfc3a3a04b4ef0b6714e6e5f9e8f26',1,'mne::detail']]],
-  ['mrspatialfrequency_16',['MRSpatialFrequency',['../a03507.html#abbc568cfdfbfa549588a39f8a9d4c349',1,'mne::detail']]],
-  ['mrtime_17',['MRTime',['../a03507.html#ab95f05632a968778aa9f4542517e6b2d',1,'mne::detail']]],
-  ['musicdipole_5fdouble_18',['MUSICDipole_DOUBLE',['../a02672.html#a2e6f166f5dc867630274877ef1aae232',1,'music_dipole.h']]],
-  ['musicdipole_5ffloat_19',['MUSICDipole_FLOAT',['../a02672.html#aaab5ce3eede5d2f2e9d361b9f2a03acc',1,'music_dipole.h']]],
-  ['musicdipole_5fint_20',['MUSICDipole_INT',['../a02672.html#a6242da37984d435ab417dbd2a662e304',1,'music_dipole.h']]]
+  ['launcherexpected_0',['LauncherExpected',['../a03953.html#a43da6b78eeb25791fc319faf691b39ad',1,'mne']]],
+  ['linfieldintfunc_1',['linFieldIntFunc',['../a07356.html#aac462dd0716f180b621fddecc5e53283',1,'mne::ConductorModel']]],
+  ['listener_2',['Listener',['../a06476.html#af53a9406cb2d39fd45b19555bbd796bd',1,'mne::CommandRegistry::Listener'],['../a07272.html#a5a4dc2741fcdf253337b634dde061845',1,'mne::UpdateChecker::Listener'],['../a09524.html#a52dd549433b7a8ca51d6245d3ef56a36',1,'mne::viz::SettingsForm::Listener'],['../a10000.html#a82df463fe046e459d4f082109be54145',1,'mne::viz::TraceBuffer::Listener'],['../a10244.html#a422b0d10cec5cf9e63f6e85d3a37e9c8',1,'mne::viz::ToolRegistry::Listener']]],
+  ['lockout_3',['Lockout',['../a06708.html#a388ee198be98fa4aaa1111fa54f91f06',1,'mne::Launcher::Lockout'],['../a07272.html#a2266182b4140316b582440e752d53fe1',1,'mne::UpdateChecker::Lockout']]]
 ];

@@ -1,8 +1,13 @@
 var searchData=
 [
-  ['rejectmask_0',['RejectMask',['../a07124.html#a7aad9b55c3a452b2f0a5ade2f4baa971',1,'mne::MultipleComparisonCorrection']]],
-  ['ringmatrix_1',['RingMatrix',['../a06072.html#afb91aea150ab58539e8829305b458e51',1,'mne::RawDisplayBuffer']]],
-  ['rowmajormatrixmap_2',['RowMajorMatrixMap',['../a06932.html#abf9bf8f60d08bf658706e63e8d584641',1,'mne::InferenceTensor']]],
-  ['rowmajormatrixxf_3',['RowMajorMatrixXf',['../a06464.html#a6a473e28011e1d7e075bb117dcb3604a',1,'mne::detail::EvokedValues::RowMajorMatrixXf'],['../a06480.html#a13564a238683540dc3f7acd1c07ee02e',1,'mne::detail::FilteredRawReader::RowMajorMatrixXf'],['../a06932.html#a019c48f2a0a07e0c7545d917dcd55d25',1,'mne::InferenceTensor::RowMajorMatrixXf'],['../a03507.html#ac5d0490469146caa28f85d419de25fd9',1,'mne::detail::RowMajorMatrixXf']]],
-  ['rowvectorpair_4',['RowVectorPair',['../a03713.html#a93b995fe4c4569d9e00c58f48018f256',1,'mne::viz::qt']]]
+  ['painter_0',['Painter',['../a09260.html#a723dfb4a12544e25d9cd45118137a43d',1,'mne::viz::ChartFigure']]],
+  ['palettefilter_1',['PaletteFilter',['../a08696.html#a904786cbaa274bb360e28ec378420fbd',1,'mne::viz::CommandModel']]],
+  ['params_2',['Params',['../a06148.html#a2dd3ba4b0a1f0b8d705e16e81cbe5ae5',1,'mne::BadChannelDetector::Params'],['../a06364.html#a224ebedeac72a2dda9f24cadd11cb0a6',1,'mne::MaxwellFilter::Params']]],
+  ['payload_3',['Payload',['../a08928.html#ae679742999ced9e23c19a7d64cc29f74',1,'mne::viz::BrainSceneTree']]],
+  ['pointst_4',['PointsT',['../a07520.html#a38e052a774063a4db34f50a6403162ba',1,'mne::SurfaceOrVolume']]],
+  ['polygon_5',['Polygon',['../a09332.html#a1312a2fcf19d900f30b438dd136b9059',1,'mne::viz::FontFace']]],
+  ['portvalues_6',['PortValues',['../a03953.html#a75cdf9fc9401bb3d240a1c2e9338d0fd',1,'mne']]],
+  ['progresscallback_7',['ProgressCallback',['../a06636.html#a9a9f79bfdafe4456c6a25cbfb99c8fdd',1,'mne::GraphExecutor']]],
+  ['pythonlinecallback_8',['PythonLineCallback',['../a03953.html#a45e9ea086e2e5774cbe0d0a88e72313f',1,'mne']]],
+  ['pythonprogresscallback_9',['PythonProgressCallback',['../a03953.html#a7de348e11bf724d0735ea747ea8fc398',1,'mne']]]
 ];

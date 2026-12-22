@@ -1,15 +1,21 @@
 var searchData=
 [
-  ['warp_0',['Warp',['../a06876.html',1,'mne']]],
-  ['weightedphaselagindex_1',['WeightedPhaseLagIndex',['../a05264.html',1,'mne']]],
-  ['welcomecontent_2',['WelcomeContent',['../a08760.html',1,'mne::viz']]],
-  ['wheelevent_3',['WheelEvent',['../a08412.html',1,'mne::viz']]],
-  ['workbenchhost_4',['WorkbenchHost',['../a08696.html',1,'mne::viz']]],
-  ['workbenchhostoptions_5',['WorkbenchHostOptions',['../a08692.html',1,'mne::viz']]],
-  ['workbenchshell_6',['WorkbenchShell',['../a08764.html',1,'mne::viz']]],
-  ['workbenchtile_7',['WorkbenchTile',['../a08668.html',1,'mne::viz']]],
-  ['workbenchwindow_8',['WorkbenchWindow',['../a07148.html',1,'mne::viz::qt']]],
-  ['worker_9',['Worker',['../a05868.html',1,'mne::ConnectivityStream']]],
-  ['workflowstep_10',['WorkflowStep',['../a08700.html',1,'mne::viz']]],
-  ['writeoptions_11',['WriteOptions',['../a06728.html',1,'mne::BIDSRawData']]]
+  ['warp_0',['Warp',['../a08208.html',1,'mne']]],
+  ['weightedphaselagindex_1',['WeightedPhaseLagIndex',['../a05924.html',1,'mne']]],
+  ['welcomecontent_2',['WelcomeContent',['../a10356.html',1,'mne::viz']]],
+  ['wheelevent_3',['WheelEvent',['../a09936.html',1,'mne::viz']]],
+  ['windowarguments_4',['WindowArguments',['../a08716.html',1,'mne::viz']]],
+  ['windowcommand_5',['WindowCommand',['../a08692.html',1,'mne::viz']]],
+  ['windowendpoint_6',['WindowEndpoint',['../a08704.html',1,'mne::viz']]],
+  ['windowlayout_7',['WindowLayout',['../a10268.html',1,'mne::viz']]],
+  ['windowplacement_8',['WindowPlacement',['../a10284.html',1,'mne::viz']]],
+  ['workbenchhost_9',['WorkbenchHost',['../a10288.html',1,'mne::viz']]],
+  ['workbenchhostoptions_10',['WorkbenchHostOptions',['../a10280.html',1,'mne::viz']]],
+  ['workbenchroot_11',['WorkbenchRoot',['../a08728.html',1,'mne::viz']]],
+  ['workbenchshell_12',['WorkbenchShell',['../a10368.html',1,'mne::viz']]],
+  ['workbenchtile_13',['WorkbenchTile',['../a10208.html',1,'mne::viz']]],
+  ['workbenchwindow_14',['WorkbenchWindow',['../a08756.html',1,'mne::viz::qt']]],
+  ['worker_15',['Worker',['../a06852.html',1,'mne::ConnectivityStream']]],
+  ['workflowstep_16',['WorkflowStep',['../a10292.html',1,'mne::viz']]],
+  ['writeoptions_17',['WriteOptions',['../a07864.html',1,'mne::BIDSRawData']]]
 ];

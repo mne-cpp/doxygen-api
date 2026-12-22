@@ -1,11 +1,19 @@
 var searchData=
 [
-  ['method_0',['Method',['../a05476.html#a8be8331d36f7c61441a5466d349acd61',1,'mne::FIRStreamFilter']]],
-  ['mode_1',['Mode',['../a04816.html#ae027254dfc8049431ea5567a9b965ffd',1,'mne::StreamSegmentation::Mode'],['../a04884.html#a6e866acd1d66f2115c6470ef63d7483d',1,'mne::FileByteStream::Mode']]],
-  ['model_2',['Model',['../a08276.html#aa113095e424d955e26aed65135e0a9ee',1,'mne::viz::DipoleFitPanel']]],
-  ['modelstimulationrule_3',['ModelStimulationRule',['../a03503.html#ad013110f0d790ba722e1527ff0b37fc2',1,'mne']]],
-  ['modeltask_4',['ModelTask',['../a03503.html#a3dc1fad0da78b76f8b2c0f3dcc67501c',1,'mne']]],
-  ['modifier_5',['Modifier',['../a03712.html#a5b252f77d2c76fbbdafc1986641299fb',1,'mne::viz']]],
-  ['mousebutton_6',['MouseButton',['../a03712.html#ad0b1c840241db29a673a16c208956ebe',1,'mne::viz']]],
-  ['mousebuttons_7',['MouseButtons',['../a03712.html#a650899d7f6ab11e27b2eae4c8347db9b',1,'mne::viz']]]
+  ['macmenukind_0',['MacMenuKind',['../a04255.html#a9e827f9d0823dccda643c74f1636deb8',1,'mne::viz::sdl::detail']]],
+  ['macmenurole_1',['MacMenuRole',['../a04255.html#ab8cc6cc2721a308cce5c9e2f7ce60637',1,'mne::viz::sdl::detail']]],
+  ['matlabclass_2',['MATLABClass',['../a03953.html#a2dc50a4b960dbd8fc2eaac28f64e6323',1,'mne']]],
+  ['mcpclient_3',['McpClient',['../a03953.html#a5317547a042515949781e65f942fa863',1,'mne']]],
+  ['mcpentrychange_4',['McpEntryChange',['../a03953.html#a6c1baf6f6afbab2775544e926b0a26df',1,'mne']]],
+  ['mcpplatform_5',['McpPlatform',['../a03953.html#a2637fc627765c0988df978c82f5fd4d0',1,'mne']]],
+  ['messagetype_6',['MessageType',['../a04202.html#adc44409c52f50e6b2ea9c5e339ba0878',1,'mne::hdf5_detail']]],
+  ['method_7',['Method',['../a06224.html#a8be8331d36f7c61441a5466d349acd61',1,'mne::FIRStreamFilter']]],
+  ['mode_8',['Mode',['../a05408.html#ae027254dfc8049431ea5567a9b965ffd',1,'mne::StreamSegmentation::Mode'],['../a05476.html#a6e866acd1d66f2115c6470ef63d7483d',1,'mne::FileByteStream::Mode']]],
+  ['modelprecision_9',['ModelPrecision',['../a03953.html#a661981ec1a6f2e245f87084ec4631e3e',1,'mne']]],
+  ['modelstimulationrule_10',['ModelStimulationRule',['../a03953.html#ad013110f0d790ba722e1527ff0b37fc2',1,'mne']]],
+  ['modeltask_11',['ModelTask',['../a03953.html#a3dc1fad0da78b76f8b2c0f3dcc67501c',1,'mne']]],
+  ['modifier_12',['Modifier',['../a04243.html#a5b252f77d2c76fbbdafc1986641299fb',1,'mne::viz']]],
+  ['mousebutton_13',['MouseButton',['../a04243.html#ad0b1c840241db29a673a16c208956ebe',1,'mne::viz']]],
+  ['mousebuttons_14',['MouseButtons',['../a04243.html#a650899d7f6ab11e27b2eae4c8347db9b',1,'mne::viz']]],
+  ['musicscan_15',['MusicScan',['../a03953.html#a30ba73f714f463e9e2e5029acd6267ab',1,'mne']]]
 ];

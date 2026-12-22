@@ -1,8 +1,9 @@
 var searchData=
 [
-  ['digest_0',['Digest',['../a05088.html#a3db6dcb3176322ec93f58f422081bfbd',1,'mne::SHA256']]],
-  ['dipolefitfuncs_1',['dipoleFitFuncs',['../a03503.html#ad237cee56686c61281eae12f61de4877',1,'mne']]],
-  ['discoverer_2',['Discoverer',['../a03980.html#a5caabe779ca535af74569fbb9ec27b00',1,'mne::DeviceRegistry']]],
-  ['dispatcher_3',['Dispatcher',['../a03712.html#af6169fddc4f8c196f870f27c150a1073',1,'mne::viz']]],
-  ['documentcallback_4',['DocumentCallback',['../a05020.html#aab82f79c12c571b9d237e798d6625fc9',1,'mne::JSONStreamParser']]]
+  ['digest_0',['Digest',['../a05712.html#a3db6dcb3176322ec93f58f422081bfbd',1,'mne::SHA256::Digest'],['../a05716.html#ae040fa606eb471095d8821ffb0b3c84b',1,'mne::SHA512::Digest']]],
+  ['dipolefitfuncs_1',['dipoleFitFuncs',['../a03953.html#ad237cee56686c61281eae12f61de4877',1,'mne']]],
+  ['dipolefitprogress_2',['DipoleFitProgress',['../a03953.html#ab8136d522e3c615e0f9dd89ac07e4764',1,'mne']]],
+  ['discoverer_3',['Discoverer',['../a04508.html#a5caabe779ca535af74569fbb9ec27b00',1,'mne::DeviceRegistry']]],
+  ['dispatcher_4',['Dispatcher',['../a04243.html#af6169fddc4f8c196f870f27c150a1073',1,'mne::viz']]],
+  ['documentcallback_5',['DocumentCallback',['../a05636.html#aab82f79c12c571b9d237e798d6625fc9',1,'mne::JSONStreamParser']]]
 ];

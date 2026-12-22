@@ -1,7 +1,19 @@
 var searchData=
 [
-  ['udpdatagram_0',['UDPDatagram',['../a07080.html',1,'mne']]],
-  ['udpsocket_1',['UDPSocket',['../a07084.html',1,'mne::UDPSocket'],['../a09034.html',1,'UDPSocket']]],
-  ['unbiasedsquaredphaselagindex_2',['UnbiasedSquaredPhaseLagIndex',['../a05260.html',1,'mne']]],
-  ['upload_3',['Upload',['../a07304.html',1,'SDLGPURenderer::Impl']]]
+  ['udpdatagram_0',['UDPDatagram',['../a08508.html',1,'mne']]],
+  ['udpsocket_1',['UDPSocket',['../a08512.html',1,'mne::UDPSocket'],['../a10630.html',1,'UDPSocket']]],
+  ['unattendedscope_2',['UnattendedScope',['../a08312.html',1,'mne']]],
+  ['unbiasedsquaredphaselagindex_3',['UnbiasedSquaredPhaseLagIndex',['../a05920.html',1,'mne']]],
+  ['undoablechange_4',['UndoableChange',['../a08680.html',1,'mne::viz']]],
+  ['universalbrainencoder_5',['UniversalBrainEncoder',['../a08364.html',1,'mne']]],
+  ['universalbrainpreprocessor_6',['UniversalBrainPreprocessor',['../a06436.html',1,'mne']]],
+  ['universalbrainrecording_7',['UniversalBrainRecording',['../a06432.html',1,'mne']]],
+  ['universalbrainsettings_8',['UniversalBrainSettings',['../a06428.html',1,'mne']]],
+  ['updatechecker_9',['UpdateChecker',['../a07272.html',1,'mne']]],
+  ['updateinstallation_10',['UpdateInstallation',['../a07256.html',1,'mne']]],
+  ['updatepolicy_11',['UpdatePolicy',['../a07264.html',1,'mne']]],
+  ['updatepolicysources_12',['UpdatePolicySources',['../a07260.html',1,'mne']]],
+  ['updateschedule_13',['UpdateSchedule',['../a06720.html',1,'mne']]],
+  ['updatestatus_14',['UpdateStatus',['../a07268.html',1,'mne']]],
+  ['upload_15',['Upload',['../a08840.html',1,'SDLGPURenderer::Impl']]]
 ];
