@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/viz/backends/qt/host/workbench_window.h File Reference</title>
+    <title>MNE-CPP: src/libs/mne/viz/backends/sdl/renderer/sdl_gpu_renderer.cpp File Reference</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -250,150 +250,200 @@ $(function() {
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_87a455bccb09a92130c26a11a880c98a.html">libs</a></li><li class="navelem"><a href="dir_de8d7b2be0853d2f0086a3319b31e7e9.html">mne</a></li><li class="navelem"><a href="dir_7f26cea5f09c0c445243a1d522f12b80.html">viz</a></li><li class="navelem"><a href="dir_e249ecb558b9c6ff32a0705db51bc8c4.html">backends</a></li><li class="navelem"><a href="dir_26819d725eeb66762fb25fcfa305e480.html">qt</a></li><li class="navelem"><a href="dir_8f2e4472c6e5e5a7c4afe1cb008cbf1f.html">host</a></li>  </ul>
+<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_87a455bccb09a92130c26a11a880c98a.html">libs</a></li><li class="navelem"><a href="dir_de8d7b2be0853d2f0086a3319b31e7e9.html">mne</a></li><li class="navelem"><a href="dir_7f26cea5f09c0c445243a1d522f12b80.html">viz</a></li><li class="navelem"><a href="dir_e249ecb558b9c6ff32a0705db51bc8c4.html">backends</a></li><li class="navelem"><a href="dir_84c50659f38dd6b9160f2f5c84f2a719.html">sdl</a></li><li class="navelem"><a href="dir_1b5edcc92349cd5357283ab8e8e15d4c.html">renderer</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a> &#124;
-<a href="#namespaces">Namespaces</a>  </div>
-  <div class="headertitle"><div class="title">workbench_window.h File Reference</div></div>
+<a href="#nested-classes">Classes</a>  </div>
+  <div class="headertitle"><div class="title">sdl_gpu_renderer.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>WorkbenchWindow hosts a whole toolkit-free workbench in a top-level Qt window.  
+<p>Implementation of <a class="el" href="a09228.html" title="Renders GPUFrames with the SDL3 GPU API into a target it keeps, so a frame draws only its damage.">SDLGPURenderer</a>.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;<a class="el" href="a02672_source.html">mne/viz/backends/qt/viz_qt_global.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="a02732_source.html">mne/viz/workbench/popup_menu.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="a02750_source.html">mne/viz/workbench/workbench_host.h</a>&gt;</code><br />
-<code>#include &lt;QMainWindow&gt;</code><br />
-<code>#include &lt;filesystem&gt;</code><br />
-<code>#include &lt;functional&gt;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="a02648_source.html">sdl_gpu_renderer.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="a02651_source.html">sdl_gpu_shaders.h</a>&quot;</code><br />
+<code>#include &lt;<a class="el" href="a03590_source.html">mne/base/thread_pool.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a02144_source.html">mne/viz/figures/font_source.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a02540_source.html">mne/viz/gpu/software_renderer.h</a>&gt;</code><br />
+<code>#include &lt;SDL3/SDL.h&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;cstring&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
 <code>#include &lt;map&gt;</code><br />
 <code>#include &lt;optional&gt;</code><br />
-<code>#include &lt;string&gt;</code><br />
-<code>#include &lt;vector&gt;</code><br />
+<code>#include &lt;span&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+<code>#include &lt;variant&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Include dependency graph for workbench_window.h:</div>
+Include dependency graph for sdl_gpu_renderer.cpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="a02655.png" border="0" usemap="#asrc_2libs_2mne_2viz_2backends_2qt_2host_2workbench__window_8h" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2viz_2backends_2qt_2host_2workbench__window_8h" id="asrc_2libs_2mne_2viz_2backends_2qt_2host_2workbench__window_8h">
-<area shape="rect" title="WorkbenchWindow hosts a whole toolkit&#45;free workbench in a top&#45;level Qt window." alt="" coords="877,5,1091,45"/>
-<area shape="rect" href="a02672.html" title="Export macro of mne_viz_qt — the Qt backend of mne_viz: QRhi rendering, windows, widgets and item mod..." alt="" coords="441,181,597,221"/>
-<area shape="poly" title=" " alt="" coords="877,31,815,37,748,49,681,68,617,96,594,112,573,131,540,172,536,168,569,127,591,107,615,91,679,63,747,43,814,32,876,25"/>
-<area shape="rect" title=" " alt="" coords="507,365,597,390"/>
-<area shape="poly" title=" " alt="" coords="914,48,864,68,818,95,787,122,765,148,734,199,705,253,684,281,655,311,621,338,587,360,584,356,618,334,652,307,680,278,700,250,729,196,760,145,783,118,814,91,862,63,912,43"/>
-<area shape="rect" title=" " alt="" coords="845,365,920,390"/>
-<area shape="poly" title=" " alt="" coords="903,48,867,67,852,80,840,95,825,127,818,162,819,198,825,234,847,301,871,352,867,354,842,303,820,236,814,199,813,162,820,125,835,92,848,76,864,62,900,43"/>
-<area shape="rect" title=" " alt="" coords="1807,445,1865,471"/>
-<area shape="poly" title=" " alt="" coords="998,44,1058,127,1103,176,1154,219,1199,248,1240,267,1315,291,1391,313,1434,330,1483,355,1508,376,1518,386,1533,395,1602,420,1673,437,1739,447,1793,452,1793,457,1738,452,1672,442,1600,425,1531,400,1515,390,1504,380,1480,360,1432,335,1390,318,1313,296,1238,272,1196,252,1150,223,1099,180,1054,131,993,47"/>
-<area shape="rect" title=" " alt="" coords="629,445,691,471"/>
-<area shape="poly" title=" " alt="" coords="881,48,825,67,772,96,741,121,720,147,691,201,663,256,641,284,611,311,594,322,578,327,548,331,520,338,508,345,497,359,490,377,497,396,521,420,551,436,584,446,615,452,614,457,583,451,549,441,518,424,492,399,484,377,492,356,505,341,518,333,547,326,577,322,592,317,608,307,637,280,658,253,686,198,715,144,738,118,769,91,822,62,879,43"/>
-<area shape="rect" href="a02732.html" title="MenuItemDescription and PopupMenu: menus described as data, shown natively by hosts (menu bars) or dr..." alt="" coords="1165,181,1358,221"/>
-<area shape="poly" title=" " alt="" coords="1011,44,1069,85,1139,131,1213,173,1210,177,1136,136,1066,89,1008,48"/>
-<area shape="rect" href="a02750.html" title="WorkbenchHost: what an application window needs from a toolkit, without naming one (D43)." alt="" coords="1149,93,1373,133"/>
-<area shape="poly" title=" " alt="" coords="1046,43,1189,87,1187,92,1044,48"/>
-<area shape="rect" title=" " alt="" coords="2475,189,2562,214"/>
-<area shape="poly" title=" " alt="" coords="1092,29,1159,36,1234,48,1312,66,1386,91,1404,101,1416,112,1427,122,1444,131,1487,143,1539,152,1660,164,1799,168,1946,168,2234,165,2358,169,2456,179,2474,182,2472,188,2456,184,2357,174,2234,171,1946,173,1798,173,1660,169,1538,157,1486,148,1442,136,1424,127,1412,116,1401,105,1384,96,1310,71,1233,53,1159,41,1091,34"/>
-<area shape="rect" title=" " alt="" coords="2587,189,2637,214"/>
-<area shape="poly" title=" " alt="" coords="1092,26,1169,32,1256,43,1346,63,1433,91,1450,101,1462,112,1473,122,1489,131,1536,144,1591,153,1721,163,1871,164,2029,161,2188,158,2338,157,2470,162,2527,169,2575,179,2581,181,2580,186,2574,184,2526,174,2470,168,2338,162,2188,163,2029,167,1871,170,1721,168,1590,158,1535,149,1487,136,1469,127,1458,116,1447,105,1431,96,1345,68,1255,49,1168,37,1092,31"/>
-<area shape="rect" title=" " alt="" coords="1499,101,1615,126"/>
-<area shape="poly" title=" " alt="" coords="1092,35,1274,58,1480,91,1501,95,1500,100,1480,96,1273,63,1091,41"/>
-<area shape="rect" href="a03608.html" title="Text and path helpers in standard C++ for the QString calls the libraries use most." alt="" coords="267,277,442,302"/>
-<area shape="poly" title=" " alt="" coords="484,224,390,273,387,268,481,219"/>
-<area shape="rect" title=" " alt="" coords="467,277,597,302"/>
-<area shape="poly" title=" " alt="" coords="524,221,531,262,525,263,519,222"/>
-<area shape="rect" href="a03557.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="5,365,117,390"/>
-<area shape="poly" title=" " alt="" coords="316,305,114,363,113,358,314,300"/>
-<area shape="rect" title=" " alt="" coords="141,365,208,390"/>
-<area shape="poly" title=" " alt="" coords="332,305,213,361,210,356,329,300"/>
-<area shape="rect" title=" " alt="" coords="233,365,303,390"/>
-<area shape="poly" title=" " alt="" coords="345,304,292,357,288,353,341,300"/>
-<area shape="poly" title=" " alt="" coords="382,300,514,357,512,361,380,305"/>
-<area shape="poly" title=" " alt="" coords="413,299,455,307,561,320,645,325,728,334,833,355,843,358,841,363,831,360,727,339,644,331,561,325,454,312,412,305"/>
-<area shape="rect" title=" " alt="" coords="328,365,381,390"/>
-<area shape="poly" title=" " alt="" coords="357,302,357,350,352,350,352,302"/>
-<area shape="poly" title=" " alt="" coords="412,299,455,307,589,324,693,334,932,355,1287,395,1793,449,1792,455,1286,400,932,360,693,339,588,329,454,312,411,305"/>
-<area shape="rect" title=" " alt="" coords="723,365,821,390"/>
-<area shape="poly" title=" " alt="" coords="411,299,710,361,709,366,410,305"/>
-<area shape="poly" title=" " alt="" coords="364,301,399,347,423,373,452,395,493,416,536,431,615,449,614,454,534,436,491,421,449,400,420,377,394,350,360,304"/>
-<area shape="poly" title=" " alt="" coords="1178,224,1110,244,1041,272,980,310,911,359,908,354,977,305,1039,267,1108,239,1177,219"/>
-<area shape="poly" title=" " alt="" coords="1359,215,1479,238,1613,269,1676,288,1732,309,1777,331,1809,355,1821,373,1829,393,1837,431,1832,432,1824,395,1816,376,1805,359,1774,336,1730,314,1674,293,1612,274,1478,243,1358,220"/>
-<area shape="poly" title=" " alt="" coords="1166,224,1074,245,977,272,926,291,875,312,827,323,788,327,752,335,733,345,712,359,697,376,685,395,669,433,664,431,680,392,693,372,709,355,730,340,750,330,787,322,827,318,874,307,924,286,975,267,1072,240,1165,219"/>
-<area shape="rect" href="a02675.html" title="Icon: the vector icon set of the workbench, drawn as stroked paths into a Canvas." alt="" coords="1101,277,1169,302"/>
-<area shape="poly" title=" " alt="" coords="1235,224,1165,271,1162,267,1232,219"/>
-<area shape="rect" href="a02195.html" title="Points, rectangles and affine transforms of the scene library." alt="" coords="975,445,1174,471"/>
-<area shape="poly" title=" " alt="" coords="1166,222,1124,241,1105,254,1090,271,1079,290,1071,310,1065,354,1066,397,1071,431,1066,432,1061,397,1059,354,1066,309,1074,287,1086,268,1102,250,1121,236,1163,217"/>
-<area shape="rect" href="a02480.html" title="Export macro of mne_viz — what the viewers show and how they behave, without a GUI toolkit." alt="" coords="1608,519,1720,544"/>
-<area shape="poly" title=" " alt="" coords="1262,221,1262,274,1270,345,1279,381,1294,415,1315,445,1343,468,1388,486,1453,501,1594,521,1594,526,1452,506,1386,491,1340,473,1311,449,1290,418,1274,383,1264,346,1256,275,1257,221"/>
-<area shape="rect" title=" " alt="" coords="2100,445,2167,471"/>
-<area shape="poly" title=" " alt="" coords="1359,201,1496,205,1670,215,1861,235,2052,267,2133,277,2200,283,2230,290,2259,303,2286,324,2313,356,2321,375,2317,393,2304,408,2285,421,2234,440,2181,452,2180,447,2232,435,2282,416,2301,404,2313,391,2316,376,2308,359,2282,328,2256,308,2228,295,2199,288,2132,282,2052,272,1861,240,1669,221,1496,210,1358,206"/>
-<area shape="rect" href="a02324.html" title="A figure as an ordered list of drawing commands, independent of any window system." alt="" coords="1397,269,1571,309"/>
-<area shape="poly" title=" " alt="" coords="1311,219,1424,262,1422,267,1309,224"/>
-<area shape="rect" href="a02144.html" title="Theme: the design tokens (colours, type, metrics, elevation, motion) of the toolkit&#45;free views of all..." alt="" coords="1787,277,1967,302"/>
-<area shape="poly" title=" " alt="" coords="1359,212,1768,267,1800,272,1799,277,1768,272,1358,217"/>
-<area shape="rect" href="a02396.html" title="Toolkit&#45;neutral pointer, wheel and key events for the interactive scene views." alt="" coords="2145,357,2298,397"/>
-<area shape="poly" title=" " alt="" coords="1358,199,1484,202,1640,212,1811,232,1897,248,1981,267,2035,284,2088,305,2177,348,2175,353,2086,310,2033,289,1979,272,1896,253,1811,238,1640,217,1484,208,1358,204"/>
-<area shape="poly" title=" " alt="" coords="1102,305,931,363,929,358,1100,300"/>
-<area shape="poly" title=" " alt="" coords="1101,300,983,325,834,360,822,363,820,358,833,355,981,319,1100,295"/>
-<area shape="poly" title=" " alt="" coords="1133,303,1086,433,1081,432,1128,301"/>
-<area shape="poly" title=" " alt="" coords="1140,302,1152,336,1172,382,1203,430,1222,451,1244,468,1271,481,1307,492,1401,508,1503,519,1594,525,1594,530,1503,524,1400,514,1306,497,1269,486,1241,473,1218,455,1199,433,1168,384,1147,338,1135,303"/>
-<area shape="rect" href="a02225.html" title="Colours, pens, brushes, fonts and text alignment of the scene library." alt="" coords="1299,365,1469,390"/>
-<area shape="poly" title=" " alt="" coords="1169,300,1338,358,1337,363,1167,305"/>
-<area shape="poly" title=" " alt="" coords="1170,468,1594,519,1594,524,1169,473"/>
-<area shape="rect" title=" " alt="" coords="1091,519,1154,544"/>
-<area shape="poly" title=" " alt="" coords="1085,470,1110,506,1105,509,1080,473"/>
-<area shape="rect" title=" " alt="" coords="989,519,1067,544"/>
-<area shape="poly" title=" " alt="" coords="1069,472,1045,509,1041,506,1065,470"/>
-<area shape="poly" title=" " alt="" coords="1447,387,1488,395,1794,447,1793,452,1488,400,1446,393"/>
-<area shape="poly" title=" " alt="" coords="1299,391,705,454,705,449,1298,385"/>
-<area shape="poly" title=" " alt="" coords="1340,393,1133,445,1132,439,1338,387"/>
-<area shape="poly" title=" " alt="" coords="1406,388,1632,510,1630,514,1404,392"/>
-<area shape="poly" title=" " alt="" coords="1470,387,1532,395,2086,450,2086,455,1532,400,1469,393"/>
-<area shape="rect" title=" " alt="" coords="1354,445,1414,471"/>
-<area shape="poly" title=" " alt="" coords="1387,390,1387,431,1381,431,1381,390"/>
-<area shape="poly" title=" " alt="" coords="1397,299,1187,319,1063,336,939,360,927,363,926,358,938,355,1062,331,1187,313,1397,293"/>
-<area shape="poly" title=" " alt="" coords="1571,291,1620,298,1672,310,1724,329,1772,355,1791,372,1807,392,1829,431,1824,434,1802,395,1787,376,1769,360,1722,334,1671,315,1619,303,1571,297"/>
-<area shape="poly" title=" " alt="" coords="1398,311,705,450,704,445,1396,306"/>
-<area shape="poly" title=" " alt="" coords="1424,312,1288,360,1191,402,1111,441,1108,436,1189,397,1286,355,1422,307"/>
-<area shape="poly" title=" " alt="" coords="1572,301,1666,322,1704,338,1729,356,1739,375,1742,396,1739,417,1732,438,1711,478,1686,510,1682,507,1706,475,1727,436,1734,416,1737,396,1734,377,1725,359,1702,342,1664,328,1571,306"/>
-<area shape="poly" title=" " alt="" coords="1464,312,1410,357,1406,353,1460,308"/>
-<area shape="poly" title=" " alt="" coords="1571,304,1684,326,1807,355,1962,398,2088,438,2086,444,1960,404,1806,360,1683,332,1570,309"/>
-<area shape="rect" title=" " alt="" coords="1544,365,1621,390"/>
-<area shape="poly" title=" " alt="" coords="1508,308,1561,353,1557,357,1504,312"/>
-<area shape="rect" title=" " alt="" coords="1646,365,1714,390"/>
-<area shape="poly" title=" " alt="" coords="1528,307,1643,357,1641,362,1526,312"/>
-<area shape="poly" title=" " alt="" coords="1881,302,1882,345,1875,398,1856,435,1851,433,1869,397,1877,345,1876,302"/>
-<area shape="poly" title=" " alt="" coords="1885,301,1895,335,1904,380,1904,405,1901,430,1893,452,1879,472,1847,498,1810,515,1771,526,1734,531,1733,526,1770,520,1808,510,1845,493,1875,469,1888,450,1896,428,1899,405,1898,381,1890,336,1880,303"/>
-<area shape="poly" title=" " alt="" coords="1812,305,1463,365,1462,360,1811,299"/>
-<area shape="poly" title=" " alt="" coords="1949,299,2014,320,2047,335,2076,355,2093,372,2108,392,2127,431,2122,433,2103,395,2089,376,2073,359,2044,340,2012,325,1948,305"/>
-<area shape="poly" title=" " alt="" coords="2145,397,1879,451,1878,445,2144,392"/>
-<area shape="poly" title=" " alt="" coords="2221,398,2208,437,2196,457,2180,473,2146,490,2098,504,1977,522,1846,530,1734,533,1733,528,1845,525,1976,516,2097,498,2144,485,2177,469,2192,453,2203,435,2216,397"/>
-<area shape="poly" title=" " alt="" coords="2202,400,2159,438,2155,434,2198,396"/>
-<area shape="poly" title=" " alt="" coords="1150,132,1046,152,940,184,874,214,826,244,778,276,715,312,597,362,595,357,712,307,776,271,823,239,871,209,938,179,1045,147,1149,126"/>
-<area shape="poly" title=" " alt="" coords="1215,136,1100,190,1035,228,974,271,932,313,900,355,896,351,928,310,970,267,1032,223,1097,185,1212,131"/>
-<area shape="poly" title=" " alt="" coords="1365,131,1738,203,1904,240,1957,256,1982,267,1994,292,1994,317,1984,342,1966,366,1918,408,1870,441,1867,436,1915,404,1962,362,1979,339,1989,316,1989,293,1978,271,1955,261,1902,246,1737,208,1364,136"/>
-<area shape="poly" title=" " alt="" coords="1190,136,1118,157,1042,184,858,270,678,359,669,376,663,394,661,431,655,431,658,394,664,374,674,355,856,265,1040,179,1117,152,1189,131"/>
-<area shape="poly" title=" " alt="" coords="1264,134,1264,167,1259,167,1259,134"/>
-<area shape="poly" title=" " alt="" coords="1374,130,1380,131,1595,144,1953,169,2134,188,2289,213,2351,228,2398,245,2429,265,2437,276,2440,288,2440,379,2434,405,2417,428,2390,448,2355,465,2313,480,2266,492,2157,511,2040,524,1924,530,1734,534,1734,528,1924,525,2040,518,2157,506,2264,487,2312,475,2353,460,2387,444,2413,424,2429,403,2435,378,2435,288,2432,278,2425,269,2396,250,2349,233,2288,218,2134,193,1953,174,1595,149,1380,136,1373,135"/>
-<area shape="poly" title=" " alt="" coords="1374,130,1380,131,1604,153,1747,166,1896,184,2040,210,2107,226,2168,245,2223,267,2270,293,2307,322,2334,356,2341,379,2335,398,2320,414,2297,427,2239,445,2181,455,2180,449,2238,439,2295,422,2316,410,2331,395,2336,379,2330,359,2304,326,2267,297,2221,272,2166,250,2105,231,2039,215,1895,190,1746,171,1604,158,1380,136,1373,135"/>
-<area shape="poly" title=" " alt="" coords="1374,129,1392,131,1554,142,1691,146,1926,142,2039,140,2159,144,2296,156,2456,179,2474,182,2472,188,2456,184,2295,161,2159,149,2038,146,1926,147,1691,151,1554,148,1392,136,1373,134"/>
-<area shape="poly" title=" " alt="" coords="1374,125,1443,131,1553,135,1691,137,2011,138,2176,141,2330,147,2467,159,2575,179,2581,181,2580,186,2574,184,2466,165,2330,152,2176,146,2011,143,1691,142,1553,141,1442,136,1373,130"/>
-</map>
-</div>
-</div><div class="textblock"><div class="dynheader">
-This graph shows which files directly or indirectly include this file:</div>
-<div class="dyncontent">
-<div class="center"><img src="a02656.png" border="0" usemap="#asrc_2libs_2mne_2viz_2backends_2qt_2host_2workbench__window_8hdep" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2viz_2backends_2qt_2host_2workbench__window_8hdep" id="asrc_2libs_2mne_2viz_2backends_2qt_2host_2workbench__window_8hdep">
-<area shape="rect" title="WorkbenchWindow hosts a whole toolkit&#45;free workbench in a top&#45;level Qt window." alt="" coords="265,5,480,45"/>
-<area shape="rect" href="a02651.html" title="Definition of QtWorkbenchHost." alt="" coords="5,93,233,133"/>
-<area shape="poly" title=" " alt="" coords="305,52,176,96,174,91,303,47"/>
-<area shape="rect" href="a02669.html" title="Definition of WorkbenchWindow." alt="" coords="258,93,487,133"/>
-<area shape="poly" title=" " alt="" coords="375,59,375,93,370,93,370,59"/>
-<area shape="rect" href="a02615.html" title="Access header of mne_viz_qt, the Qt backend of mne_viz, in a single include." alt="" coords="511,93,701,133"/>
-<area shape="poly" title=" " alt="" coords="438,48,556,91,554,96,436,53"/>
+<div class="center"><img src="a02655.png" border="0" usemap="#asrc_2libs_2mne_2viz_2backends_2sdl_2renderer_2sdl__gpu__renderer_8cpp" loading="lazy" alt=""/></div>
+<map name="asrc_2libs_2mne_2viz_2backends_2sdl_2renderer_2sdl__gpu__renderer_8cpp" id="asrc_2libs_2mne_2viz_2backends_2sdl_2renderer_2sdl__gpu__renderer_8cpp">
+<area shape="rect" title="Implementation of SDLGPURenderer." alt="" coords="1317,5,1563,45"/>
+<area shape="rect" href="a02648.html" title="SDLGPURenderer executes a GPUFrame with the SDL3 GPU API (Metal, Direct3D 12, Vulkan),..." alt="" coords="890,101,1035,126"/>
+<area shape="poly" title=" " alt="" coords="1336,48,1040,101,1039,96,1335,43"/>
+<area shape="rect" title=" " alt="" coords="25,504,87,529"/>
+<area shape="poly" title=" " alt="" coords="1316,32,1024,40,666,53,344,72,229,83,161,96,103,112,54,128,35,139,21,153,11,173,8,200,8,371,12,405,21,437,45,491,40,493,16,439,6,406,3,371,3,200,6,172,16,150,32,135,52,123,102,107,159,91,228,78,344,66,666,48,1024,34,1316,27"/>
+<area shape="rect" title=" " alt="" coords="573,431,640,456"/>
+<area shape="poly" title=" " alt="" coords="1317,32,1019,39,658,52,347,71,246,83,215,89,200,95,171,129,152,164,142,201,142,237,150,274,166,311,190,346,220,381,244,396,280,409,373,426,474,435,560,439,560,444,474,440,372,431,278,414,242,401,217,385,185,350,161,313,145,276,136,238,137,200,147,162,167,126,197,91,214,84,245,77,347,65,658,47,1018,34,1317,26"/>
+<area shape="rect" title=" " alt="" coords="2929,431,2989,456"/>
+<area shape="poly" title=" " alt="" coords="1564,25,1942,33,2177,44,2416,59,2637,81,2735,95,2821,111,2893,129,2947,149,2982,173,2991,186,2995,200,2995,291,2992,326,2986,361,2970,419,2965,417,2981,360,2987,325,2989,291,2989,200,2987,188,2978,176,2944,154,2891,134,2820,116,2734,100,2637,86,2416,64,2177,49,1942,39,1564,30"/>
+<area shape="rect" title=" " alt="" coords="480,357,555,383"/>
+<area shape="poly" title=" " alt="" coords="1316,32,1032,39,692,52,400,71,305,83,277,89,263,95,243,122,233,149,232,177,238,205,251,232,270,258,321,307,378,328,468,353,466,358,377,333,319,312,266,262,247,234,233,206,227,178,228,148,239,120,260,91,275,84,304,77,399,66,691,47,1032,34,1316,26"/>
+<area shape="rect" title=" " alt="" coords="387,357,455,383"/>
+<area shape="poly" title=" " alt="" coords="1316,32,1025,39,675,52,374,71,276,83,247,89,232,95,212,121,200,148,196,175,200,202,210,229,226,256,247,282,272,307,296,325,322,339,375,357,373,362,320,343,293,329,269,311,243,286,222,259,206,232,195,203,191,175,195,146,207,118,229,91,245,84,275,77,374,66,675,47,1025,34,1316,26"/>
+<area shape="rect" title=" " alt="" coords="347,277,413,302"/>
+<area shape="poly" title=" " alt="" coords="1317,32,1039,40,708,53,425,71,333,83,306,89,292,95,273,125,269,154,277,185,293,220,315,248,343,268,340,272,311,251,288,223,272,187,264,154,268,123,289,91,304,84,332,78,425,66,708,47,1039,34,1316,27"/>
+<area shape="rect" title=" " alt="" coords="883,357,936,383"/>
+<area shape="poly" title=" " alt="" coords="1317,37,1056,58,746,90,601,110,477,133,385,157,354,170,337,183,329,201,337,220,363,236,416,256,568,296,738,333,870,359,869,364,737,338,567,301,414,261,361,241,333,223,324,201,333,180,352,165,383,152,475,127,600,105,746,85,1056,53,1316,32"/>
+<area shape="rect" href="a02651.html" title="The precompiled shaders of SDLGPURenderer (SPIR&#45;V, MSL, DXIL) by shader id; internal to mne_viz_sdl." alt="" coords="1234,101,1377,126"/>
+<area shape="poly" title=" " alt="" coords="1412,48,1336,95,1334,91,1409,43"/>
+<area shape="rect" title=" " alt="" coords="1331,189,1416,214"/>
+<area shape="poly" title=" " alt="" coords="1435,47,1385,177,1380,175,1430,45"/>
+<area shape="rect" title=" " alt="" coords="1440,189,1496,214"/>
+<area shape="poly" title=" " alt="" coords="1446,45,1467,174,1461,175,1440,46"/>
+<area shape="rect" title=" " alt="" coords="2214,357,2311,383"/>
+<area shape="poly" title=" " alt="" coords="1564,30,1741,45,1941,73,2037,92,2121,116,2189,145,2215,162,2235,180,2249,198,2259,219,2269,264,2272,308,2269,344,2264,343,2266,308,2264,265,2254,221,2244,201,2231,183,2212,166,2187,150,2119,121,2035,97,1941,78,1740,51,1563,36"/>
+<area shape="rect" href="a03590.html" title="Persistent worker pool with futures and real&#45;time capable parallel loops, in standard C++." alt="" coords="2407,189,2585,214"/>
+<area shape="poly" title=" " alt="" coords="1564,28,1741,36,1946,49,2139,67,2218,78,2278,91,2333,109,2385,133,2468,179,2465,184,2383,138,2331,114,2277,96,2217,83,2138,72,1946,54,1740,41,1563,34"/>
+<area shape="rect" href="a02144.html" title="FontSource picks font faces for viz::Font requests; shape_text() places the glyphs of a string." alt="" coords="1841,181,1993,221"/>
+<area shape="poly" title=" " alt="" coords="1518,43,1596,64,1678,91,1781,132,1869,173,1866,178,1779,137,1676,96,1594,69,1517,48"/>
+<area shape="rect" href="a02540.html" title="SoftwareRenderer executes a GPUFrame on the CPU, without a GPU or a window system." alt="" coords="1503,93,1665,133"/>
+<area shape="poly" title=" " alt="" coords="1473,43,1542,84,1539,89,1470,48"/>
+<area shape="rect" title=" " alt="" coords="2171,189,2221,214"/>
+<area shape="poly" title=" " alt="" coords="1559,43,1832,95,1994,133,2153,179,2159,181,2158,186,2151,184,1992,139,1831,101,1558,48"/>
+<area shape="rect" title=" " alt="" coords="3029,101,3125,126"/>
+<area shape="poly" title=" " alt="" coords="1563,26,1885,31,2303,43,2712,63,2882,75,3011,91,3030,94,3029,100,3010,96,2882,81,2712,68,2303,49,1885,37,1563,31"/>
+<area shape="rect" title=" " alt="" coords="3149,101,3208,126"/>
+<area shape="poly" title=" " alt="" coords="1564,26,1942,34,2431,47,2879,66,3041,78,3138,91,3145,93,3144,98,3137,96,3041,83,2879,72,2430,53,1942,39,1564,31"/>
+<area shape="rect" href="a02639.html" title="Export macro of mne_viz_sdl — the SDL3 backend of mne_viz." alt="" coords="347,181,509,221"/>
+<area shape="poly" title=" " alt="" coords="890,128,528,184,523,185,523,180,528,179,889,122"/>
+<area shape="rect" href="a02372.html" title="A figure as an ordered list of drawing commands, independent of any window system." alt="" coords="741,269,915,309"/>
+<area shape="poly" title=" " alt="" coords="890,128,792,150,752,165,727,183,721,201,728,220,746,243,769,260,766,265,742,247,723,223,715,201,723,180,749,161,791,145,889,123"/>
+<area shape="rect" title=" " alt="" coords="1288,431,1347,456"/>
+<area shape="poly" title=" " alt="" coords="965,126,971,172,980,198,997,219,1027,240,1058,248,1088,248,1119,244,1150,240,1182,239,1215,247,1248,267,1278,301,1298,342,1311,382,1317,416,1312,417,1305,384,1293,344,1274,304,1245,271,1213,252,1182,245,1151,245,1120,250,1089,254,1057,254,1025,245,993,223,976,200,966,173,960,127"/>
+<area shape="rect" title=" " alt="" coords="1463,431,1526,456"/>
+<area shape="poly" title=" " alt="" coords="971,125,1001,177,1018,203,1034,219,1066,237,1097,246,1125,249,1153,248,1213,248,1246,254,1283,267,1324,293,1377,335,1473,419,1470,423,1373,339,1321,298,1280,272,1244,259,1212,253,1153,254,1125,254,1096,251,1064,242,1030,223,1014,207,996,180,966,128"/>
+<area shape="rect" title=" " alt="" coords="1557,357,1635,383"/>
+<area shape="poly" title=" " alt="" coords="977,124,1035,177,1067,203,1092,219,1127,233,1159,241,1215,245,1273,248,1305,254,1342,267,1360,277,1373,287,1401,307,1475,336,1545,355,1543,360,1474,341,1399,312,1369,291,1357,281,1340,272,1304,259,1272,253,1215,250,1158,246,1126,238,1089,224,1064,207,1031,181,973,128"/>
+<area shape="rect" href="a02537.html" title="GPUFrame describes what a view draws on a GPU (buffers, pipelines, passes, draws) without a graphics ..." alt="" coords="737,189,925,214"/>
+<area shape="poly" title=" " alt="" coords="946,128,861,183,859,179,943,124"/>
+<area shape="rect" href="a02243.html" title="Points, rectangles and affine transforms of the scene library." alt="" coords="679,431,774,456"/>
+<area shape="poly" title=" " alt="" coords="814,311,778,359,742,420,737,417,774,356,810,308"/>
+<area shape="rect" href="a02528.html" title="Export macro of mne_viz — what the viewers show and how they behave, without a GUI toolkit." alt="" coords="1089,504,1201,529"/>
+<area shape="poly" title=" " alt="" coords="829,309,831,345,837,364,846,381,869,406,896,428,956,463,1019,486,1076,502,1075,507,1017,492,954,467,893,432,866,410,842,384,832,366,826,346,824,310"/>
+<area shape="rect" href="a02273.html" title="Colours, pens, brushes, fonts and text alignment of the scene library." alt="" coords="1112,357,1179,383"/>
+<area shape="poly" title=" " alt="" coords="905,307,1099,354,1097,360,903,312"/>
+<area shape="poly" title=" " alt="" coords="802,312,637,425,634,420,799,307"/>
+<area shape="poly" title=" " alt="" coords="834,309,846,346,857,365,872,381,903,396,947,409,1059,426,1178,435,1274,439,1274,444,1178,441,1059,431,946,414,901,401,869,385,853,368,841,349,829,310"/>
+<area shape="poly" title=" " alt="" coords="915,302,1046,325,1191,355,1334,392,1451,426,1449,431,1332,397,1190,360,1045,330,914,307"/>
+<area shape="poly" title=" " alt="" coords="915,297,1544,361,1544,366,915,302"/>
+<area shape="poly" title=" " alt="" coords="754,312,569,358,568,353,753,307"/>
+<area shape="poly" title=" " alt="" coords="742,308,470,360,469,355,741,303"/>
+<area shape="poly" title=" " alt="" coords="774,450,794,453,1077,501,1076,506,793,459,774,455"/>
+<area shape="poly" title=" " alt="" coords="680,455,652,459,337,493,102,514,101,509,337,488,652,453,679,450"/>
+<area shape="rect" title=" " alt="" coords="687,504,766,529"/>
+<area shape="poly" title=" " alt="" coords="729,456,729,490,724,490,724,456"/>
+<area shape="poly" title=" " alt="" coords="1112,380,788,434,787,429,1111,374"/>
+<area shape="poly" title=" " alt="" coords="1148,383,1148,490,1143,490,1143,383"/>
+<area shape="poly" title=" " alt="" coords="1112,377,923,399,668,433,654,436,653,430,668,428,922,394,1111,372"/>
+<area shape="poly" title=" " alt="" coords="1174,380,1278,423,1276,428,1172,385"/>
+<area shape="poly" title=" " alt="" coords="1179,370,2041,396,2560,414,2866,428,2915,433,2915,439,2865,433,2560,419,2041,402,1179,375"/>
+<area shape="poly" title=" " alt="" coords="1179,375,1451,430,1449,436,1178,381"/>
+<area shape="poly" title=" " alt="" coords="833,214,832,255,826,255,828,214"/>
+<area shape="poly" title=" " alt="" coords="858,212,903,235,950,267,1009,325,1061,388,1133,491,1129,494,1057,391,1005,329,946,271,900,239,856,217"/>
+<area shape="poly" title=" " alt="" coords="748,217,639,238,579,253,521,272,428,314,305,378,89,499,87,495,303,374,426,309,519,267,578,248,638,233,747,211"/>
+<area shape="poly" title=" " alt="" coords="793,217,740,238,712,253,687,271,665,292,650,310,626,358,617,389,612,418,606,417,612,387,622,356,646,307,661,288,684,267,709,249,737,233,791,212"/>
+<area shape="poly" title=" " alt="" coords="872,212,943,235,1023,267,1055,287,1087,307,1139,331,1192,355,1246,388,1292,420,1289,425,1243,393,1189,360,1137,336,1084,312,1052,291,1020,272,942,240,871,217"/>
+<area shape="poly" title=" " alt="" coords="894,211,980,233,1073,267,1103,287,1132,307,1268,359,1451,424,1449,429,1267,364,1129,312,1100,291,1071,272,979,238,892,217"/>
+<area shape="poly" title=" " alt="" coords="782,217,711,238,636,272,582,310,539,349,536,346,578,306,633,267,709,233,780,211"/>
+<area shape="poly" title=" " alt="" coords="757,217,667,237,620,253,575,272,547,290,522,312,455,353,452,348,518,307,544,286,572,267,618,248,666,232,755,211"/>
+<area shape="rect" title=" " alt="" coords="1142,277,1234,302"/>
+<area shape="poly" title=" " alt="" coords="885,211,1123,267,1137,270,1136,276,1122,272,884,217"/>
+<area shape="rect" title=" " alt="" coords="1411,277,1482,302"/>
+<area shape="poly" title=" " alt="" coords="913,211,1398,279,1397,284,913,217"/>
+<area shape="poly" title=" " alt="" coords="771,217,427,282,426,277,770,211"/>
+<area shape="poly" title=" " alt="" coords="861,212,898,234,916,249,929,268,935,288,935,308,924,345,919,344,929,308,930,289,924,271,912,253,895,238,859,216"/>
+<area shape="rect" title=" " alt="" coords="2315,431,2407,456"/>
+<area shape="poly" title=" " alt="" coords="925,207,1091,219,1589,229,1899,242,2015,253,2083,267,2204,380,2254,406,2305,424,2303,429,2252,411,2201,385,2080,272,2014,258,1899,247,1589,234,1091,224,925,213"/>
+<area shape="poly" title=" " alt="" coords="1234,123,852,154,669,172,579,184,563,193,552,203,540,214,522,224,479,236,439,238,367,230,334,227,303,230,272,244,242,271,224,299,218,326,224,353,242,381,263,396,295,409,382,427,478,436,560,439,560,444,478,441,381,432,294,414,260,401,238,384,219,355,213,326,219,297,238,268,269,239,301,225,334,222,368,224,439,233,478,231,520,219,537,209,548,199,560,188,578,179,669,166,851,149,1234,118"/>
+<area shape="poly" title=" " alt="" coords="1306,126,1305,170,1310,196,1321,220,1334,232,1355,245,1406,269,1404,274,1352,249,1330,236,1317,223,1305,198,1300,171,1301,126"/>
+<area shape="poly" title=" " alt="" coords="1317,125,1357,176,1353,179,1312,128"/>
+<area shape="poly" title=" " alt="" coords="1329,124,1435,180,1433,185,1326,129"/>
+<area shape="poly" title=" " alt="" coords="1377,119,1491,131,1637,138,1751,139,1806,141,1865,147,1930,159,2006,179,2057,195,2096,213,2132,235,2175,267,2216,306,2248,345,2244,348,2213,310,2172,271,2129,239,2093,217,2055,200,2005,184,1929,164,1864,152,1806,146,1751,144,1636,144,1490,136,1377,125"/>
+<area shape="rect" href="a02645.html" title=" " alt="" coords="1102,189,1255,214"/>
+<area shape="poly" title=" " alt="" coords="1290,128,1209,183,1206,179,1287,124"/>
+<area shape="poly" title=" " alt="" coords="2586,205,2670,213,2760,225,2839,243,2870,254,2892,267,2922,301,2941,342,2953,382,2959,416,2954,417,2948,383,2936,344,2917,304,2889,271,2867,259,2837,248,2759,230,2669,218,2585,210"/>
+<area shape="poly" title=" " alt="" coords="2492,216,2469,251,2432,298,2383,347,2355,368,2325,385,2277,397,2195,408,1967,425,1540,443,1540,438,1966,420,2194,402,2276,392,2323,380,2352,363,2380,343,2428,295,2464,248,2487,213"/>
+<area shape="poly" title=" " alt="" coords="2406,210,2202,230,2082,248,1963,272,1908,291,1853,312,1751,337,1649,358,1648,353,1750,332,1851,307,1906,286,1962,267,2081,243,2202,225,2406,205"/>
+<area shape="poly" title=" " alt="" coords="2407,213,1496,287,1496,281,2406,207"/>
+<area shape="poly" title=" " alt="" coords="2496,215,2472,289,2451,338,2425,384,2389,423,2385,420,2421,381,2447,335,2467,287,2491,214"/>
+<area shape="rect" href="a03620.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="2741,431,2853,456"/>
+<area shape="poly" title=" " alt="" coords="2586,203,2666,210,2749,222,2821,240,2849,253,2867,268,2878,287,2881,307,2878,329,2871,350,2847,390,2821,422,2816,419,2843,387,2866,348,2873,328,2876,307,2873,288,2863,271,2846,257,2820,245,2748,227,2665,215,2585,209"/>
+<area shape="rect" href="a03572.html" title="MNE_NONBLOCKING marks a function that runs on a real&#45;time thread; the effect&#45;analysis policy." alt="" coords="2673,277,2762,302"/>
+<area shape="poly" title=" " alt="" coords="2527,212,2676,269,2674,274,2525,217"/>
+<area shape="rect" title=" " alt="" coords="2787,277,2853,302"/>
+<area shape="poly" title=" " alt="" coords="2556,211,2659,234,2775,267,2782,269,2781,274,2774,272,2658,240,2555,217"/>
+<area shape="rect" title=" " alt="" coords="1710,277,1797,302"/>
+<area shape="poly" title=" " alt="" coords="2406,213,2163,237,1867,272,1811,281,1810,275,1866,267,2162,232,2406,208"/>
+<area shape="rect" title=" " alt="" coords="2499,277,2560,302"/>
+<area shape="poly" title=" " alt="" coords="2503,213,2522,262,2517,264,2498,215"/>
+<area shape="rect" title=" " alt="" coords="2584,277,2648,302"/>
+<area shape="poly" title=" " alt="" coords="2514,212,2590,266,2587,271,2511,216"/>
+<area shape="poly" title=" " alt="" coords="1994,214,2487,307,2616,329,2744,355,2847,370,2950,382,2990,391,3016,405,3022,416,3022,428,3016,442,3003,458,2975,470,2920,480,2742,496,2496,507,2209,514,1625,519,1215,518,1215,513,1625,514,2209,508,2496,501,2742,490,2920,475,2974,465,3000,454,3012,439,3017,427,3017,417,3012,409,2988,396,2949,387,2846,375,2744,360,2615,334,2486,312,1993,220"/>
+<area shape="poly" title=" " alt="" coords="1851,224,1689,266,1495,312,1329,343,1193,365,1192,359,1328,338,1494,307,1688,261,1849,219"/>
+<area shape="poly" title=" " alt="" coords="1841,209,1198,240,877,258,774,266,730,272,705,296,674,336,622,420,617,418,670,333,701,292,728,267,773,261,877,253,1197,234,1841,203"/>
+<area shape="poly" title=" " alt="" coords="1913,223,1891,267,1874,291,1854,311,1806,335,1721,367,1540,430,1538,425,1719,362,1804,330,1850,307,1870,287,1886,264,1908,220"/>
+<area shape="poly" title=" " alt="" coords="1905,223,1866,268,1840,291,1811,312,1781,324,1739,337,1649,360,1648,355,1738,332,1779,319,1808,307,1836,287,1862,264,1901,220"/>
+<area shape="poly" title=" " alt="" coords="1995,218,2060,239,2127,267,2179,302,2239,347,2236,351,2176,306,2124,272,2058,244,1993,223"/>
+<area shape="rect" href="a02306.html" title="FontFace reads one face of a TrueType font for the software text renderer." alt="" coords="1974,277,2069,302"/>
+<area shape="poly" title=" " alt="" coords="1942,220,1998,265,1994,269,1939,224"/>
+<area shape="poly" title=" " alt="" coords="1974,298,1810,312,1610,323,1454,328,1299,336,1100,360,1046,371,993,385,788,431,787,426,991,380,1045,366,1100,355,1298,331,1454,322,1609,318,1809,307,1974,292"/>
+<area shape="poly" title=" " alt="" coords="2069,290,2174,295,2318,306,2483,325,2648,355,2736,369,2824,384,2857,395,2879,410,2884,420,2884,432,2867,458,2841,469,2791,479,2627,494,2401,504,2136,511,1597,518,1215,518,1215,513,1597,512,2136,506,2400,499,2627,488,2790,473,2840,464,2864,454,2879,430,2879,421,2875,413,2855,400,2823,389,2736,374,2648,360,2482,331,2318,311,2173,300,2069,295"/>
+<area shape="poly" title=" " alt="" coords="1974,298,1809,312,1630,318,1398,321,1168,332,1070,343,993,360,971,372,949,385,872,408,810,417,748,423,668,433,654,436,653,431,668,428,747,417,810,412,871,403,947,380,969,367,991,355,1069,338,1168,327,1398,316,1630,312,1809,307,1974,293"/>
+<area shape="poly" title=" " alt="" coords="1974,304,1737,360,1647,385,1489,417,1361,438,1360,433,1489,412,1646,380,1735,355,1973,298"/>
+<area shape="poly" title=" " alt="" coords="1982,305,1801,360,1742,385,1634,416,1540,436,1539,431,1633,411,1740,380,1799,355,1981,299"/>
+<area shape="poly" title=" " alt="" coords="1974,302,1654,360,1649,361,1648,356,1653,355,1973,296"/>
+<area shape="poly" title=" " alt="" coords="1974,298,1810,312,1569,323,1381,325,1194,332,1084,343,955,360,950,361,949,356,954,355,1084,337,1193,327,1381,320,1569,318,1809,307,1974,293"/>
+<area shape="poly" title=" " alt="" coords="2057,299,2215,351,2214,356,2056,305"/>
+<area shape="rect" href="a03683.html" title="Error and Expected: why a reader or writer failed, as a value or as an exception." alt="" coords="2503,357,2635,383"/>
+<area shape="poly" title=" " alt="" coords="2069,295,2490,355,2489,360,2069,300"/>
+<area shape="rect" title=" " alt="" coords="1960,357,2051,383"/>
+<area shape="poly" title=" " alt="" coords="2022,303,2013,344,2008,343,2016,302"/>
+<area shape="rect" title=" " alt="" coords="2075,357,2139,383"/>
+<area shape="poly" title=" " alt="" coords="2036,300,2086,346,2082,350,2032,304"/>
+<area shape="rect" title=" " alt="" coords="1811,357,1935,383"/>
+<area shape="poly" title=" " alt="" coords="2001,305,1909,353,1906,348,1998,300"/>
+<area shape="poly" title=" " alt="" coords="2503,377,1977,404,1452,433,1360,441,1360,435,1452,428,1977,398,2503,372"/>
+<area shape="poly" title=" " alt="" coords="2632,380,2916,432,2915,437,2631,385"/>
+<area shape="poly" title=" " alt="" coords="2537,385,2409,429,2407,424,2535,380"/>
+<area shape="poly" title=" " alt="" coords="2607,380,2748,424,2746,429,2605,385"/>
+<area shape="rect" title=" " alt="" coords="2432,431,2515,456"/>
+<area shape="poly" title=" " alt="" coords="2555,385,2502,424,2499,420,2552,381"/>
+<area shape="rect" title=" " alt="" coords="2539,431,2605,456"/>
+<area shape="poly" title=" " alt="" coords="2572,383,2574,417,2568,417,2567,383"/>
+<area shape="rect" title=" " alt="" coords="2630,431,2717,456"/>
+<area shape="poly" title=" " alt="" coords="2588,380,2646,420,2643,425,2585,385"/>
+<area shape="poly" title=" " alt="" coords="1666,119,1887,143,1996,160,2074,179,2117,197,2148,217,2213,267,2262,295,2309,319,2326,333,2337,348,2338,365,2326,384,2303,400,2266,414,2154,439,2005,461,1833,478,1480,503,1215,515,1215,510,1480,497,1832,473,2004,455,2153,434,2264,409,2301,395,2322,381,2333,364,2332,349,2323,336,2306,324,2259,299,2211,272,2145,221,2114,202,2072,184,1995,165,1886,148,1665,124"/>
+<area shape="poly" title=" " alt="" coords="1503,126,1389,136,1219,140,998,141,886,144,780,152,689,164,617,184,603,192,594,202,584,213,569,224,532,236,497,240,433,234,403,231,375,235,348,247,322,271,314,288,315,306,323,324,336,341,363,369,377,380,422,404,471,420,518,430,560,436,559,442,517,436,469,425,420,409,375,385,360,373,331,344,319,326,310,307,309,287,318,268,346,242,374,229,403,226,433,228,497,234,531,231,567,219,581,210,590,199,599,188,615,179,688,159,780,146,886,139,998,136,1219,135,1389,131,1502,120"/>
+<area shape="poly" title=" " alt="" coords="1590,134,1592,175,1589,199,1582,222,1563,260,1537,294,1508,324,1476,352,1412,396,1357,427,1354,422,1409,392,1473,348,1504,320,1533,290,1558,257,1578,220,1584,198,1587,175,1585,134"/>
+<area shape="poly" title=" " alt="" coords="1615,132,1638,153,1656,180,1661,201,1656,222,1635,266,1610,296,1580,322,1547,359,1509,420,1505,417,1543,356,1576,318,1606,292,1631,263,1651,220,1655,201,1651,182,1634,156,1611,135"/>
+<area shape="poly" title=" " alt="" coords="1646,131,1680,151,1694,164,1706,180,1715,204,1715,229,1708,253,1695,276,1660,318,1625,351,1621,347,1656,315,1690,273,1703,251,1710,228,1710,205,1702,183,1690,168,1676,155,1644,136"/>
+<area shape="poly" title=" " alt="" coords="1503,126,1390,136,1202,145,1055,146,910,154,825,165,726,184,695,193,672,203,648,213,617,224,552,232,468,236,388,246,357,256,337,271,331,280,329,289,337,308,353,317,385,329,467,353,466,358,384,334,350,322,333,311,324,289,326,278,333,268,355,252,387,241,467,231,552,226,615,219,646,209,669,198,693,188,725,179,824,160,909,148,1055,141,1202,140,1389,131,1502,120"/>
+<area shape="poly" title=" " alt="" coords="1503,127,939,190,938,185,1502,121"/>
+<area shape="poly" title=" " alt="" coords="1578,135,1552,180,1533,204,1510,224,1478,241,1444,256,1374,276,1306,287,1248,291,1248,286,1306,281,1373,271,1442,251,1476,237,1506,219,1529,200,1548,177,1574,132"/>
+<area shape="poly" title=" " alt="" coords="1585,134,1576,177,1567,201,1554,223,1524,252,1490,273,1487,268,1520,248,1550,220,1562,199,1571,175,1580,133"/>
+<area shape="poly" title=" " alt="" coords="1539,136,1415,186,1413,181,1537,131"/>
+<area shape="poly" title=" " alt="" coords="1560,136,1496,183,1493,178,1557,131"/>
+<area shape="poly" title=" " alt="" coords="1667,124,1716,144,1739,160,1757,180,1766,200,1769,222,1764,263,1759,263,1764,223,1761,202,1752,183,1735,164,1714,148,1665,129"/>
+<area shape="poly" title=" " alt="" coords="1666,114,1765,120,1888,132,2021,150,2153,179,2161,181,2159,186,2151,184,2020,156,1887,137,1765,125,1666,120"/>
 </map>
 </div>
 </div>
@@ -401,27 +451,20 @@ This graph shows which files directly or indirectly include this file:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:mne_3A_3Aviz_3A_3Aqt_3A_3AWorkbenchWindow" id="r_mne_3A_3Aviz_3A_3Aqt_3A_3AWorkbenchWindow"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="a08756.html">mne::viz::qt::WorkbenchWindow</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A top-level window showing a toolkit-free workbench: one <a class="el" href="a08752.html" title="A QRhiWidget that hosts any viz::RenderSurfaceClient, e.g. a viz::TraceBrowserClient.">RenderSurfaceView</a> filling the window, a native menu bar built from menu descriptions, native file dialogs and a window of its own for each detached tile.  <a href="a08756.html#details">More...</a><br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
-Namespaces</h2></td></tr>
-<tr class="memitem:mne" id="r_mne"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="a03953.html">mne</a></td></tr>
-<tr class="memdesc:a03953"><td class="mdescLeft">&#160;</td><td class="mdescRight">MNE-CPP: reading, processing, source estimation and acquisition of MEG/EEG data in standard C++. <br /></td></tr>
-<tr class="memitem:mne_3A_3Aviz" id="r_mne_3A_3Aviz"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="a04243.html">mne::viz</a></td></tr>
-<tr class="memdesc:a04243"><td class="mdescLeft">&#160;</td><td class="mdescRight">Visualization without a GUI toolkit: figures as display lists (figures/), the logic of the trace and brain views (views/), GPU frame descriptions with a software renderer (gpu/), settings panel descriptions (forms/) and view models (models/). Toolkit backends such as mne_viz_qt render them. <br /></td></tr>
-<tr class="memitem:mne_3A_3Aviz_3A_3Aqt" id="r_mne_3A_3Aviz_3A_3Aqt"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="a04249.html">mne::viz::qt</a></td></tr>
-<tr class="memdesc:a04249"><td class="mdescLeft">&#160;</td><td class="mdescRight">Qt backend of <a class="el" href="a04243.html" title="Visualization without a GUI toolkit: figures as display lists (figures/), the logic of the trace and ...">mne::viz</a>: the host of the toolkit-free views and application windows (host/), the QRhi renderer of GPU frames (renderer/) and host services (services/). <br /></td></tr>
+<tr class="memitem:mne_3A_3Aviz_3A_3Asdl_3A_3ASDLGPURenderer_3A_3AImpl" id="r_mne_3A_3Aviz_3A_3Asdl_3A_3ASDLGPURenderer_3A_3AImpl"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="a09208.html">mne::viz::sdl::SDLGPURenderer::Impl</a></td></tr>
+<tr class="memitem:mne_3A_3Aviz_3A_3Asdl_3A_3ASDLGPURenderer_3A_3AImpl_3A_3ABuffer" id="r_mne_3A_3Aviz_3A_3Asdl_3A_3ASDLGPURenderer_3A_3AImpl_3A_3ABuffer"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="a09212.html">mne::viz::sdl::SDLGPURenderer::Impl::Buffer</a></td></tr>
+<tr class="memitem:mne_3A_3Aviz_3A_3Asdl_3A_3ASDLGPURenderer_3A_3AImpl_3A_3ATexture" id="r_mne_3A_3Aviz_3A_3Asdl_3A_3ASDLGPURenderer_3A_3AImpl_3A_3ATexture"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="a09216.html">mne::viz::sdl::SDLGPURenderer::Impl::Texture</a></td></tr>
+<tr class="memitem:mne_3A_3Aviz_3A_3Asdl_3A_3ASDLGPURenderer_3A_3AImpl_3A_3APipeline" id="r_mne_3A_3Aviz_3A_3Asdl_3A_3ASDLGPURenderer_3A_3AImpl_3A_3APipeline"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="a09220.html">mne::viz::sdl::SDLGPURenderer::Impl::Pipeline</a></td></tr>
+<tr class="memitem:mne_3A_3Aviz_3A_3Asdl_3A_3ASDLGPURenderer_3A_3AImpl_3A_3AUpload" id="r_mne_3A_3Aviz_3A_3Asdl_3A_3ASDLGPURenderer_3A_3AImpl_3A_3AUpload"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="a09224.html">mne::viz::sdl::SDLGPURenderer::Impl::Upload</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>WorkbenchWindow hosts a whole toolkit-free workbench in a top-level Qt window. </p>
+<div class="textblock"><p>Implementation of <a class="el" href="a09228.html" title="Renders GPUFrames with the SDL3 GPU API into a target it keeps, so a frame draws only its damage.">SDLGPURenderer</a>. </p>
 <p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2026 MNE-CPP Authors</p>
 <dl class="section author"><dt>Author</dt><dd>Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a> </dd></dl>
 <dl class="section since"><dt>Since</dt><dd>3.0.0 </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>December 2026 </dd></dl>
-<p>The workbench (viz::WorkbenchShell with its viz::TileWorkspace) is drawn entirely by mne_viz; the window only adds what belongs to the platform: a native menu bar built from viz::MenuItemDescription (the global menu on macOS), native file dialogs, a top-level window per detached tile or other view, and a close request the application may refuse. qt::QtWorkbenchHost runs it as a viz::WorkbenchHost. </p>
 
-<p class="definition">Definition in file <a class="el" href="a02654_source.html">workbench_window.h</a>.</p>
+<p class="definition">Definition in file <a class="el" href="a02654_source.html">sdl_gpu_renderer.cpp</a>.</p>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

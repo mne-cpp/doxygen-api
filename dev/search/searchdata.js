@@ -12,7 +12,7 @@ var indexSectionsWithContent =
   9: "acdhjmost",
   10: "abcdefilmnprsv",
   11: ":abdefilmnoprstu",
-  12: "s"
+  12: "ast"
 };
 
 var indexSectionNames =

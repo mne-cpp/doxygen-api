@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/connectivity/metrics/weighted_phase_lag_index.h File Reference</title>
+    <title>MNE-CPP: src/libs/mne/connectivity/metrics/granger_causality.cpp File Reference</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -255,107 +255,127 @@ $(function() {
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
-  <div class="summary">
-<a href="#nested-classes">Classes</a> &#124;
-<a href="#namespaces">Namespaces</a>  </div>
-  <div class="headertitle"><div class="title">weighted_phase_lag_index.h File Reference</div></div>
+  <div class="headertitle"><div class="title">granger_causality.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Weighted Phase Lag Index (Vinck, Oostenveld, van Wingerden, Battaglia &amp; Pennartz 2011) between every channel pair.  
+<p>Implementation of <a class="el" href="a06076.html" title="mne::GrangerCausality">mne::GrangerCausality</a> - spectral Granger Causality (Geweke 1982 formulation) between every ordered channel pair, computed from the shared <a class="el" href="a06084.html" title="mne::MVARModel">mne::MVARModel</a> fit.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="a03032_source.html">../connectivity_global.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="a03107_source.html">connectivity_metric.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="a03131_source.html">../connectivity_data.h</a>&quot;</code><br />
-<code>#include &lt;Eigen/Core&gt;</code><br />
-<code>#include &lt;vector&gt;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="a03092_source.html">granger_causality.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="a03167_source.html">mvar_model.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="a03059_source.html">../network/network_node.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="a03071_source.html">../network/network_edge.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="a03062_source.html">../network/connectivity_network.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="a03182_source.html">../connectivity_data.h</a>&quot;</code><br />
+<code>#include &lt;<a class="el" href="a03575_source.html">mne/base/log.h</a>&gt;</code><br />
+<code>#include &lt;Eigen/Dense&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;complex&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
-<code>#include &lt;mutex&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Include dependency graph for weighted_phase_lag_index.h:</div>
+Include dependency graph for granger_causality.cpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="a03123.png" border="0" usemap="#asrc_2libs_2mne_2connectivity_2metrics_2weighted__phase__lag__index_8h" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2connectivity_2metrics_2weighted__phase__lag__index_8h" id="asrc_2libs_2mne_2connectivity_2metrics_2weighted__phase__lag__index_8h">
-<area shape="rect" title="Weighted Phase Lag Index (Vinck, Oostenveld, van Wingerden, Battaglia &amp; Pennartz 2011) between every ..." alt="" coords="521,5,706,60"/>
-<area shape="rect" href="a03032.html" title="Export macro of mne_connectivity — Functional connectivity metrics (coherence, PLV,..." alt="" coords="45,181,219,207"/>
-<area shape="poly" title=" " alt="" coords="521,42,456,50,384,64,310,83,239,110,191,140,154,173,150,169,188,136,236,106,308,78,383,58,456,45,520,37"/>
-<area shape="rect" href="a03107.html" title="Common base of the functional&#45;connectivity estimators in mne_connectivity." alt="" coords="5,108,168,133"/>
-<area shape="poly" title=" " alt="" coords="521,52,171,108,170,103,520,46"/>
-<area shape="rect" title=" " alt="" coords="179,255,271,280"/>
-<area shape="poly" title=" " alt="" coords="525,63,469,83,407,110,345,144,288,183,261,213,240,243,236,241,257,209,285,179,342,139,405,106,467,78,523,58"/>
-<area shape="rect" href="a03131.html" title="Input&#45;data and parameter container shared by every functional&#45;connectivity metric in mne_connectivity..." alt="" coords="532,108,695,133"/>
-<area shape="poly" title=" " alt="" coords="616,60,616,94,611,94,611,60"/>
-<area shape="rect" title=" " alt="" coords="791,255,851,280"/>
-<area shape="poly" title=" " alt="" coords="707,46,768,63,831,90,861,107,890,128,915,152,936,180,941,193,939,206,923,227,896,243,866,256,864,251,894,239,920,223,934,204,935,194,931,183,911,156,886,132,859,112,829,94,766,68,705,51"/>
-<area shape="rect" title=" " alt="" coords="859,181,922,207"/>
-<area shape="poly" title=" " alt="" coords="660,58,860,172,857,177,658,63"/>
-<area shape="rect" title=" " alt="" coords="997,108,1061,133"/>
-<area shape="poly" title=" " alt="" coords="707,50,979,105,984,106,983,112,978,111,706,55"/>
-<area shape="poly" title=" " alt="" coords="96,132,120,168,115,171,92,135"/>
-<area shape="poly" title=" " alt="" coords="72,136,54,150,39,168,31,187,31,196,35,205,62,230,95,247,131,257,166,263,165,268,130,263,93,252,59,235,31,208,26,198,26,187,34,166,51,147,68,132"/>
-<area shape="poly" title=" " alt="" coords="536,136,223,182,223,177,536,131"/>
-<area shape="poly" title=" " alt="" coords="532,132,435,149,383,164,333,184,286,213,248,246,245,242,283,209,331,179,381,159,433,144,531,126"/>
-<area shape="rect" href="a01301.html" title="Position and PositionSet: positions that carry their coordinate frame, checked when they are combined..." alt="" coords="344,181,523,207"/>
-<area shape="poly" title=" " alt="" coords="585,136,476,179,474,174,583,131"/>
-<area shape="poly" title=" " alt="" coords="696,129,750,147,775,161,798,179,808,193,815,209,823,241,817,242,810,211,804,196,794,183,772,165,748,152,694,134"/>
-<area shape="poly" title=" " alt="" coords="659,131,847,179,845,184,657,136"/>
-<area shape="rect" title=" " alt="" coords="707,181,784,207"/>
-<area shape="poly" title=" " alt="" coords="636,131,713,172,711,177,633,136"/>
-<area shape="rect" title=" " alt="" coords="547,181,600,207"/>
-<area shape="poly" title=" " alt="" coords="609,135,589,171,584,168,604,132"/>
-<area shape="rect" title=" " alt="" coords="624,181,683,207"/>
-<area shape="poly" title=" " alt="" coords="622,132,642,168,638,171,618,135"/>
-<area shape="poly" title=" " alt="" coords="401,209,273,253,271,248,399,204"/>
-<area shape="rect" href="a01349.html" title="Export macro of mne_core — the data model, independent of file formats." alt="" coords="296,255,405,280"/>
-<area shape="poly" title=" " alt="" coords="422,209,376,248,373,243,418,205"/>
-<area shape="rect" title=" " alt="" coords="429,255,496,280"/>
-<area shape="poly" title=" " alt="" coords="441,206,455,241,450,243,436,208"/>
-<area shape="rect" title=" " alt="" coords="520,255,603,280"/>
-<area shape="poly" title=" " alt="" coords="455,204,529,245,527,250,453,209"/>
-<area shape="rect" title=" " alt="" coords="627,255,725,280"/>
-<area shape="poly" title=" " alt="" coords="473,204,625,248,623,253,472,209"/>
-<area shape="poly" title=" " alt="" coords="496,204,778,255,777,261,495,209"/>
-</map>
-</div>
-</div><div class="textblock"><div class="dynheader">
-This graph shows which files directly or indirectly include this file:</div>
-<div class="dyncontent">
-<div class="center"><img src="a03124.png" border="0" usemap="#asrc_2libs_2mne_2connectivity_2metrics_2weighted__phase__lag__index_8hdep" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2connectivity_2metrics_2weighted__phase__lag__index_8hdep" id="asrc_2libs_2mne_2connectivity_2metrics_2weighted__phase__lag__index_8hdep">
-<area shape="rect" title="Weighted Phase Lag Index (Vinck, Oostenveld, van Wingerden, Battaglia &amp; Pennartz 2011) between every ..." alt="" coords="225,5,410,60"/>
-<area shape="rect" href="a03029.html" title="Implementation of mne::compute_connectivity, the dispatcher that runs the requested functional&#45;connec..." alt="" coords="5,115,200,155"/>
-<area shape="poly" title=" " alt="" coords="250,68,144,118,142,113,248,63"/>
-<area shape="rect" href="a03023.html" title="Umbrella include header that exposes the full mne_connectivity public surface in a single include." alt="" coords="225,115,410,155"/>
-<area shape="poly" title=" " alt="" coords="320,74,320,115,315,115,315,74"/>
-<area shape="rect" href="a03038.html" title="Implementation of mne::WeightedPhaseLagIndex &#45; the imaginary&#45;part&#45;magnitude&#45;weighted PLI of Vinck et ..." alt="" coords="434,108,619,163"/>
-<area shape="poly" title=" " alt="" coords="385,63,473,106,471,110,383,68"/>
+<div class="center"><img src="a03123.png" border="0" usemap="#asrc_2libs_2mne_2connectivity_2metrics_2granger__causality_8cpp" loading="lazy" alt=""/></div>
+<map name="asrc_2libs_2mne_2connectivity_2metrics_2granger__causality_8cpp" id="asrc_2libs_2mne_2connectivity_2metrics_2granger__causality_8cpp">
+<area shape="rect" title="Implementation of mne::GrangerCausality &#45; spectral Granger Causality (Geweke 1982 formulation) betwee..." alt="" coords="1058,5,1278,45"/>
+<area shape="rect" href="a03092.html" title="Spectral Granger Causality (Geweke 1982, Bressler &amp; Seth 2011) between every channel pair,..." alt="" coords="94,101,242,126"/>
+<area shape="poly" title=" " alt="" coords="1058,39,256,107,256,102,1058,33"/>
+<area shape="rect" href="a03167.html" title="Multivariate autoregressive (MVAR) model fit and its frequency&#45;domain decomposition; backbone of the ..." alt="" coords="534,189,650,214"/>
+<area shape="poly" title=" " alt="" coords="1058,41,934,62,868,77,804,96,753,116,703,139,624,184,621,179,701,134,751,111,802,91,867,72,933,56,1057,36"/>
+<area shape="rect" title=" " alt="" coords="1002,269,1065,295"/>
+<area shape="poly" title=" " alt="" coords="1161,47,1049,258,1044,255,1156,44"/>
+<area shape="rect" href="a03059.html" title="Node of a connectivity mne::ConnectivityNetwork; carries a 3D position and the indices of its inciden..." alt="" coords="315,181,459,221"/>
+<area shape="poly" title=" " alt="" coords="1058,40,892,61,799,77,707,96,567,137,448,179,446,174,565,131,706,91,798,71,891,56,1058,34"/>
+<area shape="rect" href="a03071.html" title="Weighted edge between two nodes of a mne::ConnectivityNetwork; stores the full per&#45;frequency weight m..." alt="" coords="675,181,819,221"/>
+<area shape="poly" title=" " alt="" coords="1059,39,960,58,909,75,861,96,835,112,811,132,772,173,768,169,807,128,832,108,859,91,907,70,958,53,1058,33"/>
+<area shape="rect" title=" " alt="" coords="1329,269,1389,295"/>
+<area shape="poly" title=" " alt="" coords="1249,43,1289,62,1324,92,1347,132,1359,177,1364,220,1364,255,1358,255,1358,220,1354,178,1342,134,1319,95,1286,67,1247,48"/>
+<area shape="rect" href="a03062.html" title="Graph container that stores the result of one functional&#45;connectivity metric as nodes (sources/sensor..." alt="" coords="872,93,1043,133"/>
+<area shape="poly" title=" " alt="" coords="1123,48,1017,91,1015,86,1121,43"/>
+<area shape="rect" href="a03182.html" title="Input&#45;data and parameter container shared by every functional&#45;connectivity metric in mne_connectivity..." alt="" coords="1147,101,1309,126"/>
+<area shape="poly" title=" " alt="" coords="1184,44,1214,87,1210,90,1179,47"/>
+<area shape="rect" href="a03575.html" title="Logging: a std::format facade with a replaceable sink, the console and file writer,..." alt="" coords="1485,101,1608,126"/>
+<area shape="poly" title=" " alt="" coords="1252,43,1484,95,1483,100,1251,48"/>
+<area shape="rect" title=" " alt="" coords="1633,101,1735,126"/>
+<area shape="poly" title=" " alt="" coords="1279,36,1441,58,1621,91,1636,94,1635,100,1620,96,1440,63,1278,41"/>
+<area shape="rect" title=" " alt="" coords="1759,101,1822,126"/>
+<area shape="poly" title=" " alt="" coords="1279,27,1379,33,1498,45,1624,63,1749,91,1757,93,1755,98,1747,96,1623,69,1497,50,1379,38,1278,32"/>
+<area shape="rect" title=" " alt="" coords="1846,101,1925,126"/>
+<area shape="poly" title=" " alt="" coords="1279,27,1395,32,1535,44,1686,63,1835,91,1846,94,1845,99,1834,96,1685,68,1534,49,1395,38,1279,32"/>
+<area shape="rect" href="a03083.html" title="Export macro of mne_connectivity — Functional connectivity metrics (coherence, PLV,..." alt="" coords="300,269,473,295"/>
+<area shape="poly" title=" " alt="" coords="125,129,78,144,35,166,20,178,10,191,9,205,17,220,34,233,59,244,127,261,208,271,287,276,286,281,207,276,126,266,57,249,31,237,13,223,4,206,5,189,16,175,32,161,76,139,123,124"/>
+<area shape="rect" href="a03158.html" title="Common base of the functional&#45;connectivity estimators in mne_connectivity." alt="" coords="27,189,189,214"/>
+<area shape="poly" title=" " alt="" coords="162,128,127,178,122,175,158,125"/>
+<area shape="rect" title=" " alt="" coords="593,269,685,295"/>
+<area shape="poly" title=" " alt="" coords="181,124,231,171,266,197,304,219,355,235,428,249,579,271,578,276,427,254,354,240,302,224,263,202,227,175,177,128"/>
+<area shape="poly" title=" " alt="" coords="149,211,334,263,332,268,148,217"/>
+<area shape="poly" title=" " alt="" coords="167,211,209,219,412,249,579,271,578,276,411,254,208,224,166,217"/>
+<area shape="poly" title=" " alt="" coords="563,217,430,267,428,262,561,212"/>
+<area shape="poly" title=" " alt="" coords="601,213,627,256,623,259,597,216"/>
+<area shape="rect" title=" " alt="" coords="832,269,885,295"/>
+<area shape="poly" title=" " alt="" coords="632,211,820,266,818,272,630,217"/>
+<area shape="poly" title=" " alt="" coords="633,211,663,219,844,251,989,272,988,278,843,257,662,224,632,217"/>
+<area shape="poly" title=" " alt="" coords="389,222,389,255,384,255,384,222"/>
+<area shape="poly" title=" " alt="" coords="448,219,590,263,588,268,446,224"/>
+<area shape="poly" title=" " alt="" coords="459,210,522,219,989,273,988,278,521,224,459,216"/>
+<area shape="poly" title=" " alt="" coords="675,221,663,224,454,269,453,264,662,219,674,216"/>
+<area shape="poly" title=" " alt="" coords="722,224,668,263,665,259,719,219"/>
+<area shape="poly" title=" " alt="" coords="819,209,1315,272,1314,278,818,214"/>
+<area shape="poly" title=" " alt="" coords="872,120,717,126,538,138,384,157,332,169,305,183,299,192,298,200,305,220,324,243,348,261,345,265,320,247,300,223,293,201,294,190,301,179,330,164,383,152,538,133,717,121,872,114"/>
+<area shape="poly" title=" " alt="" coords="939,136,883,185,832,224,765,253,699,271,698,266,763,248,829,219,880,181,935,132"/>
+<area shape="poly" title=" " alt="" coords="964,133,974,174,992,220,1017,257,1012,260,987,223,969,176,958,134"/>
+<area shape="poly" title=" " alt="" coords="872,128,690,151,478,184,473,185,472,180,477,179,690,146,871,122"/>
+<area shape="poly" title=" " alt="" coords="912,136,806,179,804,174,910,131"/>
+<area shape="poly" title=" " alt="" coords="969,132,997,177,1018,200,1041,219,1092,238,1167,254,1315,274,1315,279,1166,259,1091,243,1039,224,1014,204,993,180,964,135"/>
+<area shape="rect" title=" " alt="" coords="1432,269,1499,295"/>
+<area shape="poly" title=" " alt="" coords="992,131,1079,175,1186,219,1293,245,1419,269,1418,275,1292,250,1185,224,1077,180,990,136"/>
+<area shape="rect" title=" " alt="" coords="1197,189,1256,214"/>
+<area shape="poly" title=" " alt="" coords="1017,131,1185,184,1183,189,1016,136"/>
+<area shape="poly" title=" " alt="" coords="1147,126,1055,136,937,142,785,148,635,160,572,170,522,184,507,192,497,201,473,223,416,264,413,259,469,219,493,197,504,187,520,179,571,165,634,154,785,143,937,137,1055,131,1146,121"/>
+<area shape="poly" title=" " alt="" coords="1186,129,994,184,876,224,699,270,698,264,874,219,993,179,1185,124"/>
+<area shape="poly" title=" " alt="" coords="1204,129,898,266,896,261,1202,124"/>
+<area shape="poly" title=" " alt="" coords="1241,124,1257,144,1272,169,1279,197,1277,210,1270,223,1257,234,1238,244,1188,259,1079,278,1078,273,1187,254,1236,239,1254,230,1266,220,1272,209,1273,197,1267,171,1253,147,1237,128"/>
+<area shape="poly" title=" " alt="" coords="1249,124,1281,147,1314,180,1338,218,1353,255,1349,257,1333,221,1310,183,1278,152,1246,128"/>
+<area shape="poly" title=" " alt="" coords="1231,126,1230,174,1225,174,1225,126"/>
+<area shape="rect" href="a01328.html" title="Position and PositionSet: positions that carry their coordinate frame, checked when they are combined..." alt="" coords="1635,189,1813,214"/>
+<area shape="poly" title=" " alt="" coords="1295,123,1645,184,1644,189,1294,129"/>
+<area shape="rect" title=" " alt="" coords="1432,189,1509,214"/>
+<area shape="poly" title=" " alt="" coords="1262,124,1426,182,1425,187,1260,129"/>
+<area shape="poly" title=" " alt="" coords="1635,214,1522,224,699,279,699,274,1521,219,1634,209"/>
+<area shape="poly" title=" " alt="" coords="1672,217,1403,274,1402,269,1670,211"/>
+<area shape="poly" title=" " alt="" coords="1687,217,1513,269,1512,264,1686,211"/>
+<area shape="rect" href="a01376.html" title="Export macro of mne_core — the data model, independent of file formats." alt="" coords="1552,269,1661,295"/>
+<area shape="poly" title=" " alt="" coords="1708,216,1637,264,1634,259,1705,212"/>
+<area shape="rect" title=" " alt="" coords="1685,269,1768,295"/>
+<area shape="poly" title=" " alt="" coords="1727,214,1729,255,1723,256,1722,214"/>
+<area shape="rect" title=" " alt="" coords="1798,269,1895,295"/>
+<area shape="poly" title=" " alt="" coords="1744,212,1819,260,1816,264,1741,216"/>
+<area shape="poly" title=" " alt="" coords="1551,126,1548,173,1540,200,1523,223,1499,234,1455,244,1331,261,1079,281,1078,275,1330,255,1454,239,1497,229,1520,219,1535,198,1543,172,1545,126"/>
+<area shape="poly" title=" " alt="" coords="1556,125,1566,145,1575,170,1577,198,1567,223,1545,235,1502,249,1403,274,1401,269,1501,244,1543,230,1563,220,1572,197,1570,172,1561,147,1552,127"/>
+<area shape="poly" title=" " alt="" coords="1504,129,1270,191,1269,186,1503,124"/>
+<area shape="poly" title=" " alt="" coords="1592,123,1622,131,1654,136,1682,138,1733,138,1757,140,1780,146,1803,159,1827,180,1839,197,1847,217,1851,255,1846,256,1841,218,1835,199,1824,183,1800,163,1778,151,1756,145,1733,143,1682,143,1653,142,1621,136,1591,129"/>
+<area shape="poly" title=" " alt="" coords="1539,128,1493,179,1489,176,1535,124"/>
+<area shape="rect" href="a03620.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="1888,189,2000,214"/>
+<area shape="poly" title=" " alt="" coords="1591,123,1622,131,1746,155,1870,179,1888,183,1887,188,1869,184,1745,160,1621,136,1590,129"/>
+<area shape="rect" title=" " alt="" coords="2024,189,2115,214"/>
+<area shape="poly" title=" " alt="" coords="1589,123,1622,131,1731,146,1817,152,1904,160,2013,179,2026,182,2025,187,2012,184,1903,165,1817,158,1731,152,1621,136,1588,129"/>
+<area shape="rect" title=" " alt="" coords="2139,189,2205,214"/>
+<area shape="poly" title=" " alt="" coords="1588,123,1622,131,1698,141,1764,147,1875,149,1987,154,2052,163,2127,179,2136,181,2135,186,2126,184,2051,168,1986,159,1875,154,1763,152,1698,147,1621,136,1587,129"/>
+<area shape="rect" title=" " alt="" coords="2230,189,2317,214"/>
+<area shape="poly" title=" " alt="" coords="1588,123,1622,131,1712,143,1789,149,1920,151,2052,155,2128,163,2218,179,2231,182,2230,187,2217,184,2127,168,2051,160,1920,156,1789,154,1711,148,1621,136,1587,129"/>
 </map>
 </div>
 </div>
 <p><a href="a03122_source.html">Go to the source code of this file.</a></p>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Classes</h2></td></tr>
-<tr class="memitem:mne_3A_3AWeightedPhaseLagIndex" id="r_mne_3A_3AWeightedPhaseLagIndex"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="a05924.html">mne::WeightedPhaseLagIndex</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Weighted Phase Lag Index estimator (Vinck et al. 2011); volume-conduction-robust with lower bias than PLI.  <a href="a05924.html#details">More...</a><br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
-Namespaces</h2></td></tr>
-<tr class="memitem:mne" id="r_mne"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="a03953.html">mne</a></td></tr>
-<tr class="memdesc:a03953"><td class="mdescLeft">&#160;</td><td class="mdescRight">MNE-CPP: reading, processing, source estimation and acquisition of MEG/EEG data in standard C++. <br /></td></tr>
-</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Weighted Phase Lag Index (Vinck, Oostenveld, van Wingerden, Battaglia &amp; Pennartz 2011) between every channel pair. </p>
-<p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2018-2026 MNE-CPP Authors</p>
-<dl class="section author"><dt>Author</dt><dd>Daniel Strohmeier <a href="#" onclick="location.href='mai'+'lto:'+'dan'+'ie'+'l.s'+'tr'+'ohm'+'ei'+'er@'+'gm'+'ail'+'.c'+'om'; return false;">danie<span class="obfuscator">.nosp@m.</span>l.st<span class="obfuscator">.nosp@m.</span>rohme<span class="obfuscator">.nosp@m.</span>ier@<span class="obfuscator">.nosp@m.</span>gmail<span class="obfuscator">.nosp@m.</span>.com</a>; Lorenz Esch <a href="#" onclick="location.href='mai'+'lto:'+'lor'+'en'+'z.e'+'sc'+'h@t'+'u-'+'ilm'+'en'+'au.'+'de'; return false;">loren<span class="obfuscator">.nosp@m.</span>z.es<span class="obfuscator">.nosp@m.</span>ch@tu<span class="obfuscator">.nosp@m.</span>-ilm<span class="obfuscator">.nosp@m.</span>enau.<span class="obfuscator">.nosp@m.</span>de</a>; Juan GPC <a href="#" onclick="location.href='mai'+'lto:'+'jga'+'rc'+'iap'+'ri'+'eto'+'@m'+'gh.'+'ha'+'rva'+'rd'+'.ed'+'u'; return false;">jgarc<span class="obfuscator">.nosp@m.</span>iapr<span class="obfuscator">.nosp@m.</span>ieto@<span class="obfuscator">.nosp@m.</span>mgh.<span class="obfuscator">.nosp@m.</span>harva<span class="obfuscator">.nosp@m.</span>rd.e<span class="obfuscator">.nosp@m.</span>du</a>; Gabriel Motta <a href="#" onclick="location.href='mai'+'lto:'+'gab'+'ri'+'elb'+'en'+'mot'+'ta'+'@gm'+'ai'+'l.c'+'om'; return false;">gabri<span class="obfuscator">.nosp@m.</span>elbe<span class="obfuscator">.nosp@m.</span>nmott<span class="obfuscator">.nosp@m.</span>a@gm<span class="obfuscator">.nosp@m.</span>ail.c<span class="obfuscator">.nosp@m.</span>om</a>; Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a> </dd></dl>
-<dl class="section since"><dt>Since</dt><dd>0.1.0 </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>April 2018 </dd></dl>
-<p>The weighted PLI replaces the unweighted sign average used by <a class="el" href="a05912.html" title="mne::PhaseLagIndex">mne::PhaseLagIndex</a> with an imaginary-part-magnitude-weighted version,</p>
-<p>wPLI_{xy}(f) = | E[ Im(S_{xy}(f)) ] | / E[ |Im(S_{xy}(f))| ]</p>
-<p>Vinck et al. (NeuroImage 2011) showed that this estimator dominates the plain PLI on three counts: it is less sensitive to phase fluctuations around the zero-lag line (because near-zero <code>Im</code>(S_{xy}) values contribute proportionally little to both numerator and denominator), it has lower sample-size bias, and it has higher statistical power to detect genuine non-zero lag interactions in noisy MEG/EEG. Like PLI and imaginary coherence, the construction guarantees rejection of zero-lag volume-conduction / common-reference mixing.</p>
-<p>The output is bounded in <code></code>[0, 1] and is still positively biased for small numbers of trials. The squared, debiased variant <a class="el" href="a05888.html" title="mne::DebiasedSquaredWeightedPhaseLagIndex">mne::DebiasedSquaredWeightedPhaseLagIndex</a> - also from Vinck et al. (2011) - removes that small-sample bias analytically and should be preferred when the trial count is low. </p>
+<div class="textblock"><p>Implementation of <a class="el" href="a06076.html" title="mne::GrangerCausality">mne::GrangerCausality</a> - spectral Granger Causality (Geweke 1982 formulation) between every ordered channel pair, computed from the shared <a class="el" href="a06084.html" title="mne::MVARModel">mne::MVARModel</a> fit. </p>
+<p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2026 MNE-CPP Authors</p>
+<dl class="section author"><dt>Author</dt><dd>Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a> </dd></dl>
+<dl class="section since"><dt>Since</dt><dd>2.2.0 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>April 2026 </dd></dl>
 
-<p class="definition">Definition in file <a class="el" href="a03122_source.html">weighted_phase_lag_index.h</a>.</p>
+<p class="definition">Definition in file <a class="el" href="a03122_source.html">granger_causality.cpp</a>.</p>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

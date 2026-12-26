@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=11" />
     <meta name="generator" content="Doxygen 1.16.1" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MNE-CPP: src/libs/mne/ml/bound_inference.cpp File Reference</title>
+    <title>MNE-CPP: src/libs/mne/ml/backends/onnx/onnx_model.cpp File Reference</title>
     <link href="tabs.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="jquery.js"></script>
     <script type="text/javascript" src="dynsections.js"></script>
@@ -250,48 +250,174 @@ $(function() {
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_87a455bccb09a92130c26a11a880c98a.html">libs</a></li><li class="navelem"><a href="dir_de8d7b2be0853d2f0086a3319b31e7e9.html">mne</a></li><li class="navelem"><a href="dir_c6518594de83d8294d1dde556e9c8842.html">ml</a></li>  </ul>
+<li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_87a455bccb09a92130c26a11a880c98a.html">libs</a></li><li class="navelem"><a href="dir_de8d7b2be0853d2f0086a3319b31e7e9.html">mne</a></li><li class="navelem"><a href="dir_c6518594de83d8294d1dde556e9c8842.html">ml</a></li><li class="navelem"><a href="dir_b50f93c488eb46452e9636627479d40b.html">backends</a></li><li class="navelem"><a href="dir_551c1ea0f91aef5ec7dd24678b1d98c1.html">onnx</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
-  <div class="headertitle"><div class="title">bound_inference.cpp File Reference</div></div>
+  <div class="headertitle"><div class="title">onnx_model.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Implementation of <a class="el" href="a08240.html" title="A model bound to caller-owned input and output buffers; run() per block.">BoundInference</a>.  
+<p>Implementation of <a class="el" href="a08560.html" title="mne::ONNXModel">mne::ONNXModel</a> including session creation, IO-binding cache and zero-copy predict.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &quot;<a class="el" href="a01025_source.html">bound_inference.h</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="a01067_source.html">onnx_model.h</a>&quot;</code><br />
+<code>#include &lt;<a class="el" href="a01031_source.html">mne/ml/backend_description.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a01085_source.html">mne/ml/model_variant.h</a>&gt;</code><br />
+<code>#include &lt;onnxruntime_cxx_api.h&gt;</code><br />
+<code>#include &lt;<a class="el" href="a03575_source.html">mne/base/log.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="a03671_source.html">mne/base/string_utils.h</a>&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
+<code>#include &lt;filesystem&gt;</code><br />
+<code>#include &lt;format&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;tuple&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
-Include dependency graph for bound_inference.cpp:</div>
+Include dependency graph for onnx_model.cpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="a01065.png" border="0" usemap="#asrc_2libs_2mne_2ml_2bound__inference_8cpp" loading="lazy" alt=""/></div>
-<map name="asrc_2libs_2mne_2ml_2bound__inference_8cpp" id="asrc_2libs_2mne_2ml_2bound__inference_8cpp">
-<area shape="rect" title="Implementation of BoundInference." alt="" coords="259,5,426,45"/>
-<area shape="rect" href="a01025.html" title="BoundInference runs a model on input and output buffers bound once, for per&#45;block inference." alt="" coords="271,93,414,119"/>
-<area shape="poly" title=" " alt="" coords="345,46,345,79,340,79,340,46"/>
-<area shape="rect" href="a01079.html" title="Export macro of mne_ml — Tensors, the inference model interface and its backend registry,..." alt="" coords="5,167,104,192"/>
-<area shape="poly" title=" " alt="" coords="297,121,115,166,114,161,296,116"/>
-<area shape="rect" href="a03509.html" title="MNE_NONBLOCKING marks a function that runs on a real&#45;time thread; the effect&#45;analysis policy." alt="" coords="128,167,285,192"/>
-<area shape="poly" title=" " alt="" coords="322,121,242,163,240,158,320,116"/>
-<area shape="rect" title=" " alt="" coords="309,167,376,192"/>
-<area shape="poly" title=" " alt="" coords="345,119,345,153,340,153,340,119"/>
-<area shape="rect" title=" " alt="" coords="400,167,459,192"/>
-<area shape="poly" title=" " alt="" coords="358,117,406,156,403,160,355,121"/>
-<area shape="rect" title=" " alt="" coords="483,167,546,192"/>
-<area shape="poly" title=" " alt="" coords="371,116,475,159,473,164,369,121"/>
+<div class="center"><img src="a01065.png" border="0" usemap="#asrc_2libs_2mne_2ml_2backends_2onnx_2onnx__model_8cpp" loading="lazy" alt=""/></div>
+<map name="asrc_2libs_2mne_2ml_2backends_2onnx_2onnx__model_8cpp" id="asrc_2libs_2mne_2ml_2backends_2onnx_2onnx__model_8cpp">
+<area shape="rect" title="Implementation of mne::ONNXModel including session creation, IO&#45;binding cache and zero&#45;copy predict." alt="" coords="2012,5,2199,45"/>
+<area shape="rect" href="a01067.html" title="ONNX Runtime backed mne::InferenceModel implementation for loading and evaluating ...." alt="" coords="896,93,1011,119"/>
+<area shape="poly" title=" " alt="" coords="2012,36,1025,103,1024,97,2011,30"/>
+<area shape="rect" title=" " alt="" coords="2157,313,2224,339"/>
+<area shape="poly" title=" " alt="" coords="2117,45,2152,128,2171,183,2187,240,2193,299,2188,300,2181,240,2166,184,2147,130,2112,47"/>
+<area shape="rect" title=" " alt="" coords="2557,313,2643,339"/>
+<area shape="poly" title=" " alt="" coords="2138,43,2571,304,2568,308,2135,48"/>
+<area shape="rect" title=" " alt="" coords="2249,313,2309,339"/>
+<area shape="poly" title=" " alt="" coords="2124,44,2161,92,2226,207,2270,299,2266,302,2221,209,2156,95,2120,47"/>
+<area shape="rect" href="a01031.html" title="BackendDescription: what an inference backend reads, where it runs and what it can do." alt="" coords="1041,240,1263,265"/>
+<area shape="poly" title=" " alt="" coords="2012,37,1834,59,1732,75,1631,96,1505,130,1382,169,1194,237,1192,232,1380,164,1503,125,1630,91,1731,70,1834,54,2011,32"/>
+<area shape="rect" title=" " alt="" coords="1674,313,1771,339"/>
+<area shape="poly" title=" " alt="" coords="2053,48,2006,69,1959,96,1912,135,1852,193,1745,305,1741,301,1848,189,1909,131,1956,91,2003,64,2051,43"/>
+<area shape="rect" href="a01085.html" title="ModelVariant and the variant chooser: the best available variant of a model for the hardware." alt="" coords="1439,167,1622,192"/>
+<area shape="poly" title=" " alt="" coords="2012,36,1863,56,1779,73,1698,96,1623,128,1562,162,1559,157,1621,123,1696,91,1778,68,1862,51,2011,31"/>
+<area shape="rect" title=" " alt="" coords="2349,93,2523,119"/>
+<area shape="poly" title=" " alt="" coords="2185,43,2375,88,2374,93,2184,48"/>
+<area shape="rect" href="a03575.html" title="Logging: a std::format facade with a replaceable sink, the console and file writer,..." alt="" coords="1841,240,1964,265"/>
+<area shape="poly" title=" " alt="" coords="2057,48,2019,68,1985,95,1959,128,1939,163,1912,228,1907,226,1934,161,1955,125,1981,91,2016,63,2054,43"/>
+<area shape="rect" title=" " alt="" coords="1907,313,1997,339"/>
+<area shape="poly" title=" " alt="" coords="2098,47,1967,302,1962,300,2093,45"/>
+<area shape="rect" href="a03671.html" title="Text and path helpers in standard C++ for the QString calls the libraries use most." alt="" coords="1591,240,1766,265"/>
+<area shape="poly" title=" " alt="" coords="2012,30,1958,36,1899,48,1841,67,1787,96,1753,125,1726,161,1705,197,1690,228,1686,226,1700,195,1721,158,1749,122,1784,91,1838,62,1898,43,1957,31,2012,25"/>
+<area shape="rect" title=" " alt="" coords="2548,93,2633,119"/>
+<area shape="poly" title=" " alt="" coords="2199,37,2535,90,2534,96,2198,42"/>
+<area shape="rect" title=" " alt="" coords="2657,93,2713,119"/>
+<area shape="poly" title=" " alt="" coords="2199,31,2400,52,2521,69,2644,91,2643,96,2520,74,2399,58,2198,36"/>
+<area shape="rect" title=" " alt="" coords="2738,93,2793,119"/>
+<area shape="poly" title=" " alt="" coords="2199,29,2434,49,2578,67,2725,91,2724,96,2577,72,2434,54,2199,34"/>
+<area shape="rect" href="a01070.html" title="Export macro of mne_ml_onnx, the ONNX Runtime backend of mne_ml." alt="" coords="531,167,669,192"/>
+<area shape="poly" title=" " alt="" coords="897,121,671,167,670,161,896,116"/>
+<area shape="rect" href="a01034.html" title="Pure&#45;virtual mne::InferenceModel interface that every mne_ml inference backend implements." alt="" coords="693,167,891,192"/>
+<area shape="poly" title=" " alt="" coords="928,121,832,163,830,159,926,116"/>
+<area shape="rect" title=" " alt="" coords="377,313,444,339"/>
+<area shape="poly" title=" " alt="" coords="896,111,735,118,634,127,530,139,429,155,339,178,268,206,241,223,222,242,214,258,218,272,231,284,251,295,307,310,364,318,363,323,306,315,250,300,228,289,213,275,209,258,218,238,238,219,265,202,338,173,428,150,529,133,634,121,735,113,895,106"/>
+<area shape="rect" title=" " alt="" coords="1297,313,1356,339"/>
+<area shape="poly" title=" " alt="" coords="1011,110,1080,122,1160,145,1201,162,1241,182,1277,208,1309,238,1324,268,1329,299,1324,300,1319,270,1305,242,1273,212,1238,187,1199,166,1159,150,1079,127,1010,115"/>
+<area shape="rect" title=" " alt="" coords="1033,313,1095,339"/>
+<area shape="poly" title=" " alt="" coords="961,118,1032,264,1052,300,1048,303,1027,267,956,120"/>
+<area shape="rect" title=" " alt="" coords="864,313,941,339"/>
+<area shape="poly" title=" " alt="" coords="953,120,911,300,906,299,948,118"/>
+<area shape="rect" href="a01052.html" title="BoundInference runs a model on input and output buffers bound once, for per&#45;block inference." alt="" coords="553,240,695,265"/>
+<area shape="poly" title=" " alt="" coords="766,194,665,237,663,232,764,190"/>
+<area shape="rect" href="a01106.html" title="Export macro of mne_ml — Tensors, the inference model interface and its backend registry,..." alt="" coords="468,313,567,339"/>
+<area shape="poly" title=" " alt="" coords="708,195,576,217,524,230,498,242,492,255,492,270,504,300,499,302,487,271,487,254,494,238,522,225,575,212,707,189"/>
+<area shape="poly" title=" " alt="" coords="697,195,576,215,522,228,485,242,451,271,426,303,422,300,447,267,483,238,521,223,575,210,697,189"/>
+<area shape="poly" title=" " alt="" coords="891,180,994,185,1106,196,1207,212,1246,224,1276,238,1291,251,1304,267,1321,299,1316,301,1299,269,1288,254,1273,242,1245,229,1205,218,1105,201,994,191,891,186"/>
+<area shape="poly" title=" " alt="" coords="815,190,1032,305,1029,309,813,195"/>
+<area shape="rect" href="a01025.html" title="N&#45;dimensional, row&#45;major, reference&#45;counted float32 tensor used as the universal mne_ml data carrier." alt="" coords="233,240,375,265"/>
+<area shape="poly" title=" " alt="" coords="714,195,389,242,389,236,713,189"/>
+<area shape="rect" title=" " alt="" coords="832,387,885,412"/>
+<area shape="poly" title=" " alt="" coords="694,193,222,242,218,252,222,264,244,294,267,312,334,336,376,347,432,358,569,374,818,393,818,398,569,380,431,363,375,353,333,341,265,317,240,298,218,267,212,252,218,238,693,188"/>
+<area shape="poly" title=" " alt="" coords="803,191,887,301,883,304,799,194"/>
+<area shape="rect" href="a01097.html" title="The task of a model, shared by the mne_ml interfaces." alt="" coords="719,240,814,265"/>
+<area shape="poly" title=" " alt="" coords="790,193,778,228,773,226,785,191"/>
+<area shape="rect" href="a03683.html" title="Error and Expected: why a reader or writer failed, as a value or as an exception." alt="" coords="2039,240,2171,265"/>
+<area shape="poly" title=" " alt="" coords="891,182,1359,202,1976,237,2026,241,2025,247,1976,243,1359,207,891,187"/>
+<area shape="poly" title=" " alt="" coords="608,268,548,308,545,303,605,263"/>
+<area shape="rect" href="a03572.html" title="MNE_NONBLOCKING marks a function that runs on a real&#45;time thread; the effect&#45;analysis policy." alt="" coords="591,313,748,339"/>
+<area shape="poly" title=" " alt="" coords="634,264,657,300,652,303,629,267"/>
+<area shape="poly" title=" " alt="" coords="591,268,458,312,456,307,589,263"/>
+<area shape="poly" title=" " alt="" coords="696,261,707,263,970,287,1234,311,1284,317,1284,322,1233,316,970,293,706,268,695,267"/>
+<area shape="poly" title=" " alt="" coords="695,263,1020,315,1019,320,694,268"/>
+<area shape="poly" title=" " alt="" coords="339,263,471,306,469,311,337,268"/>
+<area shape="poly" title=" " alt="" coords="323,263,383,303,380,308,320,268"/>
+<area shape="poly" title=" " alt="" coords="376,258,954,311,1019,317,1018,323,953,316,375,263"/>
+<area shape="rect" href="a01448.html" title="Export macro and lightweight dense matrix declarations of mne_math." alt="" coords="65,313,252,339"/>
+<area shape="poly" title=" " alt="" coords="282,268,196,310,193,305,279,263"/>
+<area shape="rect" title=" " alt="" coords="1174,387,1245,412"/>
+<area shape="poly" title=" " alt="" coords="311,265,331,302,347,321,366,336,403,344,480,352,710,369,1160,393,1160,398,710,374,479,357,402,349,364,341,343,325,327,305,306,267"/>
+<area shape="rect" title=" " alt="" coords="5,387,80,412"/>
+<area shape="poly" title=" " alt="" coords="233,264,128,284,83,298,55,315,47,328,43,343,42,373,36,373,38,342,42,326,51,311,81,293,126,278,232,259"/>
+<area shape="poly" title=" " alt="" coords="376,260,850,316,850,321,375,265"/>
+<area shape="rect" title=" " alt="" coords="215,387,294,412"/>
+<area shape="poly" title=" " alt="" coords="176,337,229,376,226,380,173,341"/>
+<area shape="rect" title=" " alt="" coords="111,387,191,412"/>
+<area shape="poly" title=" " alt="" coords="160,339,156,373,151,373,155,339"/>
+<area shape="poly" title=" " alt="" coords="253,331,322,336,1160,392,1160,397,321,341,252,337"/>
+<area shape="poly" title=" " alt="" coords="141,341,75,382,72,377,139,336"/>
+<area shape="poly" title=" " alt="" coords="252,334,271,336,819,391,818,397,270,341,252,339"/>
+<area shape="poly" title=" " alt="" coords="2040,263,1370,323,1369,318,2039,257"/>
+<area shape="rect" href="a03620.html" title="Export macro and build&#45;info accessors of mne_base." alt="" coords="2021,313,2133,339"/>
+<area shape="poly" title=" " alt="" coords="2103,267,2089,302,2084,300,2098,265"/>
+<area shape="rect" title=" " alt="" coords="2333,313,2416,339"/>
+<area shape="poly" title=" " alt="" coords="2149,263,2321,308,2320,313,2148,268"/>
+<area shape="poly" title=" " alt="" coords="2121,263,2168,302,2165,307,2117,267"/>
+<area shape="poly" title=" " alt="" coords="2172,259,2337,279,2543,310,2543,316,2336,285,2171,264"/>
+<area shape="rect" title=" " alt="" coords="2441,313,2533,339"/>
+<area shape="poly" title=" " alt="" coords="2169,263,2428,311,2427,316,2168,268"/>
+<area shape="poly" title=" " alt="" coords="2134,263,2239,306,2237,310,2132,268"/>
+<area shape="poly" title=" " alt="" coords="1041,265,832,285,581,316,580,311,831,280,1041,260"/>
+<area shape="poly" title=" " alt="" coords="1041,261,779,278,620,294,458,316,457,311,619,288,778,272,1041,255"/>
+<area shape="poly" title=" " alt="" coords="1181,263,1286,306,1284,310,1179,268"/>
+<area shape="poly" title=" " alt="" coords="1140,267,1091,307,1087,302,1136,263"/>
+<area shape="rect" title=" " alt="" coords="1147,313,1221,339"/>
+<area shape="poly" title=" " alt="" coords="1160,265,1176,300,1171,302,1155,267"/>
+<area shape="poly" title=" " alt="" coords="1263,262,1445,282,1661,311,1660,316,1445,287,1263,267"/>
+<area shape="poly" title=" " alt="" coords="1439,186,913,206,662,223,579,232,541,242,531,254,525,268,519,300,514,299,520,267,527,251,539,238,578,227,661,218,913,201,1439,181"/>
+<area shape="poly" title=" " alt="" coords="1518,194,1422,268,1359,308,1356,304,1418,263,1515,190"/>
+<area shape="poly" title=" " alt="" coords="1499,195,1275,268,1109,315,1108,310,1274,263,1497,190"/>
+<area shape="poly" title=" " alt="" coords="1535,192,1535,227,1532,247,1524,267,1499,299,1469,325,1434,346,1397,363,1323,386,1259,397,1258,392,1322,381,1395,358,1432,342,1465,321,1495,295,1519,264,1527,246,1530,226,1530,192"/>
+<area shape="poly" title=" " alt="" coords="1525,194,1503,225,1468,267,1423,309,1397,327,1369,341,1329,354,1274,365,1142,382,899,399,899,394,1141,377,1274,360,1327,349,1367,336,1394,322,1419,304,1464,263,1499,222,1521,191"/>
+<area shape="poly" title=" " alt="" coords="1623,189,2026,239,2025,244,1622,195"/>
+<area shape="poly" title=" " alt="" coords="1470,195,1227,240,1226,235,1469,189"/>
+<area shape="poly" title=" " alt="" coords="1841,264,1370,322,1370,317,1841,259"/>
+<area shape="poly" title=" " alt="" coords="1841,262,1778,268,1597,281,1456,288,1315,298,1135,316,1110,319,1109,314,1134,311,1315,292,1455,283,1596,275,1777,263,1841,257"/>
+<area shape="poly" title=" " alt="" coords="1841,263,1778,268,1399,292,1020,316,955,322,955,317,1020,311,1398,286,1777,263,1841,257"/>
+<area shape="poly" title=" " alt="" coords="1932,263,2037,306,2035,310,1930,268"/>
+<area shape="poly" title=" " alt="" coords="1950,263,2145,310,2143,316,1949,268"/>
+<area shape="poly" title=" " alt="" coords="1965,261,2086,281,2236,311,2235,316,2085,286,1964,266"/>
+<area shape="poly" title=" " alt="" coords="1875,268,1766,311,1764,306,1873,263"/>
+<area shape="poly" title=" " alt="" coords="1913,264,1938,301,1934,304,1909,267"/>
+<area shape="rect" title=" " alt="" coords="1795,313,1882,339"/>
+<area shape="poly" title=" " alt="" coords="1894,267,1860,305,1856,301,1890,264"/>
+<area shape="poly" title=" " alt="" coords="1623,268,1370,319,1369,313,1622,263"/>
+<area shape="poly" title=" " alt="" coords="1591,265,1383,286,1135,316,1110,320,1109,314,1134,311,1382,281,1591,260"/>
+<area shape="poly" title=" " alt="" coords="1659,268,1584,309,1514,341,1446,361,1376,377,1259,395,1258,390,1375,372,1445,356,1512,336,1581,304,1656,263"/>
+<area shape="poly" title=" " alt="" coords="1646,268,1524,309,1413,341,1265,367,1119,384,899,399,899,394,1119,378,1264,361,1411,336,1522,304,1645,263"/>
+<area shape="poly" title=" " alt="" coords="1743,263,2008,310,2007,315,1742,268"/>
+<area shape="poly" title=" " alt="" coords="1600,268,1236,320,1235,315,1599,263"/>
+<area shape="poly" title=" " alt="" coords="1688,264,1711,300,1706,303,1684,267"/>
+<area shape="poly" title=" " alt="" coords="1723,263,1895,307,1894,312,1722,268"/>
+<area shape="rect" title=" " alt="" coords="1583,313,1649,339"/>
+<area shape="poly" title=" " alt="" coords="1670,267,1637,305,1633,301,1666,264"/>
 </map>
 </div>
 </div>
 <p><a href="a01064_source.html">Go to the source code of this file.</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Implementation of <a class="el" href="a08240.html" title="A model bound to caller-owned input and output buffers; run() per block.">BoundInference</a>. </p>
+<div class="textblock"><p>Implementation of <a class="el" href="a08560.html" title="mne::ONNXModel">mne::ONNXModel</a> including session creation, IO-binding cache and zero-copy predict. </p>
 <p>SPDX-License-Identifier: BSD-3-Clause Copyright (c) 2026 MNE-CPP Authors</p>
 <dl class="section author"><dt>Author</dt><dd>Christoph Dinh <a href="#" onclick="location.href='mai'+'lto:'+'chr'+'is'+'top'+'h.'+'din'+'h@'+'mne'+'-c'+'pp.'+'or'+'g'; return false;">chris<span class="obfuscator">.nosp@m.</span>toph<span class="obfuscator">.nosp@m.</span>.dinh<span class="obfuscator">.nosp@m.</span>@mne<span class="obfuscator">.nosp@m.</span>-cpp.<span class="obfuscator">.nosp@m.</span>org</a> </dd></dl>
-<dl class="section since"><dt>Since</dt><dd>3.0.0 </dd></dl>
-<dl class="section date"><dt>Date</dt><dd>December 2026 </dd></dl>
+<dl class="section since"><dt>Since</dt><dd>2.2.0 </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>April 2026 </dd></dl>
+<p>The translation unit holds every direct dependency on the ONNX Runtime C++ API; mne_ml_onnx is built only when ORT is found. The single static <code>Ort::Env</code> returned by mne::ONNXModel::ortEnv is shared by all sessions in the process; per-instance <code>Ort::Session</code> and <code>Ort::MemoryInfo</code> are held in <code>std::unique_ptr</code> so the destructor must live in this TU (the forward-declared <a class="el" href="a04352.html">Ort</a> types are incomplete at the header).</p>
+<p><code>load</code> and <code>load_variant</code> open the file with the execution provider of the chosen device in front of the CPU provider (the CPU alone for <code>load</code>), <code>GraphOptimizationLevel::ORT_ENABLE_ALL</code>, a single intra-op thread for deterministic output, disable memory patterns to keep peak RSS small, and cache input/output node names and shapes once so <code>predict</code> only pays for the actual <code>Session::Run</code> call. <code>predict</code> builds a zero-copy <code>Ort::Value</code> over the <a class="el" href="a08660.html" title="mne::InferenceTensor">mne::InferenceTensor</a> buffer, runs the session, and copies the first output back into an owning tensor. <code>save</code> is intentionally a no-op: ONNX graphs are produced by their training framework, not by this thin inference wrapper. </p>
 
-<p class="definition">Definition in file <a class="el" href="a01064_source.html">bound_inference.cpp</a>.</p>
+<p class="definition">Definition in file <a class="el" href="a01064_source.html">onnx_model.cpp</a>.</p>
 </div></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
